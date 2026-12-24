@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PokeMMI Launcher</title>
+<meta name="description" content="A free launcher that installs the mod pack of a private student server and starts Minecraft: Java Edition.">
+<link rel="canonical" href="https://n4yto.github.io/pokemmi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PokeMMI Launcher">
+<meta property="og:description" content="One app to install the mod pack, keep it up to date and play.">
+<meta property="og:url" content="https://n4yto.github.io/pokemmi/">
+<meta property="og:image" content="https://n4yto.github.io/pokemmi/images/share.jpg">
+<meta name="theme-color" content="#0b0914">
+<link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="images/banner-dark.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin-wght-normal.woff2" crossorigin>
+<style>
+/* The page goes from night to sunrise, like the two themes of the launcher. */
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--night:#0b0914;--violet:#2a1236;--dusk:#8a3f86;--peach:#ffc9a3;--dawn:#ffe6cb;--primary:#8a1cff;--ink:#171017;--moon:#a9d4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:#fff;font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3,dt,.btn,.brand,nav a,.lang{font-family:Fredoka,system-ui,sans-serif}
+h1{font-size:clamp(46px,8.4vw,116px);font-weight:700;line-height:.94;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.6vw,60px);font-weight:600;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+.top{position:absolute;inset:0 0 auto;z-index:2}
+.top .wrap{display:flex;align-items:center;gap:32px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;text-decoration:none}
+.brand img{width:38px;height:38px}
+nav{display:flex;gap:28px}.lang{margin-left:auto}
+nav a{font-size:18px;font-weight:500;text-decoration:none;padding-block:10px;background:linear-gradient(#fff,#fff) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .2s ease-out}
+nav a:hover{background-size:100% 2px}
+.lang{min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.lang:hover{background:var(--moon)}
+
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--night) 2%,transparent 40%),linear-gradient(to right,#07041ce6,#07041c80 38%,transparent 66%)}
+.hero .wrap{position:relative;z-index:1;padding-block:110px 150px}
+.hero h1 span{display:block}
+.hero p{max-width:34ch;margin-top:26px;font-size:clamp(19px,1.8vw,23px);line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--primary);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .1s}
+.btn:hover{background:#9d42ff}.btn:active{transform:scale(.98)}
+.actions span{font-weight:700}
+
+.look{padding-bottom:clamp(70px,10vw,140px);background:linear-gradient(var(--night),var(--violet))}
+.compare{position:relative;width:min(1200px,100% - 40px);margin:-90px auto 0;z-index:2}
+.stage{position:relative;aspect-ratio:1888/1184;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px #000a,0 0 0 1px #ffffff2e}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.stage .day{clip-path:inset(0 0 0 var(--at))}
+.stage::after{content:"";position:absolute;inset:0 auto 0 var(--at);width:4px;margin-left:-2px;background:#fff}
+.knob{position:absolute;z-index:1;top:50%;left:var(--at);width:56px;height:56px;margin:-28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 20px #0007}
+.knob svg{width:26px;height:26px}
+.stage input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage input:focus-visible~.knob{outline:4px solid var(--moon);outline-offset:3px}
+figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;margin-top:20px}
+
+.how{padding-block:clamp(20px,4vw,50px) clamp(80px,10vw,130px);background:linear-gradient(var(--violet),#5d2a74 70%,var(--dusk))}
+.how .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,110px);align-items:start}
+.how .left{position:sticky;top:48px}
+.how .left p{margin-top:20px;max-width:36ch}
+.crop{display:block;width:100%;height:auto;margin-top:34px;border-radius:14px;box-shadow:0 24px 50px #0008}
+.how ol{counter-reset:n}
+.how li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:4px 28px;padding-block:32px}
+.how li+li{border-top:2px solid #ffffff40}
+.how li::before{content:counter(n);grid-row:span 2;width:1ch;font:700 76px/.85 Fredoka,system-ui,sans-serif;color:var(--moon)}
+.how h3{font-size:28px;font-weight:600;line-height:1.15}
+
+.sky,.sign,.end,footer{position:relative;margin-top:-1px}
+.sky{height:clamp(150px,19vw,280px);background:linear-gradient(var(--dusk),#e07f8e 55%,var(--peach));overflow:hidden}
+.sky svg{width:100%;height:100%;display:block}
+
+.sign{background:linear-gradient(var(--peach),var(--dawn));color:var(--ink);padding-block:clamp(40px,6vw,80px) 60px}
+.sign .intro{max-width:62ch;margin-top:22px}
+.sign dl{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(40px,7vw,110px);margin-top:54px}
+.sign dt{font-size:26px;font-weight:600;line-height:1.2;margin-bottom:8px}
+
+.end{color:var(--ink);background:var(--dawn)}
+.end>img{display:block;width:100%;min-height:600px;height:min(90vh,56vw);object-fit:cover;object-position:72% 60%;mask-image:linear-gradient(transparent,#000 26%)}
+.end .wrap{position:absolute;inset:0;margin:auto;display:grid;align-content:center;justify-items:start}
+.end p{max-width:32ch;margin-top:18px;font-size:20px;font-weight:600}
+
+footer{background:var(--night);padding-block:44px;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px}
+
+@media(prefers-reduced-motion:no-preference){
+.hero>img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise .6s .13s cubic-bezier(.2,.7,.2,1) both}
+.actions{animation:rise .5s .22s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){
+body{font-size:17px}nav{display:none}.brand{font-size:0}
+.hero{align-items:end}
+.hero>img{height:74%;object-position:76% 0}
+.hero::after{background:linear-gradient(to top,var(--night) 30%,#0b091499 48%,transparent 66%)}
+.hero .wrap{padding-block:46svh 70px}
+.compare{margin-top:0}
+.knob{width:44px;height:44px;margin:-22px}
+.how{padding-top:0}.how .wrap,.sign dl,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.how .left{position:static}.how .wrap{gap:20px}.how li{gap:4px 20px}.how li::before{font-size:60px}
+.sign dl{gap:30px;margin-top:38px}
+.end{display:flex;flex-direction:column-reverse}
+.end>img{min-height:0;height:520px;margin-top:-40px;object-position:69% 100%}
+.end .wrap{position:relative;z-index:1;inset:auto;padding-top:20px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#main"><img src="images/logo.svg" alt="" width="38" height="38">PokeMMI</a>
+<nav aria-label="Sections">
+<a href="#look" data-fr="Le launcher">The launcher</a>
+<a href="#how" data-fr="Comment ça marche">How it works</a>
+<a href="#sign-in" data-fr="Connexion">Sign-in</a>
+</nav>
+<button class="lang" id="lang" type="button" aria-label="Lire en français">FR</button>
+</div></header>
+
+<main id="main">
+<section class="hero">
+<img src="images/banner-dark.webp" alt="" width="1672" height="941" fetchpriority="high">
+<div class="wrap">
+<h1><span>PokeMMI</span><span>Launcher</span></h1>
+<p data-fr="Une seule application pour installer le pack de mods de notre serveur étudiant, le garder à jour et lancer Minecraft: Java Edition.">One app to install the mod pack of our student server, keep it up to date and start Minecraft: Java Edition.</p>
+<div class="actions"><a class="btn" href="#look" data-fr="Voir le launcher">See the launcher</a><span data-fr="Gratuit, bientôt en test">Free, in testing soon</span></div>
+</div>
+</section>
+
+<section class="look" id="look">
+<figure class="compare">
+<div class="stage" id="stage" style="--at:62%">
+<img src="images/launcher-night.webp" alt="The launcher in its night theme: Play button, badges, Pokédex progress and rankings" width="1888" height="1184">
+<img class="day" src="images/launcher-day.webp" alt="" width="1888" height="1184">
+<input type="range" id="split" min="4" max="96" value="62" aria-label="Compare the night and day themes" data-fr-label="Comparer les thèmes nuit et jour">
+<span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+</div>
+<figcaption><span data-fr="Glissez pour passer de la nuit au jour.">Drag to go from night to day.</span><span data-fr="Aperçu avec des données d'exemple.">Preview in French, with sample data.</span></figcaption>
+</figure>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+<div class="left">
+<h2 data-fr="Du téléchargement au jeu">From download to game</h2>
+<p data-fr="Pas de dossier à chercher, pas de mod à copier. Le launcher s'occupe du pack.">No folder to find, no mod to copy. The launcher takes care of the pack.</p>
+<img class="crop" src="images/launcher-install.webp" alt="The launcher downloading the mods, 41 %" width="786" height="262" loading="lazy">
+</div>
+<ol>
+<li><h3 data-fr="Installer">Install</h3><p data-fr="Chaque mod vient de son site d'origine. Si le téléchargement est coupé, il reprend où il en était.">Each mod comes from its original source. If the download is cut, it picks up where it stopped.</p></li>
+<li><h3 data-fr="Jouer">Play</h3><p data-fr="Le launcher prépare le profil du jeu, puis ouvre le launcher officiel de Minecraft.">The launcher prepares the game profile, then opens the official Minecraft Launcher.</p></li>
+<li><h3 data-fr="Réparer">Repair</h3><p data-fr="Chaque fichier est contrôlé. Un mod abîmé est remplacé, sans toucher aux mondes ni aux réglages du joueur.">Every file is checked. A damaged mod is replaced, and the player's worlds and settings stay untouched.</p></li>
+</ol>
+</div></section>
+
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
+<g fill="#f7a9a4"><path d="M90 96h70V72h120V48h130v24h80v24h60v28H90z"/><path d="M930 172h60v-24h150v-22h110v22h90v24h50v26H930z"/></g>
+<g fill="#d9788f"><path d="M90 124h460v16H470v14H230v-14H90z"/><path d="M930 198h460v14h-90v14h-220v-14H930z"/></g>
+<g fill="#ffd0b5"><path d="M650 62h54V44h86v18h50v20H650zM520 224h40v-16h90v16h36v18H520z"/></g>
+</svg></div>
+
+<section class="sign" id="sign-in"><div class="wrap">
+<h2 data-fr="Votre compte reste à vous">Your account stays yours</h2>
+<p class="intro" data-fr="Aujourd'hui, on se connecte dans le launcher officiel de Minecraft. Nous demandons l'accès aux services de Java Edition pour permettre la connexion depuis notre application. Cette version suivra ces règles.">Today, players sign in through the official Minecraft Launcher. We are asking for access to the Java Edition services so that they can sign in from our app. That version will follow these rules.</p>
+<dl>
+<div><dt data-fr="Le mot de passe reste chez Microsoft">The password stays with Microsoft</dt><dd data-fr="La connexion se fait sur la page de Microsoft, dans le navigateur. L'application ne voit jamais le mot de passe.">Sign-in happens on Microsoft's page, in the browser. The app never sees the password.</dd></div>
+<div><dt data-fr="Il faut posséder le jeu">The game must be owned</dt><dd data-fr="L'application vérifie que le compte possède Minecraft: Java Edition. Sinon, le jeu ne démarre pas.">The app checks that the account owns Minecraft: Java Edition. If not, the game does not start.</dd></div>
+<div><dt data-fr="Les jetons restent sur l'ordinateur">Tokens stay on the computer</dt><dd data-fr="Ils sont gardés dans le coffre protégé du système.">They are kept in the system's protected storage.</dd></div>
+<div><dt data-fr="Seulement le nécessaire">Only what is needed</dt><dd data-fr="L'application lit le pseudo et l'identifiant du joueur. Aucune donnée de compte n'est envoyée à nos serveurs.">The app reads the player name and identifier. No account data is sent to our own servers.</dd></div>
+</dl>
+</div></section>
+
+<section class="end">
+<img src="images/banner-light.webp" alt="" width="2048" height="868" loading="lazy">
+<div class="wrap">
+<h2 data-fr="Le jour se lève bientôt">Sunrise is coming</h2>
+<p data-fr="Le launcher est en développement, pour Windows et macOS. Le serveur est privé : on y entre sur invitation.">The launcher is in development, for Windows and macOS. The server is private: players join by invitation.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+<p data-fr="Projet de fans non commercial, sans lien avec Nintendo, Game Freak ou The Pokémon Company.">A non-commercial fan project, not affiliated with Nintendo, Game Freak or The Pokémon Company.</p>
+<p data-fr="Ce site ne dépose aucun cookie.">This site sets no cookies.</p>
+<p data-fr="Hébergé par GitHub, Inc., San Francisco, États-Unis.">Hosted by GitHub, Inc., San Francisco, United States.</p>
+</div></footer>
+
+<script>
+{
+  const stage = document.getElementById('stage')
+  const split = document.getElementById('split')
+  split.addEventListener('input', () => stage.style.setProperty('--at', `${split.value}%`))
+
+  const button = document.getElementById('lang')
+  const texts = [...document.querySelectorAll('[data-fr]')].map((el) => ({ el, en: el.textContent, fr: el.dataset.fr }))
+  const label = { en: split.getAttribute('aria-label'), fr: split.dataset.frLabel }
+  const show = (lang) => {
+    document.documentElement.lang = lang
+    for (const t of texts) t.el.textContent = t[lang]
+    split.setAttribute('aria-label', label[lang])
+    button.textContent = lang === 'fr' ? 'EN' : 'FR'
+    button.setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français')
+  }
+  button.addEventListener('click', () => show(document.documentElement.lang === 'fr' ? 'en' : 'fr'))
+  if (navigator.language.startsWith('fr')) show('fr')
+}
+</script>
+</body>
+</html>
