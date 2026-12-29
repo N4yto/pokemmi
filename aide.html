@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Installer PokéMMI</title>
+<meta name="description" content="Installer le launcher PokéMMI sur Windows et sur Mac, et quoi faire quand ça bloque.">
+<meta name="theme-color" content="#0b0914">
+<link rel="icon" href="icon.png">
+<link rel="preload" as="font" type="font/otf" href="fonts/Faithful32xRegular.otf" crossorigin>
+<style>
+@font-face{font-family:Faithful;src:url(fonts/Faithful32xRegular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#0b0914;--violet:#2a1236;--dawn:#ffe6cb;--primary:#8a1cff;--ink:#171017;--moon:#a9d4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:#fff;font:18px/1.6 "Noto Sans",system-ui,sans-serif}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}ol{list-style:none}
+h1,h2,h3,dt,.brand{font-family:Faithful,"Noto Sans",system-ui,sans-serif;font-weight:400}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1}
+h3{font-size:26px;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(900px,100% - 40px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:24px;text-decoration:none}
+header{padding-block:22px 60px}
+header h1{margin-top:60px}
+header p{margin-top:20px;max-width:50ch}
+.jump{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.jump a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:12px;background:var(--primary);font-weight:700;text-decoration:none}
+.jump a:hover{background:#9d42ff}
+section{padding-block:60px}
+.steps{background:linear-gradient(var(--night),var(--violet))}
+.steps+.steps{background:var(--violet)}
+.steps ol{counter-reset:n;margin-top:20px}
+.steps li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:4px 26px;padding-block:26px}
+.steps li+li{border-top:2px solid #ffffff40}
+.steps li::before{content:counter(n);grid-row:span 2;width:1ch;font:400 60px/.85 Faithful,system-ui,sans-serif;color:var(--moon)}
+.help{background:var(--dawn);color:var(--ink)}
+.help dl{display:grid;grid-template-columns:1fr 1fr;gap:36px 60px;margin-top:36px}
+.help dt{font-size:24px;line-height:1.2;margin-bottom:8px}
+footer{padding-block:40px;font-size:16px}
+@media(max-width:700px){.help dl{grid-template-columns:minmax(0,1fr)}.steps li{gap:4px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="images/logo.png" alt="" width="44" height="44">PokéMMI</a>
+<h1>Installer PokéMMI</h1>
+<p>Il faut Minecraft: Java Edition sur ton compte Microsoft, et 8&nbsp;Go de mémoire. Le launcher installe tout le reste.</p>
+<nav class="jump" aria-label="Aller à"><a href="#windows">Sur Windows</a><a href="#mac">Sur Mac</a><a href="#blocage">Ça bloque</a></nav>
+</div></header>
+
+<main>
+<section class="steps" id="windows"><div class="wrap">
+<h2>Sur Windows</h2>
+<ol>
+<li><h3>Ouvre le fichier d'installation</h3><p>Si Windows affiche un écran bleu, clique sur «&nbsp;Informations complémentaires&nbsp;», puis sur «&nbsp;Exécuter quand même&nbsp;». Il apparaît parce que notre fichier n'est pas signé.</p></li>
+<li><h3>Connecte ton compte Microsoft</h3><p>La connexion se fait sur la page de Microsoft. Le launcher ne voit jamais ton mot de passe.</p></li>
+<li><h3>Installe, puis lance</h3><p>Si le téléchargement se coupe, il reprend où il en était. Le premier lancement est le plus long.</p></li>
+</ol>
+</div></section>
+
+<section class="steps" id="mac"><div class="wrap">
+<h2>Sur Mac</h2>
+<ol>
+<li><h3>Glisse PokeMMI dans Applications</h3><p>Ouvre le fichier reçu, puis fais glisser l'icône dans le dossier Applications.</p></li>
+<li><h3>Lance-le une première fois</h3><p>Le Mac refuse de l'ouvrir. C'est normal, ferme le message.</p></li>
+<li><h3>Autorise-le</h3><p>Dans Réglages Système, ouvre «&nbsp;Confidentialité et sécurité&nbsp;» et descends tout en bas. Clique sur «&nbsp;Ouvrir quand même&nbsp;», puis sur «&nbsp;Ouvrir&nbsp;».</p></li>
+<li><h3>Connecte-toi, installe et lance</h3><p>Le Mac ne redemandera plus l'autorisation pour cette version.</p></li>
+</ol>
+</div></section>
+
+<section class="help" id="blocage"><div class="wrap">
+<h2>Ça bloque</h2>
+<dl>
+<div><dt>Il dit que je n'ai pas le jeu</dt><dd>Il faut la version Java de Minecraft, sur le même compte Microsoft. Les versions console et téléphone ne comptent pas.</dd></div>
+<div><dt>Il manque de la place</dt><dd>Le launcher dit combien il manque. Libère de l'espace, puis réessaie.</dd></div>
+<div><dt>Le jeu est lent</dt><dd>Ferme ton navigateur et les autres programmes. En jeu, baisse la distance d'affichage à 8 dans les options graphiques.</dd></div>
+<div><dt>Le jeu s'est fermé tout seul</dt><dd>Dans le launcher, clique sur «&nbsp;Voir le rapport&nbsp;» et envoie-nous une capture.</dd></div>
+<div><dt>Un fichier est abîmé</dt><dd>Le bouton «&nbsp;Lancer&nbsp;» devient «&nbsp;Réparer&nbsp;» : clique dessus. Tes mondes et tes réglages restent en place.</dd></div>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+<p>Projet de fans non commercial, sans lien avec Nintendo, Game Freak ou The Pokémon Company.</p>
+</div></footer>
+</body>
+</html>
