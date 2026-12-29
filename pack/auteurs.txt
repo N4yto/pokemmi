@@ -1,0 +1,28 @@
+Skins trouvés sur SkinsDB, https://skinsdb.terraqueststudios.net, lus le 26/12/2026.
+Changement : passés de 64 x 32 à 64 x 64, bras affinés d'une colonne, côté gauche en miroir du droit.
+Chaque version changée garde la licence de son original.
+
+cartographe.png : « Female », de TenPlus1, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1263.png
+passeur_galerie.png : « Trader 3 », de TenPlus1, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1260.png
+passeuse_bibliotheque.png : « Elf Princess », de Rin0002, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1273.png
+passeuse_comptes.png : « Female Train Driver », de Glory!, CC 0 (1.0), https://creativecommons.org/publicdomain/zero/1.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_815.png
+passeuse_cuisine.png : « Farmer8 », de sdzen, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2014.png
+portier_banquet.png : « Mr Business », de Gold, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_827.png
+portier_palais.png : « character_CTF_blue_knight », de Sam_0, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2035.png
+portiere_escalier.png : « pretresse 2 », de AuroreTheWolf, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1122.png
+portiere_observatoire.png : « Witch », de loupicate, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_886.png
+portiere_tresor.png : « Pirate girl », de Misty, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_467.png
+prof_combat.png : « Knighted Celtina », de Celtina, CC 0 (1.0), https://creativecommons.org/publicdomain/zero/1.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2336.png
+
+Les autres images de ce dossier sont dessinées par PokéMMI, dans outils/histoire/src/tenues.rs.
