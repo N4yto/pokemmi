@@ -14,31 +14,31 @@
 <meta name="theme-color" content="#0b0914">
 <link rel="icon" href="icon.png">
 <link rel="preload" as="image" href="images/banner-dark.webp">
-<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/otf" href="fonts/Faithful32xRegular.otf" crossorigin>
 <style>
 /* The page goes from night to sunrise, like the two themes of the launcher. */
-@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
-@font-face{font-family:Nunito;src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Faithful;src:url(fonts/Faithful32xRegular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--night:#0b0914;--violet:#2a1236;--dusk:#8a3f86;--peach:#ffc9a3;--dawn:#ffe6cb;--primary:#8a1cff;--ink:#171017;--moon:#a9d4ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--night)}
-body{margin:0;color:#fff;font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;color:#fff;font:17px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
-h1,h2,h3,dt,.btn,.brand,nav a,.lang{font-family:Fredoka,system-ui,sans-serif}
-h1{font-size:clamp(46px,8.4vw,116px);font-weight:700;line-height:.94;letter-spacing:-.015em}
-h2{font-size:clamp(32px,4.6vw,60px);font-weight:600;line-height:1.05;text-wrap:balance}
+h1,h2,h3,dt,.brand{font-family:Faithful,"Noto Sans",system-ui,sans-serif}
+h1{font-size:clamp(44px,7vw,92px);font-weight:400;line-height:1}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:400;line-height:1.1;text-wrap:balance}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--moon);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 
 .top{position:absolute;inset:0 0 auto;z-index:2}
 .top .wrap{display:flex;align-items:center;gap:32px;padding-block:22px}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:400;text-decoration:none}
 .brand img{width:44px;height:44px}
 nav{display:flex;gap:28px}.lang{margin-left:auto}
-nav a{font-size:18px;font-weight:500;text-decoration:none;padding-block:10px;background:linear-gradient(#fff,#fff) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .2s ease-out}
+nav a{font-size:16px;font-weight:600;text-decoration:none;padding-block:10px;background:linear-gradient(#fff,#fff) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .2s ease-out}
 nav a:hover{background-size:100% 2px}
-.lang{min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.lang{min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:700 15px/1 "Noto Sans",system-ui,sans-serif;cursor:pointer}
 .lang:hover{background:var(--moon)}
 
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
@@ -49,7 +49,7 @@ nav a:hover{background-size:100% 2px}
 .hero h1 img{display:block;width:min(470px,100%);height:auto;margin:0 0 14px -8px}
 .hero p{max-width:34ch;margin-top:26px;font-size:clamp(19px,1.8vw,23px);line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--primary);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .1s}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--primary);color:#fff;font-size:18px;font-weight:700;text-decoration:none;transition:background-color .15s,transform .1s}
 .btn:hover{background:#9d42ff}.btn:active{transform:scale(.98)}
 .actions span{font-weight:700}
 
@@ -73,8 +73,8 @@ figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-b
 .how ol{counter-reset:n}
 .how li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:4px 28px;padding-block:32px}
 .how li+li{border-top:2px solid #ffffff40}
-.how li::before{content:counter(n);grid-row:span 2;width:1ch;font:700 76px/.85 Fredoka,system-ui,sans-serif;color:var(--moon)}
-.how h3{font-size:28px;font-weight:600;line-height:1.15}
+.how li::before{content:counter(n);grid-row:span 2;width:1ch;font:400 76px/.85 Faithful,system-ui,sans-serif;color:var(--moon)}
+.how h3{font-size:30px;font-weight:400;line-height:1.15}
 
 .sky,.sign,.end,footer{position:relative;margin-top:-1px}
 .sky{height:clamp(150px,19vw,280px);background:linear-gradient(var(--dusk),#e07f8e 55%,var(--peach));overflow:hidden}
@@ -83,7 +83,7 @@ figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-b
 .sign{background:linear-gradient(var(--peach),var(--dawn));color:var(--ink);padding-block:clamp(40px,6vw,80px) 60px}
 .sign .intro{max-width:62ch;margin-top:22px}
 .sign dl{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(40px,7vw,110px);margin-top:54px}
-.sign dt{font-size:26px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.sign dt{font-size:26px;font-weight:400;line-height:1.2;margin-bottom:8px}
 
 .end{color:var(--ink);background:var(--dawn)}
 .end>img{display:block;width:100%;min-height:600px;height:min(90vh,56vw);object-fit:cover;object-position:72% 60%;mask-image:linear-gradient(transparent,#000 26%)}
