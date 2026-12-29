@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>PokeMMI Launcher</title>
+<title>PokéMMI Launcher</title>
 <meta name="description" content="A free launcher that installs the mod pack of a private student server and starts Minecraft: Java Edition.">
 <link rel="canonical" href="https://n4yto.github.io/pokemmi/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PokeMMI Launcher">
+<meta property="og:title" content="PokéMMI Launcher">
 <meta property="og:description" content="One app to install the mod pack, keep it up to date and play.">
 <meta property="og:url" content="https://n4yto.github.io/pokemmi/">
 <meta property="og:image" content="https://n4yto.github.io/pokemmi/images/share.jpg">
@@ -34,7 +34,7 @@ a{color:inherit}
 .top{position:absolute;inset:0 0 auto;z-index:2}
 .top .wrap{display:flex;align-items:center;gap:32px;padding-block:22px}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;text-decoration:none}
-.brand img{width:38px;height:38px}
+.brand img{width:44px;height:44px}
 nav{display:flex;gap:28px}.lang{margin-left:auto}
 nav a{font-size:18px;font-weight:500;text-decoration:none;padding-block:10px;background:linear-gradient(#fff,#fff) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .2s ease-out}
 nav a:hover{background-size:100% 2px}
@@ -46,6 +46,7 @@ nav a:hover{background-size:100% 2px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--night) 2%,transparent 40%),linear-gradient(to right,#07041ce6,#07041c80 38%,transparent 66%)}
 .hero .wrap{position:relative;z-index:1;padding-block:110px 150px}
 .hero h1 span{display:block}
+.hero h1 img{display:block;width:min(470px,100%);height:auto;margin:0 0 14px -8px}
 .hero p{max-width:34ch;margin-top:26px;font-size:clamp(19px,1.8vw,23px);line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:12px;background:var(--primary);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .1s}
@@ -120,7 +121,7 @@ body{font-size:17px}nav{display:none}.brand{font-size:0}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="#main"><img src="images/logo.svg" alt="" width="38" height="38">PokeMMI</a>
+<a class="brand" href="#main"><img src="images/logo.png" alt="" width="44" height="44">PokéMMI</a>
 <nav aria-label="Sections">
 <a href="#look" data-fr="Le launcher">The launcher</a>
 <a href="#how" data-fr="Comment ça marche">How it works</a>
@@ -133,7 +134,7 @@ body{font-size:17px}nav{display:none}.brand{font-size:0}
 <section class="hero">
 <img src="images/banner-dark.webp" alt="" width="1672" height="941" fetchpriority="high">
 <div class="wrap">
-<h1><span>PokeMMI</span><span>Launcher</span></h1>
+<h1><img src="images/title.png" alt="PokéMMI" width="720" height="452"><span>Launcher</span></h1>
 <p data-fr="Une seule application pour installer le pack de mods de notre serveur étudiant, le garder à jour et lancer Minecraft: Java Edition.">One app to install the mod pack of our student server, keep it up to date and start Minecraft: Java Edition.</p>
 <div class="actions"><a class="btn" href="#look" data-fr="Voir le launcher">See the launcher</a><span data-fr="Gratuit, bientôt en test">Free, in testing soon</span></div>
 </div>
@@ -155,11 +156,11 @@ body{font-size:17px}nav{display:none}.brand{font-size:0}
 <div class="left">
 <h2 data-fr="Du téléchargement au jeu">From download to game</h2>
 <p data-fr="Pas de dossier à chercher, pas de mod à copier. Le launcher s'occupe du pack.">No folder to find, no mod to copy. The launcher takes care of the pack.</p>
-<img class="crop" src="images/launcher-install.webp" alt="The launcher downloading the mods, 41 %" width="786" height="262" loading="lazy">
+<img class="crop" src="images/launcher-install.webp" alt="The launcher downloading the mods, 46 %" width="786" height="372" loading="lazy">
 </div>
 <ol>
 <li><h3 data-fr="Installer">Install</h3><p data-fr="Chaque mod vient de son site d'origine. Si le téléchargement est coupé, il reprend où il en était.">Each mod comes from its original source. If the download is cut, it picks up where it stopped.</p></li>
-<li><h3 data-fr="Jouer">Play</h3><p data-fr="Le launcher prépare le profil du jeu, puis ouvre le launcher officiel de Minecraft.">The launcher prepares the game profile, then opens the official Minecraft Launcher.</p></li>
+<li><h3 data-fr="Jouer">Play</h3><p data-fr="Le launcher vérifie les fichiers et le compte, puis lance le jeu.">The launcher checks the files and the account, then starts the game.</p></li>
 <li><h3 data-fr="Réparer">Repair</h3><p data-fr="Chaque fichier est contrôlé. Un mod abîmé est remplacé, sans toucher aux mondes ni aux réglages du joueur.">Every file is checked. A damaged mod is replaced, and the player's worlds and settings stay untouched.</p></li>
 </ol>
 </div></section>
@@ -172,7 +173,7 @@ body{font-size:17px}nav{display:none}.brand{font-size:0}
 
 <section class="sign" id="sign-in"><div class="wrap">
 <h2 data-fr="Votre compte reste à vous">Your account stays yours</h2>
-<p class="intro" data-fr="Aujourd'hui, on se connecte dans le launcher officiel de Minecraft. Nous demandons l'accès aux services de Java Edition pour permettre la connexion depuis notre application. Cette version suivra ces règles.">Today, players sign in through the official Minecraft Launcher. We are asking for access to the Java Edition services so that they can sign in from our app. That version will follow these rules.</p>
+<p class="intro" data-fr="On se connecte avec son compte Microsoft, comme dans le launcher officiel. Voici les règles que suit l'application.">Players sign in with their Microsoft account, as in the official launcher. These are the rules the app follows.</p>
 <dl>
 <div><dt data-fr="Le mot de passe reste chez Microsoft">The password stays with Microsoft</dt><dd data-fr="La connexion se fait sur la page de Microsoft, dans le navigateur. L'application ne voit jamais le mot de passe.">Sign-in happens on Microsoft's page, in the browser. The app never sees the password.</dd></div>
 <div><dt data-fr="Il faut posséder le jeu">The game must be owned</dt><dd data-fr="L'application vérifie que le compte possède Minecraft: Java Edition. Sinon, le jeu ne démarre pas.">The app checks that the account owns Minecraft: Java Edition. If not, the game does not start.</dd></div>
