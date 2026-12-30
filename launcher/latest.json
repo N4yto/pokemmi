@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "pub_date": "2026-12-30T14:42:08Z",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://n4yto.github.io/pokemmi/launcher/PokeMMI_0.2.0_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVGFscFNGTjJPa0t1SjBveWlkTE5wR1VjVEp0THV0U3FnR1NFdG9YT0h1L21aRXFWR05WdDJTZlNRNFVKQW1jWkJ5Zk9ZSzlhRFUrTllScWZWbHJVRmJKdS9EdnNzcXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQxNzAwCWZpbGU6UG9rZU1NSV8wLjIuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjAKbFU2SHA5YlRUMnpUbGhvRTFQRE1Ua0xZV20wRkszTUloOUh5RWx0K1NHNkQrbExyTmlnOUthWE1CQURDcjkzVUh3OW5XUU4yVnpYSjdub0pHN0V5QVE9PQo="
+    },
+    "darwin-aarch64": {
+      "url": "https://n4yto.github.io/pokemmi/launcher/PokeMMI_0.2.0_universal.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVGFscFNGTjJPa0dGaVJTVzdKNTRqNnN2R3JpcGlLcnBVbWdRQ3dtbExieC9yVVQxUzc2ekRKQ0E2dlhaVDU5V2VYeVZ4MDZzS3I5SlZYQlZWZTJGN2VZUmtnYlhnSmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQwNzE4CWZpbGU6UG9rZU1NSS5hcHAudGFyLmd6CXZlcnNpb246MC4yLjAKMGRIbE44eTB5Nlh2cEZoMVo5NUZOSlBtZml6eE1rczZuWjlsMjducFJHR2dra1BSTHdLcXRWMld4Mk5NZlpjRmtDUDRTZFl4VnhTSnVQcnpLYVFNQXc9PQo="
+    },
+    "darwin-x86_64": {
+      "url": "https://n4yto.github.io/pokemmi/launcher/PokeMMI_0.2.0_universal.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVGFscFNGTjJPa0dGaVJTVzdKNTRqNnN2R3JpcGlLcnBVbWdRQ3dtbExieC9yVVQxUzc2ekRKQ0E2dlhaVDU5V2VYeVZ4MDZzS3I5SlZYQlZWZTJGN2VZUmtnYlhnSmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjQwNzE4CWZpbGU6UG9rZU1NSS5hcHAudGFyLmd6CXZlcnNpb246MC4yLjAKMGRIbE44eTB5Nlh2cEZoMVo5NUZOSlBtZml6eE1rczZuWjlsMjducFJHR2dra1BSTHdLcXRWMld4Mk5NZlpjRmtDUDRTZFl4VnhTSnVQcnpLYVFNQXc9PQo="
+    }
+  }
+}
