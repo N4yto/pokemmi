@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minecraft": "1.21.1",
   "fabric_loader": "0.20.1",
   "memory_mb": 6144,
@@ -540,6 +540,14 @@
       "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
     },
     {
+      "path": "global_packs/required_resources/CCC_2.2.zip",
+      "urls": [
+        "https://cdn.modrinth.com/data/qoL4kNxC/versions/ncgWHOoL/CCC_2.2.zip"
+      ],
+      "size": 17433328,
+      "sha512": "db71ac5a49207e886d53746926c9c729c4f6d16a8ae88093e744b49f390fded504b1c51209cef73114768ee0888c984f2f48c9a91e913c39b7c87fc020e926ca"
+    },
+    {
       "path": "mods/Cobbreeding-fabric-2.4.1.jar",
       "urls": [
         "https://cdn.modrinth.com/data/ItmVb4zY/versions/QEX1BKMf/Cobbreeding-fabric-2.4.1.jar"
@@ -876,6 +884,62 @@
       "sha512": "5216c7ed5b8c3688f2cbb50afe363ed87e523acc85a3396684388d529e15662a9cf3e356e73532ea89183ce230ff5f329911797232655978f6e8cdb77acb6c6c"
     },
     {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/capture.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/b1a2b35c147abd52/capture.png"
+      ],
+      "size": 4756,
+      "sha512": "b1a2b35c147abd528ac41d3982a7ad6faf714779e843578ccb0958ddb0cd92b5b0c3b831a8f2f0541490f33cdffd2e21679af42dafd0b588b465dcaceca7bc2e"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/centre.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/18d67af8c380beda/centre.png"
+      ],
+      "size": 3826,
+      "sha512": "18d67af8c380beda940f74002e21a4613a727de343bc0b949cee06afe6f1b206f076d5b7192ac378860e839353d77fb2c096503428ba5b0ec47f462812acc020"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/combat.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/a1f3f5d26c09ed9a/combat.png"
+      ],
+      "size": 2235,
+      "sha512": "a1f3f5d26c09ed9a2d714331fb796d9e938f2db260e80ab5d6556d1a1ebf3703a4a5c4bb4a8bec0672f476f180c68770929dc3230c05fb39bd0434fecce2bab3"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/direction.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/f6fbac56764a4467/direction.png"
+      ],
+      "size": 3950,
+      "sha512": "f6fbac56764a4467f3b01513f09133fcf145302e5651f2877e11afa83153f0e979983171d8ab4db6c10e6d070a43df489920473574516b51fc813eb7088ce2c3"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/eleve.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/05058df9f0bf2d13/eleve.png"
+      ],
+      "size": 5169,
+      "sha512": "05058df9f0bf2d1306ad8497305e3aa1d8142a57c9e310f99298572d7cf5d72f5e7895cd98dfa02ffb7a931fc6d43674dcffcc5c4f51265ac3355e1ffe06168d"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/examinateur.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/22f8e9123d64f363/examinateur.png"
+      ],
+      "size": 3994,
+      "sha512": "22f8e9123d64f36362771df62e7f6354e222b642e831ce1c36822b6a9d3268509c4976d58c03a8d9f11831d19729c9ad6e0c92f97491e45f1ef85dcabe285351"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/textures/npc/equipe/terrain.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/3923378c1ebe3494/terrain.png"
+      ],
+      "size": 3483,
+      "sha512": "3923378c1ebe34949e5d398ddcf077eda285a3f2db2c0ec24a4cd3d662274c68313a19650f7e47ae67f043de063e454bd64c836b84a0721f6125d32e431da7ef"
+    },
+    {
       "path": "global_packs/required_resources/pokemmi_defis/assets/pokemmi/textures/item/badge/1.png",
       "urls": [
         "https://n4yto.github.io/pokemmi/pack/4e592e7c4e318807/1.png"
@@ -1066,6 +1130,22 @@
       ],
       "size": 1527,
       "sha512": "7080968e8892a51e7aee654ed5cf404fbf211f70c77067ed62f8dc80387d7405cbaedce26601cb67bede8a893862e08a25c4488d1d835e3852e84f99de36392d"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/assets/pokemmi/textures/font/diplome.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/25ac67793cf46bc6/diplome.png"
+      ],
+      "size": 3309,
+      "sha512": "25ac67793cf46bc6dfd99d0d45aad4ded531ed6c940b7c8951d632d8012ada5b005277d253a60f49d81ee4d9d8dcf536e9372deab7161a59b14fcc445290703c"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/assets/pokemmi/textures/item/diplome.png",
+      "urls": [
+        "https://n4yto.github.io/pokemmi/pack/a5fd585c913dea78/diplome.png"
+      ],
+      "size": 547,
+      "sha512": "a5fd585c913dea78123b0960d5ac580b64d66f5db8cb036c2abfa83d3f3ca9359a239ea72a9edfa8be29c3133d150bc97861940bb4e812660de5220b01cb8b13"
     },
     {
       "path": "global_packs/required_resources/pokemmi_histoire/assets/pokemmi/textures/npc/cartographe.png",
@@ -8813,6 +8893,25 @@
       "sha512": "7125d68da994f4e1078476cf6493b66cff3f219c52dc78d0aec00a2b555f32a66b43425af9c84807f758a3a9364db0c09cf1bf1a7e68fe83cd65abda0939ef2a"
     },
     {
+      "path": "global_packs/required_data/pokemmi_academie/data/minecraft/tags/function/load.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"values\": [",
+            "    \"pokemmi:academie/rhabiller\"",
+            "  ]",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "2ef32b9f1cbf7381b6acf14ebbbc35d656c0ff19dea24c6ad75df97329c2665cb093c8a2d5d715e5c5aa0f2aebced41ad2e50ccfa6beb0986cbed158306577ba"
+    },
+    {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/accueil.json",
       "from": null,
       "edits": [
@@ -8829,7 +8928,7 @@
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
             "    \"background\": \"minecraft:textures/gui/advancements/backgrounds/adventure.png\",",
-            "    \"description\": \"Va voir la Direction de l'Académie, au spawn.\",",
+            "    \"description\": \"Va voir la Direction de l'Académie, Léa · Direction de l'Académie, dans le hall du château, au nord de la ville.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"cobblemon:poke_ball\"",
@@ -8842,7 +8941,7 @@
           ]
         }
       ],
-      "sha512": "836e0b9661951ba909f3785ca3ccd1054536c1c9114cde7d9269cbdee3b24f2e76959984b2de17785763b476d8d18b1ca39d4159ceead0fa17565c09c0a232c9"
+      "sha512": "79fc4007306d2f191c44feea8c898800cb64076b70ee79fc1ffbde8b5b6f172c1c2c804d6f2f9e7e8236e71717044d135e7063bf273bdc76ad2b617d6a94192c"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/arenes.json",
@@ -8926,6 +9025,15 @@
             "    \"capture\": {",
             "      \"conditions\": {",
             "        \"count\": 1,",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.capture\\\"]}\"",
+            "            }",
+            "          }",
+            "        ],",
             "        \"type\": \"any\"",
             "      },",
             "      \"trigger\": \"cobblemon:catch_pokemon\"",
@@ -8933,7 +9041,7 @@
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Capture un Pokémon sauvage.\",",
+            "    \"description\": \"Écoute le Prof de capture, Tanguy · Prof de capture (aile gauche), puis capture un Pokémon sauvage.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"cobblemon:poke_ball\"",
@@ -8949,7 +9057,7 @@
           ]
         }
       ],
-      "sha512": "e59d9de8e5d5049df18301f342de17dc5f87ace5a71aac79cd1f7833ea2b76c5f7e8242dbf1191f847ad3adc4dbd4a92f0a86beed7815913b6e3b9ec447022ad"
+      "sha512": "6493af04a22369463194c5b110489b1b51330f5539cc7dca461a7aca45a7544d5e719814bd7fcf1657107cb9cf46b64ad630c23c148659dea4c1a36228909337"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/centre.json",
@@ -8972,6 +9080,15 @@
             "              }",
             "            }",
             "          }",
+            "        ],",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.centre\\\"]}\"",
+            "            }",
+            "          }",
             "        ]",
             "      },",
             "      \"trigger\": \"minecraft:default_block_use\"",
@@ -8987,6 +9104,15 @@
             "              }",
             "            }",
             "          }",
+            "        ],",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.centre\\\"]}\"",
+            "            }",
+            "          }",
             "        ]",
             "      },",
             "      \"trigger\": \"minecraft:default_block_use\"",
@@ -8994,7 +9120,7 @@
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Utilise une Machine de soin et un PC.\",",
+            "    \"description\": \"Écoute le Responsable du Centre, Toine · Responsable du Centre (aile droite), puis utilise une Machine de soin et un PC.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"cobblemon:healing_machine\"",
@@ -9010,7 +9136,7 @@
           ]
         }
       ],
-      "sha512": "f11971a421cc616c2c226b718f17099755ecc2255e35677181a524fb8afae59c9afe82a4c381c832284469e7bade4ba1e9ff66099332509b063b897c0863fd60"
+      "sha512": "f49d5e6c1c9113cded949337278e1248a4af72b571ca8f568bdf4e20dc12659f4ce7e265af0d154c470c2879f6647f66bb28e4f25dff7b0f68845692b9900000"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/collection.json",
@@ -9061,7 +9187,16 @@
             "        \"battle_types\": [",
             "          \"pvn\"",
             "        ],",
-            "        \"count\": 0",
+            "        \"count\": 0,",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.combat\\\"]}\"",
+            "            }",
+            "          }",
+            "        ]",
             "      },",
             "      \"trigger\": \"cobblemon:battles_won\"",
             "    },",
@@ -9070,17 +9205,26 @@
             "        \"battle_types\": [",
             "          \"pvw\"",
             "        ],",
-            "        \"count\": 0",
+            "        \"count\": 0,",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.combat\\\"]}\"",
+            "            }",
+            "          }",
+            "        ]",
             "      },",
             "      \"trigger\": \"cobblemon:battles_won\"",
             "    }",
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Bats un Pokémon sauvage, puis un dresseur.\",",
+            "    \"description\": \"Écoute le Prof de combat, Noa · Prof de combat (arène, au fond de l'aile gauche), puis bats un Pokémon sauvage et un dresseur.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
-            "      \"id\": \"cobblemon:exp_candy_m\"",
+            "      \"id\": \"cobblemon:exp_candy_xs\"",
             "    },",
             "    \"title\": \"Cours 4 : le combat\"",
             "  },",
@@ -9093,7 +9237,7 @@
           ]
         }
       ],
-      "sha512": "920bd729f6ffae7f4481be19f93b448de46baf96c81290a36bd5db225d4588be5e1d5665a9fdf42e6483f9576f759a4b05e60145103baf73c62d4bdb46923554"
+      "sha512": "457b18b9fcda0f42e35731a0953a11367af79c5f419c7a4f351b7cf0f1ba03ae54cb4bf9dc974c2d55a24d953d6f0832e872c9704ef3789aed3833e6c691c3bd"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/commerce.json",
@@ -9125,6 +9269,13 @@
             "                \"type\": \"minecraft:player\"",
             "              }",
             "            }",
+            "          },",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.commerce\\\"]}\"",
+            "            }",
             "          }",
             "        ]",
             "      },",
@@ -9133,7 +9284,7 @@
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Achète un objet dans une boutique.\",",
+            "    \"description\": \"Écoute le Responsable du Centre, Toine · Responsable du Centre, puis achète un objet dans une boutique.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"minecraft:emerald\"",
@@ -9149,7 +9300,7 @@
           ]
         }
       ],
-      "sha512": "32d4f8e16c14e7d1e7c6bde77b46352ea6367d058b6b52f68a2edc0c9377db3efef1cf5f84e1d6f645b6b120266149d32a3a265ff5b8ec268efff04245291ed6"
+      "sha512": "f6a4eb56cd5cd545f31e72afe94e98bc1dc0f5e7e5236ebb1fec92e917422f28f65946c41d0a65ae12c689f745257565d2bb24f86d8b318307097884e79b42f9"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/diplome.json",
@@ -9201,7 +9352,7 @@
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Réussis la théorie, puis bats le jury.\",",
+            "    \"description\": \"Réussis la théorie, puis bats le jury, à l'étage au-dessus du hall.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"minecraft:book\"",
@@ -9214,7 +9365,7 @@
           ]
         }
       ],
-      "sha512": "247a03eedfc37c13abba528a925e3146cb2d3575eb2348b82ad6f135c75a331f3817eb75e353cb9de5e7a89f4f47ec30243e37b0a6c13b4079ee8a82ab0072c6"
+      "sha512": "fc1c138ba7bd8319cd6f55f119db240598b32ae07ddfb4b8b4a47fa035402ac4fed789567bafb77efb59db4c06b71e199b34be0e3a5c84249d4722b7b3c1174a"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/legendaires.json",
@@ -9708,6 +9859,15 @@
             "    \"capture\": {",
             "      \"conditions\": {",
             "        \"count\": 5,",
+            "        \"player\": [",
+            "          {",
+            "            \"condition\": \"minecraft:entity_properties\",",
+            "            \"entity\": \"this\",",
+            "            \"predicate\": {",
+            "              \"nbt\": \"{Tags:[\\\"pokemmi.lecon.terrain\\\"]}\"",
+            "            }",
+            "          }",
+            "        ],",
             "        \"type\": \"any\"",
             "      },",
             "      \"trigger\": \"cobblemon:catch_pokemon\"",
@@ -9715,7 +9875,7 @@
             "  },",
             "  \"display\": {",
             "    \"announce_to_chat\": false,",
-            "    \"description\": \"Capture cinq Pokémon en tout.\",",
+            "    \"description\": \"Écoute le Prof de terrain, Kilian · Prof de terrain (serre, au fond de l'aile droite), puis capture jusqu'à en avoir cinq.\",",
             "    \"frame\": \"task\",",
             "    \"icon\": {",
             "      \"id\": \"cobblemon:great_ball\"",
@@ -9731,7 +9891,7 @@
           ]
         }
       ],
-      "sha512": "93ef17fe76b603c696d34cf5b511ed15c61270bc8b11f530419bacaab6d70e1a3897d4ea784f54b2807d380539d689d015d28aa86efc8c08670bb3a9b2a95861"
+      "sha512": "01431667c066b25c97ed387b1b0f9f0ca314a0ebe7337d2b5d4261db2ea76a178cfb995592e57bfabdb8792022cc72cfdc905f50db09404f5b60c4b6f904c75e"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/advancement/academie/theorie.json",
@@ -9775,6 +9935,7 @@
             "  \"escapeAction\": \"q.dialogue.close();\",",
             "  \"initializationAction\": [",
             "    \"q.run_script('pokemmi:academie_collection');\",",
+            "    \"(!q.player.has_advancement('pokemmi:academie/capture')) ? q.player.add_tag('pokemmi.lecon.capture') : 0;\",",
             "    \"q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/capture') && !q.player.has_tag('pokemmi.vu.capture')) ? 'capture_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/capture')) ? 'capture-lecon' : ((q.player.has_advancement('pokemmi:academie/collection') && !q.player.has_tag('pokemmi.vu.collection')) ? 'collection_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/collection') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'collection-lecon' : ((q.player.has_advancement('pokemmi:academie/collection') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'collection_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/capture')) ? 'capture_fin-bravo' : 'capture_fin-bravo')))))));\"",
             "  ],",
             "  \"pages\": [",
@@ -9838,7 +9999,7 @@
             "        \"vertical\": true",
             "      },",
             "      \"lines\": [",
-            "        \"Ta première capture ! Tu as reçu des Poké Balls et des Potions. Passe au Centre Pokémon.\"",
+            "        \"Ta première capture ! Voici balls et Potions. Va voir le Responsable du Centre, Toine · Responsable du Centre : première salle de l'aile droite.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -9905,7 +10066,7 @@
           ]
         }
       ],
-      "sha512": "e7084ad1f40b2c868735dec60dea40280a104ffeebd4aa81c0f5122a30e9880f6a68508ad6f61c4fa24b58a51eea52c34b2bf95cfc2533646f307136657aba79"
+      "sha512": "02dccbf6cee5ab8dcc0a853bf5ad8377efcb343571e8031d067bf6a95759c1f1efad072a41c26cd34c0938788f0b58a002aef6d9dcd89d6e0f94407ebdaa4ca6"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/dialogues/academie_centre.json",
@@ -9918,6 +10079,8 @@
             "{",
             "  \"escapeAction\": \"q.dialogue.close();\",",
             "  \"initializationAction\": [",
+            "    \"(!q.player.has_advancement('pokemmi:academie/centre')) ? q.player.add_tag('pokemmi.lecon.centre') : 0;\",",
+            "    \"(!q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? q.player.add_tag('pokemmi.lecon.commerce') : 0;\",",
             "    \"q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/centre') && !q.player.has_tag('pokemmi.vu.centre')) ? 'centre_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/centre')) ? 'centre-lecon' : ((q.player.has_advancement('pokemmi:academie/commerce') && !q.player.has_tag('pokemmi.vu.commerce')) ? 'commerce_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'commerce-lecon' : ((q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'commerce_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/centre')) ? 'centre_fin-bravo' : 'centre_fin-bravo')))))));\"",
             "  ],",
             "  \"pages\": [",
@@ -9970,7 +10133,7 @@
             "        \"vertical\": true",
             "      },",
             "      \"lines\": [",
-            "        \"Parfait. Tu as reçu trois Rappels pour les mauvais jours. Le Prof de combat t'attend.\"",
+            "        \"Parfait. Tu as reçu trois Rappels. Va voir le Prof de combat, Noa · Prof de combat : dans l'arène, au fond de l'aile gauche.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -9978,7 +10141,7 @@
             "      \"id\": \"commerce-consigne\",",
             "      \"input\": \"q.dialogue.close();\",",
             "      \"lines\": [",
-            "        \"Achète un objet dans une boutique, puis reviens me voir.\"",
+            "        \"La Boutique est en ville, avec huit stands. Achète un objet, puis reviens me voir ici.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -10061,7 +10224,7 @@
           ]
         }
       ],
-      "sha512": "a331b41f45cba47d65558d0a96baa2724dcffaea804148478f46ff65035b8f0cb825c24c6a7afda7c7b356015c5d3cd79bb530c597e290b87921e62e2c2624c5"
+      "sha512": "f62b6ae5690bbe1b6be49adfe88b8101641aa07e6cd5a74a0495be2ecf53eab6dc6718f9ad9de4c1f04ce9a3abd4a5a7289b6ac5806179f36a08ce10af27438f"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/dialogues/academie_combat.json",
@@ -10074,6 +10237,7 @@
             "{",
             "  \"escapeAction\": \"q.dialogue.close();\",",
             "  \"initializationAction\": [",
+            "    \"(!q.player.has_advancement('pokemmi:academie/combat')) ? q.player.add_tag('pokemmi.lecon.combat') : 0;\",",
             "    \"q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/combat') && !q.player.has_tag('pokemmi.vu.combat')) ? 'combat_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/combat')) ? 'combat-lecon' : ((q.player.has_advancement('pokemmi:academie/arenes') && !q.player.has_tag('pokemmi.vu.arenes')) ? 'arenes_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/arenes') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'arenes-lecon' : ((q.player.has_advancement('pokemmi:academie/arenes') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'arenes_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/combat')) ? 'combat_fin-bravo' : 'combat_fin-bravo')))))));\"",
             "  ],",
             "  \"pages\": [",
@@ -10081,7 +10245,7 @@
             "      \"id\": \"combat-consigne\",",
             "      \"input\": \"q.dialogue.close();\",",
             "      \"lines\": [",
-            "        \"Bats un Pokémon sauvage, puis un dresseur. Mon élève, juste à côté, ne demande que ça.\"",
+            "        \"Bats un Pokémon sauvage, puis un dresseur. Mon élève, à l'autre bout de l'arène, ne demande que ça.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -10145,7 +10309,7 @@
             "        \"vertical\": true",
             "      },",
             "      \"lines\": [",
-            "        \"Bien joué. Tu as reçu des Bonbons Exp. Le Prof de terrain va te faire sortir.\"",
+            "        \"Bien joué. Tu as reçu des Bonbons Exp. Va voir le Prof de terrain, Kilian · Prof de terrain : dans la serre, au fond de l'aile droite.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -10217,7 +10381,7 @@
           ]
         }
       ],
-      "sha512": "be92faff4ad8b538113d0ea96cda563a2c770d783a94e77b0c279408e38b2656c1f2d13cf683773a16823194c330d5dbce9c25331adf6ed482f83949f5d23867"
+      "sha512": "ab73d8213a0c367545978684e48b3b824132aa949199a5fe699e2f984e8fdb2eff944d4edfa0c869990ee51c5cc4f5d658ff18d225be6b97f21b689e4f694f4f"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/dialogues/academie_direction.json",
@@ -10262,7 +10426,7 @@
             "    },",
             "    {",
             "      \"id\": \"accueil-debutant\",",
-            "      \"input\": \"q.player.add_tag('pokemmi.vu.accueil'); q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/accueil') && !q.player.has_tag('pokemmi.vu.accueil')) ? 'accueil-bonjour' : ((q.player.has_advancement('pokemmi:academie/rentree') && !q.player.has_tag('pokemmi.vu.rentree')) ? 'rentree_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree-starter' : ((!q.player.has_advancement('pokemmi:academie/diplome') && q.player.has_advancement('pokemmi:academie/examen')) ? 'diplome-remise' : ((q.player.has_advancement('pokemmi:academie/legende') && !q.player.has_tag('pokemmi.vu.legende')) ? 'legende_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende-lecon' : ((q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/accueil')) ? 'accueil-bonjour' : 'accueil-bonjour'))))))))));\",",
+            "      \"input\": \"q.dialogue.set_page('accueil-plan');\",",
             "      \"lines\": [",
             "        \"Cinq cours, dans l'ordre que tu veux, puis un examen. Le diplôme ouvre le train et les quêtes légendaires. Les arènes sont déjà ouvertes.\"",
             "      ],",
@@ -10272,7 +10436,15 @@
             "      \"id\": \"accueil-habitue\",",
             "      \"input\": \"q.player.add_tag('pokemmi.vu.accueil'); q.dialogue.close();\",",
             "      \"lines\": [",
-            "        \"Très bien. Le jury t'attend. Les cours restent ouverts si tu veux leurs récompenses.\"",
+            "        \"Très bien. Va voir le Jury de l'Académie, Kiara · Jury de l'Académie : à l'étage, au-dessus du hall. Les cours restent ouverts.\"",
+            "      ],",
+            "      \"speaker\": \"npc\"",
+            "    },",
+            "    {",
+            "      \"id\": \"accueil-plan\",",
+            "      \"input\": \"q.player.add_tag('pokemmi.vu.accueil'); q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/accueil') && !q.player.has_tag('pokemmi.vu.accueil')) ? 'accueil-bonjour' : ((q.player.has_advancement('pokemmi:academie/rentree') && !q.player.has_tag('pokemmi.vu.rentree')) ? 'rentree_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree-starter' : ((!q.player.has_advancement('pokemmi:academie/diplome') && q.player.has_advancement('pokemmi:academie/examen')) ? 'diplome-remise' : ((q.player.has_advancement('pokemmi:academie/legende') && !q.player.has_tag('pokemmi.vu.legende')) ? 'legende_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende-lecon' : ((q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/accueil')) ? 'accueil-bonjour' : 'accueil-bonjour'))))))))));\",",
+            "      \"lines\": [",
+            "        \"En entrant, aile gauche : la capture, puis le combat au fond. Aile droite : le Centre, puis le terrain au fond. L'examen est à l'étage.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -10317,7 +10489,7 @@
             "        \"vertical\": true",
             "      },",
             "      \"lines\": [",
-            "        \"Beau choix. Tu as reçu dix Poké Balls. Va voir le Prof de capture.\"",
+            "        \"Beau choix. Tu as reçu dix Poké Balls. Va voir le Prof de capture, Tanguy · Prof de capture : première salle de l'aile gauche en entrant.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -10389,7 +10561,7 @@
           ]
         }
       ],
-      "sha512": "f697bc9d97326bf8c402a0d445da1bf5ae6d1efc7a2bfc36dae5e17f9b1b93976a9f0053fe61dcce296d3e8568d4aefb3184d3712899b788176b1c55bf916de5"
+      "sha512": "74ea9ad5ee8562cb80427ff2e6892509f214679a140f4d9ca715843be833a657745e58ce9f3a8014af33bb9f8d3d61c33aec8b87f10253d2bd5330f60f66d6c9"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/dialogues/academie_eleve.json",
@@ -10497,7 +10669,7 @@
             "      \"id\": \"examen_reussi-bravo\",",
             "      \"input\": \"q.player.add_tag('pokemmi.vu.examen'); q.dialogue.close();\",",
             "      \"lines\": [",
-            "        \"Théorie et pratique validées. La Direction a quelque chose pour toi.\"",
+            "        \"Théorie et pratique validées. Va voir la Direction de l'Académie, Léa · Direction de l'Académie : en bas, dans le hall.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -11251,7 +11423,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 0;\",",
-            "            \"text\": \"De son espèce\",",
+            "            \"text\": \"De l'endroit où il vit\",",
             "            \"value\": \"t0r0\"",
             "          },",
             "          {",
@@ -11269,7 +11441,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 0;\",",
-            "            \"text\": \"De la distance\",",
+            "            \"text\": \"De l'heure\",",
             "            \"value\": \"t0r2\"",
             "          },",
             "          {",
@@ -11287,7 +11459,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 1;\",",
-            "            \"text\": \"De la distance\",",
+            "            \"text\": \"De l'heure\",",
             "            \"value\": \"t1r2\"",
             "          },",
             "          {",
@@ -11297,7 +11469,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 1;\",",
-            "            \"text\": \"De son espèce\",",
+            "            \"text\": \"De l'endroit où il vit\",",
             "            \"value\": \"t1r0\"",
             "          },",
             "          {",
@@ -11306,7 +11478,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 2;\",",
-            "            \"text\": \"De la distance\",",
+            "            \"text\": \"De l'heure\",",
             "            \"value\": \"t2r2\"",
             "          },",
             "          {",
@@ -11316,7 +11488,7 @@
             "              \"q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');\"",
             "            ],",
             "            \"isVisible\": \"v.tour == 2;\",",
-            "            \"text\": \"De son espèce\",",
+            "            \"text\": \"De l'endroit où il vit\",",
             "            \"value\": \"t2r0\"",
             "          },",
             "          {",
@@ -11352,7 +11524,7 @@
           ]
         }
       ],
-      "sha512": "66aa22e740c94a8e6f8c0b5b78d5b7a4a36be6b1b7005bb869247f22b96f9c65034fdd70cd755cdaa8b305e20b12d6e5d3153c9d20464126f43382b51de451b1"
+      "sha512": "47f4cca70c3621243e461d6ec74f304274a96a6561ee0fc07bcefe3af5ab78c669f0b8eebcecc61da9e1c8dfb5b690327308eb0544ce533a1576abebe0f4d436"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/dialogues/academie_terrain.json",
@@ -11365,6 +11537,7 @@
             "{",
             "  \"escapeAction\": \"q.dialogue.close();\",",
             "  \"initializationAction\": [",
+            "    \"(!q.player.has_advancement('pokemmi:academie/terrain')) ? q.player.add_tag('pokemmi.lecon.terrain') : 0;\",",
             "    \"q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/terrain') && !q.player.has_tag('pokemmi.vu.terrain')) ? 'terrain_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/terrain')) ? 'terrain-lecon' : ((q.player.has_advancement('pokemmi:academie/legendaires') && !q.player.has_tag('pokemmi.vu.legendaires')) ? 'legendaires_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legendaires') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legendaires-lecon' : ((q.player.has_advancement('pokemmi:academie/legendaires') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legendaires_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/terrain')) ? 'terrain_fin-bravo' : 'terrain_fin-bravo')))))));\"",
             "  ],",
             "  \"pages\": [",
@@ -11388,7 +11561,7 @@
             "      \"id\": \"terrain-lecon\",",
             "      \"input\": \"q.dialogue.set_page('terrain-biomes');\",",
             "      \"lines\": [",
-            "        \"Le niveau d'un sauvage dépend de son espèce, pas de ton équipe ni de la distance. Regarde-le avant de te battre.\"",
+            "        \"Les sauvages sont faibles autour de la ville. Leur niveau monte petit à petit, d'une arène à la suivante. Regarde-le avant de te battre.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -11425,7 +11598,7 @@
             "        \"vertical\": true",
             "      },",
             "      \"lines\": [",
-            "        \"Te voilà prêt. Tu as reçu dix Super Balls pour la route. Il reste l'examen.\"",
+            "        \"Te voilà prêt. Voici dix Super Balls. Va voir le Jury de l'Académie, Kiara · Jury de l'Académie pour l'examen : à l'étage, au-dessus du hall.\"",
             "      ],",
             "      \"speaker\": \"npc\"",
             "    },",
@@ -11489,7 +11662,7 @@
           ]
         }
       ],
-      "sha512": "0d735ba6ef6a4ffa3e31fe0c3a0093c243cd760e8f51b70f994c461a4eb2ea9a1dbfd61b20dc9f1984e4a0ec5e07e6a2d8d4398a65b715b4b9d3d833e913f67e"
+      "sha512": "07f04903b9c4e9ea75a26ce3e5b9fa270faa6c58e290b6c07df6373fe2c330a9cb08c7b78b1fd6eebebe3a147ef5172946cbc2caaeac1a742c15e8b9c4ed6aa2"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/creer.mcfunction",
@@ -11520,6 +11693,125 @@
         }
       ],
       "sha512": "f3239588230979deafacc0ea95e8759c614215e8a2eaf839a9ef2e245c3949a1bb8647dc7d1e42ebdd6c9ba719e2c74da65029e896daf86cf85a3a387f1c1a3e"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/au_sac.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "$give @s minecraft:written_book[minecraft:custom_model_data=1,minecraft:enchantment_glint_override=false,minecraft:written_book_content={title:\"Diplôme de l’Académie\",author:\"La Direction\",pages:['[{\"color\":\"white\",\"font\":\"pokemmi:diplome\",\"text\":\"\"},{\"color\":\"black\",\"text\":\"\\\\n\\\\n\\\\n\\\\n        \"},{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"DIPLÔME\"},{\"color\":\"black\",\"text\":\"\\\\n      de l’Académie\\\\n   décerné à\\\\n   \"},{\"bold\":true,\"color\":\"#1F3F7A\",\"text\":\"$(nom)\"},{\"color\":\"black\",\"text\":\"\\\\n\\\\n   Cinq cours suivis\\\\n   Examen réussi\\\\n\\\\n   \"},{\"color\":\"#8B6014\",\"italic\":true,\"text\":\"La Direction\"}]','[{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"Ce diplôme t’ouvre :\\\\n\\\\n\"},{\"bold\":false,\"color\":\"black\",\"text\":\"- le train, à la gare\\\\n- les quêtes légendaires\\\\n\\\\n\"},{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"Ta première arène :\\\\n\"},{\"bold\":false,\"color\":\"black\",\"text\":\"l’arène Combat, tout près, à l’est de la ville.\"}]']}]",
+            ""
+          ]
+        }
+      ],
+      "sha512": "27da918b6a540b9b2fce401ddeee90458b54b6f3c98f920ebb759a1aefd5c84679fb0322e7f0c82af9158a92b5d60436732805fc442168628a37337cd91e79d8"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/donner.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "$execute if items entity @s weapon.mainhand * run return run function pokemmi:academie/diplome/au_sac {nom:\"$(nom)\"}",
+            "$item replace entity @s weapon.mainhand with minecraft:written_book[minecraft:custom_model_data=1,minecraft:enchantment_glint_override=false,minecraft:written_book_content={title:\"Diplôme de l’Académie\",author:\"La Direction\",pages:['[{\"color\":\"white\",\"font\":\"pokemmi:diplome\",\"text\":\"\"},{\"color\":\"black\",\"text\":\"\\\\n\\\\n\\\\n\\\\n        \"},{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"DIPLÔME\"},{\"color\":\"black\",\"text\":\"\\\\n      de l’Académie\\\\n   décerné à\\\\n   \"},{\"bold\":true,\"color\":\"#1F3F7A\",\"text\":\"$(nom)\"},{\"color\":\"black\",\"text\":\"\\\\n\\\\n   Cinq cours suivis\\\\n   Examen réussi\\\\n\\\\n   \"},{\"color\":\"#8B6014\",\"italic\":true,\"text\":\"La Direction\"}]','[{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"Ce diplôme t’ouvre :\\\\n\\\\n\"},{\"bold\":false,\"color\":\"black\",\"text\":\"- le train, à la gare\\\\n- les quêtes légendaires\\\\n\\\\n\"},{\"bold\":true,\"color\":\"#8B1A1C\",\"text\":\"Ta première arène :\\\\n\"},{\"bold\":false,\"color\":\"black\",\"text\":\"l’arène Combat, tout près, à l’est de la ville.\"}]']}]",
+            ""
+          ]
+        }
+      ],
+      "sha512": "c42b6dfaaf5a83b98c22e827fd695b05bc4940fcc3018c8920c5d6d6075bb8c3779a723327a14c5c63f8202aadadcf1281b2f6018e7bb195a275a2d1d78c402e"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/lancer.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "execute as @a[tag=pokemmi.diplome] at @s at @e[type=cobblemon:npc,distance=..20,sort=nearest,limit=1] run summon minecraft:item_display ~ ~1.3 ~ {Tags:[\"pokemmi.vol_diplome\"],teleport_duration:10,billboard:\"center\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.4f,0.4f,0.4f]},item:{id:\"minecraft:written_book\",count:1,components:{\"minecraft:custom_model_data\":1,\"minecraft:enchantment_glint_override\":false}}}",
+            "schedule function pokemmi:academie/diplome/voler 2t append",
+            ""
+          ]
+        }
+      ],
+      "sha512": "9a91929a447e86bdee6bd3001368a5133ee23decdbd5ec2990d909135e4808eeb37ea07d38f2b29d68e102becb767514a551755436cbbc517c307a2257fa91d0"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/prendre.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "kill @e[type=minecraft:item_display,tag=pokemmi.vol_diplome]",
+            "execute as @a[tag=pokemmi.diplome] at @s run function pokemmi:academie/diplome/recevoir",
+            "tag @a remove pokemmi.diplome",
+            ""
+          ]
+        }
+      ],
+      "sha512": "e834ace9dc7bc1416ca0c4a3e3217b7b439b9e7a03ef217c3fa28166d9b2cbfa696cb593703b0245dab50f4b907d71bafbcd3315d7d14f10f07abcc36d60c825"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/recevoir.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "function pokemmi:arenes/ranger_la_main",
+            "data modify storage pokemmi:diplome nom set value \"\"",
+            "summon minecraft:item_display ~ ~ ~ {Tags:[\"pokemmi.nom\"]}",
+            "loot replace entity @e[type=minecraft:item_display,tag=pokemmi.nom,sort=nearest,limit=1] contents loot pokemmi:academie/pseudo",
+            "data modify storage pokemmi:diplome nom set from entity @e[type=minecraft:item_display,tag=pokemmi.nom,sort=nearest,limit=1] item.components.\"minecraft:profile\".name",
+            "kill @e[type=minecraft:item_display,tag=pokemmi.nom]",
+            "function pokemmi:academie/diplome/donner with storage pokemmi:diplome",
+            ""
+          ]
+        }
+      ],
+      "sha512": "24f0e1f8e4cff6a0dc5bd114aa927a84fb868d2d1e0b51a1be559082260327b5e8ad626ee8264194ab4b9e25bf85cec7fd132fc47e30421fda40d25434bba8f1"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/remettre.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "tag @s add pokemmi.diplome",
+            "execute at @s run tp @s ~ ~ ~ ~100 0",
+            "function pokemmi:arenes/geste",
+            "schedule function pokemmi:academie/diplome/lancer 16t append",
+            ""
+          ]
+        }
+      ],
+      "sha512": "0ef347044b08493623e9cf434f9de8ceb1b6f2f3fc147dbce656ae5e048da5bae1feed69a8ed534c47b36980387b235d15a7013d0329aa36719055b491a69efa"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/diplome/voler.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "execute as @a[tag=pokemmi.diplome] at @s run tp @e[type=minecraft:item_display,tag=pokemmi.vol_diplome,distance=..24,sort=nearest,limit=1] ^-0.4 ^1.4 ^0.7",
+            "schedule function pokemmi:academie/diplome/prendre 10t append",
+            ""
+          ]
+        }
+      ],
+      "sha512": "874eaff18dc240dac8f063cfb499784ce8b0ca7034cd0322bdb85872d30e434c2136aee004328ca7cfa67f54d3c4a996ad942a6fbb2ebed8d23de45ae38dec63"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose.mcfunction",
@@ -11643,6 +11935,7 @@
             "function pokemmi:academie/creer {pnj:\"capture\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.capture",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.capture] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.capture] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.capture] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.capture] run say Académie : le PNJ « capture » n'a pas pu être posé.",
@@ -11650,7 +11943,7 @@
           ]
         }
       ],
-      "sha512": "50e48e838207bf2ad5f4d38e878608befced6f8394b7252b52713c96238ff52e3e095eda0f941ebbbd8c8bfe1b74b8c5510d16d3e9f1ead7220a1ae27694bbd4"
+      "sha512": "c7059c45c39c7f63e7f2e7a9f4b76a88d210364669869f23d584192ef55b96d22a1c47729bd734355451b982869f179d46109bdaf2afc6a7c9cf97f3b8a78298"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/centre.mcfunction",
@@ -11667,6 +11960,7 @@
             "function pokemmi:academie/creer {pnj:\"centre\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.centre",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.centre] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.centre] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.centre] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.centre] run say Académie : le PNJ « centre » n'a pas pu être posé.",
@@ -11674,7 +11968,7 @@
           ]
         }
       ],
-      "sha512": "70ed5ef033198fcf514555a62fb66089b1017c0aae65f0e2a38ba0298240abfddff5746b5df6aa636652b088311d2fc65da6fe0b4f43883d92a2674a23d40865"
+      "sha512": "06f0a133d4440ee80c97931005e8aebf55337306e853ab804a568ec0ab2aeaec6b0544d6662182899814a90a9bfe9bc95532f31f6be7195364f6ffd7ea0f891b"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/combat.mcfunction",
@@ -11691,6 +11985,7 @@
             "function pokemmi:academie/creer {pnj:\"combat\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.combat",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.combat] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.combat] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.combat] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.combat] run say Académie : le PNJ « combat » n'a pas pu être posé.",
@@ -11698,7 +11993,7 @@
           ]
         }
       ],
-      "sha512": "30fc4b24582b7104e7f1f712188774ea737b02e279c2b4dcfe3e0bedade26ad61e39aa1353bcc95ef3013cd15a0127c02b7b04641d17005bb63d69aabc1e3c23"
+      "sha512": "67b1f79ba1caf698162dda2bb2c63cc36a3adb0c1f124fe1a86106924c4e4ddaebcc6957628a8e482d29bca17c3aafc2d8fc5aff28e622c62bc546d9f6e81abb"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/direction.mcfunction",
@@ -11715,6 +12010,7 @@
             "function pokemmi:academie/creer {pnj:\"direction\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.direction",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.direction] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.direction] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.direction] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.direction] run say Académie : le PNJ « direction » n'a pas pu être posé.",
@@ -11722,7 +12018,7 @@
           ]
         }
       ],
-      "sha512": "3d25db9ccc7b7ae2e4240bc517b515aa771e940208a37995cdadd175a619de535c2663cec87726c2b67ecb278cf8d5ee8f0143deee29c941672381eb6d0b8ddc"
+      "sha512": "f8216b120a9fcd8682eaea56a73e791b76e02c7922a2cbab4d0ca924c73d970d461727434583e1194f2dd22e57374ab51fc7e39778a66b447e2fdf4df1317786"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/eleve.mcfunction",
@@ -11739,6 +12035,7 @@
             "function pokemmi:academie/creer {pnj:\"eleve\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.eleve",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.eleve] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.eleve] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.eleve] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.eleve] run say Académie : le PNJ « eleve » n'a pas pu être posé.",
@@ -11746,7 +12043,7 @@
           ]
         }
       ],
-      "sha512": "54f0f91ba4ffa43c1171e3ea77b875550230c62e5e5a259d52929dac77c0b41a7be5ccf736f174e0c29f9fca34588b43f74d081df96a6c513707e676cf14df65"
+      "sha512": "6e64cd3f40350684f81df9a2d6626851dcce5437d0f5e7728ec11d897926af878e6c8a44b1d60258dcc11001e36ee48bb0c4e091147813d68878248833e22b05"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/examinateur.mcfunction",
@@ -11763,6 +12060,7 @@
             "function pokemmi:academie/creer {pnj:\"examinateur\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.examinateur",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.examinateur] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.examinateur] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.examinateur] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.examinateur] run say Académie : le PNJ « examinateur » n'a pas pu être posé.",
@@ -11770,7 +12068,7 @@
           ]
         }
       ],
-      "sha512": "763735af55dc365c0e09553320d41ecd5f2ef69d83456062b26ffcebcd9ad174311552b00f7dea717db3d4551a2dfc2dd414d8a94f1234aa69df05ca5b9c96aa"
+      "sha512": "a11ef7bd8fd5a7f47a656884d31705b7d4e255fb7ba9b5ebaf8f7ba0e96967409afc494cc379181ffda927ad5f26f4fd35122d028f4def98866154df031c575a"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/pose/terrain.mcfunction",
@@ -11787,6 +12085,7 @@
             "function pokemmi:academie/creer {pnj:\"terrain\"}",
             "tag @e[type=cobblemon:npc,tag=!pokemmi.academie,distance=..1,sort=nearest,limit=1] add pokemmi.academie.terrain",
             "tag @e[type=cobblemon:npc,tag=pokemmi.academie.terrain] add pokemmi.academie",
+            "tag @e[type=cobblemon:npc,tag=pokemmi.academie.terrain] add pokemmi.habit_1",
             "execute rotated ~ 0 run tp @e[type=cobblemon:npc,tag=pokemmi.academie.terrain] ~ ~ ~ ~ ~",
             "execute at @e[type=cobblemon:npc,tag=pokemmi.academie] run forceload add ~ ~",
             "execute unless entity @e[type=cobblemon:npc,tag=pokemmi.academie.terrain] run say Académie : le PNJ « terrain » n'a pas pu être posé.",
@@ -11794,7 +12093,7 @@
           ]
         }
       ],
-      "sha512": "a3f6fdf5f532ca535019a2de23319d6fbd0498fb8f92be8971812edd3d8cffb919131d28fa33ccf51f82ec791ce4a52cb5b2e653f0e26ed56a2886321b8e6ef7"
+      "sha512": "4619cc3709acf9f44973c37f72ced693220eb57ab6ad25d7cf1886be24fbe5937098df8a2845dd7d1e7aa0580f998f3ecf4bebdbe04045b300d0af47b890877c"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/recompense/arenes.mcfunction",
@@ -11870,13 +12169,13 @@
           "at": 0,
           "remove": 0,
           "insert": [
-            "give @s cobblemon:exp_candy_m 3",
+            "give @s cobblemon:exp_candy_xs 3",
             "tellraw @s {\"color\":\"gold\",\"text\":\"Cours 4 : le combat : validé, récompense reçue.\"}",
             ""
           ]
         }
       ],
-      "sha512": "ba97bcab4fb940c3e31a7a96b10faabe0598788e487907bed191958d6eec03fc9e5dbfab787d0e1e117598280b8f1c52de716662da3360cc8eba1d001a5a3beb"
+      "sha512": "c174035c3ebe2a7bd7e7517749fadcfb793cdad0f7b9c631721a5a0065d1278bef19c3beb49a8b8bd95da5bcc8484116acf556daab4a719ffedf9878771f8a51"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/recompense/commerce.mcfunction",
@@ -11902,14 +12201,14 @@
           "at": 0,
           "remove": 0,
           "insert": [
-            "give @s minecraft:paper[minecraft:custom_name='{\"text\":\"Diplôme de l’Académie\",\"color\":\"gold\",\"italic\":false}',minecraft:enchantment_glint_override=true] 1",
+            "function pokemmi:academie/diplome/remettre",
             "tellraw @a [{\"color\":\"gold\",\"selector\":\"@s\"},{\"color\":\"gold\",\"text\":\" a obtenu : Diplômé de l'Académie\"}]",
             "tellraw @s {\"color\":\"gold\",\"text\":\"Diplômé de l'Académie : validé, récompense reçue.\"}",
             ""
           ]
         }
       ],
-      "sha512": "5b54e11c99b6f3f8b90acfc82339e0fc06833a7d9d4c4aa784f3d90032da0dff679bbf0e7b1e202f37234b8ada50c668aebd61a716538c3258762ba98d8ecc15"
+      "sha512": "970f5243177d0752760c898d6aacaf9c084787006c6c0f1b9d4c3910324717659cf7c88bee074f807390b08c966631c53f595b5fe9430a1dadca7c0c4c3378b4"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/recompense/legendaires.mcfunction",
@@ -11977,6 +12276,28 @@
       "sha512": "04fbe9aeee6d9c375de2f729ac328653346dc44536f1123159796beea416ce3acf44b75342cd8e7e5c7b0a518a3cec310eacb64b8905be9ee6ae1350165d300c"
     },
     {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/rhabiller.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "schedule function pokemmi:academie/rhabiller 100t",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.capture,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/capture",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.centre,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/centre",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.combat,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/combat",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.direction,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/direction",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.eleve,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/eleve",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.examinateur,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/examinateur",
+            "execute as @e[type=cobblemon:npc,tag=pokemmi.academie.terrain,tag=!pokemmi.habit_1,limit=1] at @s run function pokemmi:academie/pose/terrain",
+            ""
+          ]
+        }
+      ],
+      "sha512": "deadbb78fd3b71c1a1005e8278f9994b2a84a3ea2e67ffc9af0ad2b55eb8a102cb39a5213848e5155e5900edbe6a3bd691d8e6240d76b45ccf1634716688dcdc"
+    },
+    {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/function/academie/victoire.mcfunction",
       "from": null,
       "edits": [
@@ -11991,6 +12312,40 @@
         }
       ],
       "sha512": "2b43e8ed3f5c544482d3c935d710e46748ebf7ce7be3a9ec1348968672fdd2fdf995f53bea6cdfbbae33434ad1b36612eb184d963ad8e32e2f3e8e84f799a34f"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/loot_table/academie/pseudo.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"pools\": [",
+            "    {",
+            "      \"entries\": [",
+            "        {",
+            "          \"functions\": [",
+            "            {",
+            "              \"entity\": \"this\",",
+            "              \"function\": \"minecraft:fill_player_head\"",
+            "            }",
+            "          ],",
+            "          \"name\": \"minecraft:player_head\",",
+            "          \"type\": \"minecraft:item\"",
+            "        }",
+            "      ],",
+            "      \"rolls\": 1",
+            "    }",
+            "  ],",
+            "  \"type\": \"minecraft:generic\"",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "41f3f58b5f34b3b850c8819f0c328716e20000f74e2a87fdc36e0efaa9629bfaa3eba82e07025100482415edf79b59f8e8e24fdc2c0a85059b82e7a71d3e7dd1"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/molang/academie_collection.molang",
@@ -12289,10 +12644,13 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Prof de capture\"",
+            "    \"Tanguy · Prof de capture\"",
             "  ],",
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_capture\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"bug_catcher\"",
             "    ]",
@@ -12302,7 +12660,7 @@
           ]
         }
       ],
-      "sha512": "fb2608bdb2f0f9495ff17c1bae537ae271458afc19e59f80f6b6aab23a27c09a4c7cf9b330b65eaab694697f002bcf5fca007daed9aa33aaeb384a80a83c6e7f"
+      "sha512": "6d91ff7092e6a1b03dcba18cead19f097650a243b708913e4e05f141d0c75cc1762a2a69e45cd8674354ee866296822e31607536faab0fd2fe33afaf569a798e"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_centre.json",
@@ -12336,10 +12694,13 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Responsable du Centre\"",
+            "    \"Toine · Responsable du Centre\"",
             "  ],",
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_centre\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"aethergruntf\"",
             "    ]",
@@ -12349,7 +12710,7 @@
           ]
         }
       ],
-      "sha512": "38a24a64cc8b9559a8daab0ce780aa9d5cd3bc668c04faa0f4f0bb097e526ad651ad8825b2a2e1694bcc6808bfff692d3399e33aba3fd89fcc4c490f5e153baa"
+      "sha512": "166e4f5d776abd3997ed7143630fc8b1698333167d80b9924036b0e74e8bedbc69fb1a06e89c4b06c494bd36a150cd695b5720aa7d7c2990185994d6c2ae8d88"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_combat.json",
@@ -12383,10 +12744,13 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Prof de combat\"",
+            "    \"Noa · Prof de combat\"",
             "  ],",
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_combat\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"prof_combat\"",
             "    ]",
@@ -12396,7 +12760,7 @@
           ]
         }
       ],
-      "sha512": "40968f026e1e5a33fc6d2eb877549f582033194a3446d3d7e77931e828a16b44475e43bbe1e2e5ccca16052dcbc96119aab992d5ebbac7030067ada97383efe0"
+      "sha512": "6d3fff1be6a730c50e2a47a3df80cd0249aa3b3e9d2fc8c149542296eba6d094be58bd6ae47d429fa498609f290ed3ac1cfacac956f8ba460f06fd89aa35821f"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_direction.json",
@@ -12430,10 +12794,13 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Direction de l'Académie\"",
+            "    \"Léa · Direction de l'Académie\"",
             "  ],",
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_direction\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"psychic\"",
             "    ]",
@@ -12443,7 +12810,7 @@
           ]
         }
       ],
-      "sha512": "5fb4c9bb9d5735f15e817390a0ba613dcc631db5005aaeecc5b3a839a33681dd586ea1cb7a2795da6a1096bbee8a785d29fdb0d05bd8422b8b7e520fe9503aca"
+      "sha512": "9c6e7dbd4031882d7bb2e14d49d39be13e9f78b7146477b6c610fe28afc53d3ccce5bc7cc08865488811259a16defa7275947024b9be39c8c53baef1effd6f3b"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_eleve.json",
@@ -12479,7 +12846,7 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Élève de l'Académie\"",
+            "    \"Blanche · Élève de l'Académie\"",
             "  ],",
             "  \"party\": {",
             "    \"isStatic\": false,",
@@ -12491,6 +12858,9 @@
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"skill\": 2,",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_eleve\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"boarder\"",
             "    ]",
@@ -12500,7 +12870,7 @@
           ]
         }
       ],
-      "sha512": "8358f4b57c11aee3d24840acab510a089f5cedeee53f268c6db703234d845899fbb2b7427f7e1d05b70d790f7b3f05672001aa13d3b549d3c77d37f6fe2e956e"
+      "sha512": "7c78752c19707692a762d88b800c0549861d0dca149829874cdf8abff575c7b1bd79ac575a43f05bde152878c826e0ec81bf69edfc8dd77d4b16c8cba017de8e"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_examinateur.json",
@@ -12552,7 +12922,7 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Jury de l'Académie\"",
+            "    \"Kiara · Jury de l'Académie\"",
             "  ],",
             "  \"party\": {",
             "    \"isStatic\": false,",
@@ -12566,6 +12936,9 @@
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"skill\": 2,",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_examinateur\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"model\"",
             "    ]",
@@ -12575,7 +12948,7 @@
           ]
         }
       ],
-      "sha512": "ab706fcc5648396fe4f1f113476cdf37f28d8e9b9da19fac55dacc5faa945bc1dddd23cc1fcf0722912abfd26bbab61edef011ce6c7b8a8b96c1c394bc2f57a4"
+      "sha512": "c61fe019a478aba103bfa5d67d87e1ae2a98546ae9bc3653e7d3f89885fb8eca1762f496eca54fc4bb4e98c2eb2d74e3d250bb995883d5c2cb8e801ab7c6ac3f"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/data/pokemmi/npcs/academie_terrain.json",
@@ -12609,10 +12982,13 @@
             "  \"isLeashable\": false,",
             "  \"isMovable\": false,",
             "  \"names\": [",
-            "    \"Prof de terrain\"",
+            "    \"Kilian · Prof de terrain\"",
             "  ],",
             "  \"resourceIdentifier\": \"rad_gyms:trainer_leader\",",
             "  \"variations\": {",
+            "    \"equipe\": [",
+            "      \"equipe_terrain\"",
+            "    ],",
             "    \"tenue\": [",
             "      \"bird_keeper\"",
             "    ]",
@@ -12622,7 +12998,7 @@
           ]
         }
       ],
-      "sha512": "3fac1846f7f3e4390d634772af60718748b07eca48c5cb5b01ed3d9a31c881128048db77d36f0f67468e9be1d241b34292119d066bd165e6f44abf253a31fd04"
+      "sha512": "cb18939e96e1bdf0e2137e7634e0ff39f00735a8e3ec1483ed97788c0c58dbc2fabd7ff3b5d9d7d6b5acb521c29b95d5915a66b65912f3aece8622e4c3a08cf7"
     },
     {
       "path": "global_packs/required_data/pokemmi_academie/pack.mcmeta",
@@ -50985,6 +51361,88 @@
       "sha512": "0115a4a5db4d18bba6a5449ece9f8a95fe4ed4969b4a82dd5c0b2f92861d3ede1c89449749a75751d6cb52179edd15e2a226cd917ea9fa5d79e0e39d07253dfa"
     },
     {
+      "path": "global_packs/required_data/pokemmi_ville/data/cobblemon/callbacks/pokemon_entity_spawn/pokemmi_niveau_ville.molang",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "'Le niveau des sauvages suit les arènes et monte petit à petit (Tanguy, 30/12/2026). 6 au plus en ville ; près d’une arène, un de moins que le plus faible de son champion ; entre les deux, un mélange selon la distance.';",
+            "'Places : Apercus/commun/pose/lieux.tsv du poste. Niveaux : outils/arenes/arenes.json. À changer ici si l’un des deux change.';",
+            "t.x = q.pokemon_entity.x;",
+            "t.z = q.pokemon_entity.z;",
+            "t.s = 0;",
+            "t.n = 0;",
+            "t.d = (t.x + 20) * (t.x + 20) + t.z * t.z + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 6;",
+            "t.d = (t.x - 352) * (t.x - 352) + (t.z - 60) * (t.z - 60) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 10;",
+            "t.d = (t.x + 1500) * (t.x + 1500) + (t.z - 1172) * (t.z - 1172) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 16;",
+            "t.d = (t.x + 925) * (t.x + 925) + (t.z - 2290) * (t.z - 2290) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 22;",
+            "t.d = (t.x - 2118) * (t.x - 2118) + (t.z + 708) * (t.z + 708) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 27;",
+            "t.d = (t.x - 606) * (t.x - 606) + (t.z + 2036) * (t.z + 2036) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 33;",
+            "t.d = (t.x + 2040) * (t.x + 2040) + (t.z - 800) * (t.z - 800) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 38;",
+            "t.d = (t.x - 2318) * (t.x - 2318) + (t.z + 110) * (t.z + 110) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 44;",
+            "t.d = (t.x - 172) * (t.x - 172) + (t.z - 1530) * (t.z - 1530) + 1; t.p = 1000000000000 / (t.d * t.d); t.s = t.s + t.p; t.n = t.n + t.p * 50;",
+            "t.haut = math.floor(t.n / t.s);",
+            "t.niveau = math.max(2, t.haut - math.random_integer(0, 4));",
+            "q.pokemon.apply('level=' + t.niveau);",
+            "'Sans valeur entre parenthèses, cet appel arrête le serveur (vu à l’essai du 30/12/2026).';",
+            "q.pokemon.initialize_moveset(1);",
+            ""
+          ]
+        }
+      ],
+      "sha512": "879d8b99533b79b447005ae26db796e7b8a204086014600670a9569fa3a0ca3ffdcdab469a11bd9d64d2284b6a47cb211fc8adee660f556c4608658f17bff745"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_ville/data/cobblemon/callbacks/thrown_pokeball_hit/pokemmi_trop_fort.molang",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "'Une balle ne prend pas un Pokémon trop fort pour les badges de son lanceur (Tanguy, 30/12/2026 : « si tu croises un Pokémon level 40, tu le captures, c’est assez facile »). Le plafond est le plus haut niveau du prochain champion, plus un. Niveaux : outils/arenes/arenes.json.';",
+            "t.k = q.pokemon;",
+            "'Les légendaires de quête ont déjà leur propre règle.';",
+            "(t.k.has_tag('pokemmi_legendaire_mewtwo') || t.k.has_tag('pokemmi_legendaire_enamorus') || t.k.has_tag('pokemmi_legendaire_hoopa') || t.k.has_tag('pokemmi_legendaire_landorus')) ? { return 0; };",
+            "(t.k.has_tag('pokemmi_legendaire_marshadow') || t.k.has_tag('pokemmi_legendaire_regigigas') || t.k.has_tag('pokemmi_legendaire_yveltal') || t.k.has_tag('pokemmi_legendaire_zacian')) ? { return 0; };",
+            "t.p = q.pokeball.thrower;",
+            "t.max = 15;",
+            "t.p.has_advancement('pokemmi:badge/1') ? { t.max = 21; };",
+            "t.p.has_advancement('pokemmi:badge/2') ? { t.max = 27; };",
+            "t.p.has_advancement('pokemmi:badge/3') ? { t.max = 32; };",
+            "t.p.has_advancement('pokemmi:badge/4') ? { t.max = 38; };",
+            "t.p.has_advancement('pokemmi:badge/5') ? { t.max = 43; };",
+            "t.p.has_advancement('pokemmi:badge/6') ? { t.max = 49; };",
+            "t.p.has_advancement('pokemmi:badge/7') ? { t.max = 55; };",
+            "t.p.has_advancement('pokemmi:badge/8') ? { t.max = 100; };",
+            "t.k.level > t.max ? {",
+            "  q.cancel();",
+            "  t.p.tell('Trop fort pour toi : tu peux capturer jusqu’au niveau ' + t.max + '. Gagne ton prochain badge.');",
+            "};",
+            ""
+          ]
+        }
+      ],
+      "sha512": "f1e7d782dac3947a2faa2aee061c7f08f92ed8b27955eadd5bf668c40baaf37e60978aa03cf98ec039d4724c38ae7e20d2c346b6b2f48bb4cb7c70f7dd9cf318"
+    },
+    {
+      "path": "global_packs/required_data/pokemmi_ville/data/minecraft/tags/function/load.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{\"values\":[\"pokemmi:ville/buissons\"]}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "4a693d52d0db8828404b31d0346b62cc46448fdff3b987d50d3d042e2b15b6d8104d24f3b655f2d3af4c30675aa8a6d1da6b2fab7732dd79bb92fbd1a9867288"
+    },
+    {
       "path": "global_packs/required_data/pokemmi_ville/data/pokemmi/advancement/arrivee.json",
       "from": null,
       "edits": [
@@ -51355,6 +51813,80 @@
       "sha512": "2e3e8e16bcba2783622d8ae0c63506c347b51b259c9410d2d67ad77494a59f249d75eb3c735d4c450508c8a06ea8e36b9ec59833cbf06111e471f196710805be"
     },
     {
+      "path": "global_packs/required_data/pokemmi_ville/data/pokemmi/function/ville/buissons.mcfunction",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "# Les buissons collés aux PC et aux machines de soin (Tanguy, 30/12/2026). Écrit par terrain/src/bin/soins.rs, ne pas modifier à la main.",
+            "schedule function pokemmi:ville/buissons 100t",
+            "execute if loaded -2034 99 776 unless block -2034 99 776 minecraft:air if block -2034 98 776 minecraft:moss_block run setblock -2034 98 776 minecraft:polished_deepslate",
+            "execute if loaded -2034 99 776 unless block -2034 99 776 minecraft:air run setblock -2034 99 776 minecraft:air",
+            "execute if loaded -2030 99 776 unless block -2030 99 776 minecraft:air if block -2030 98 776 minecraft:moss_block run setblock -2030 98 776 minecraft:polished_deepslate",
+            "execute if loaded -2030 99 776 unless block -2030 99 776 minecraft:air run setblock -2030 99 776 minecraft:air",
+            "execute if loaded -1556 71 1170 unless block -1556 71 1170 minecraft:air if block -1556 70 1170 minecraft:moss_block run setblock -1556 70 1170 minecraft:polished_deepslate",
+            "execute if loaded -1556 71 1170 unless block -1556 71 1170 minecraft:air run setblock -1556 71 1170 minecraft:air",
+            "execute if loaded -1556 71 1174 unless block -1556 71 1174 minecraft:air if block -1556 70 1174 minecraft:moss_block run setblock -1556 70 1174 minecraft:polished_deepslate",
+            "execute if loaded -1556 71 1174 unless block -1556 71 1174 minecraft:air run setblock -1556 71 1174 minecraft:air",
+            "execute if loaded 75 75 -140 unless block 75 75 -140 minecraft:air if block 75 74 -140 minecraft:moss_block run setblock 75 74 -140 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -140 unless block 75 75 -140 minecraft:air run setblock 75 75 -140 minecraft:air",
+            "execute if loaded 75 75 -137 unless block 75 75 -137 minecraft:air if block 75 74 -137 minecraft:moss_block run setblock 75 74 -137 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -137 unless block 75 75 -137 minecraft:air run setblock 75 75 -137 minecraft:air",
+            "execute if loaded 75 75 -133 unless block 75 75 -133 minecraft:air if block 75 74 -133 minecraft:moss_block run setblock 75 74 -133 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -133 unless block 75 75 -133 minecraft:air run setblock 75 75 -133 minecraft:air",
+            "execute if loaded 75 75 -130 unless block 75 75 -130 minecraft:air if block 75 74 -130 minecraft:moss_block run setblock 75 74 -130 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -130 unless block 75 75 -130 minecraft:air run setblock 75 75 -130 minecraft:air",
+            "execute if loaded 75 75 -126 unless block 75 75 -126 minecraft:air if block 75 74 -126 minecraft:moss_block run setblock 75 74 -126 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -126 unless block 75 75 -126 minecraft:air run setblock 75 75 -126 minecraft:air",
+            "execute if loaded 75 75 -123 unless block 75 75 -123 minecraft:air if block 75 74 -123 minecraft:moss_block run setblock 75 74 -123 stoneworks:andesite_tiles",
+            "execute if loaded 75 75 -123 unless block 75 75 -123 minecraft:air run setblock 75 75 -123 minecraft:air",
+            "execute if loaded 170 151 1430 unless block 170 151 1430 minecraft:air if block 170 150 1430 minecraft:moss_block run setblock 170 150 1430 minecraft:polished_deepslate",
+            "execute if loaded 170 151 1430 unless block 170 151 1430 minecraft:air run setblock 170 151 1430 minecraft:air",
+            "execute if loaded 350 80 -86 unless block 350 80 -86 minecraft:air if block 350 79 -86 minecraft:moss_block run setblock 350 79 -86 minecraft:stripped_dark_oak_wood[axis=y]",
+            "execute if loaded 350 80 -86 unless block 350 80 -86 minecraft:air run setblock 350 80 -86 minecraft:air",
+            "execute if loaded 354 80 -86 unless block 354 80 -86 minecraft:air if block 354 79 -86 minecraft:moss_block run setblock 354 79 -86 minecraft:stripped_dark_oak_wood[axis=y]",
+            "execute if loaded 354 80 -86 unless block 354 80 -86 minecraft:air run setblock 354 80 -86 minecraft:air",
+            "execute if loaded 653 69 -1996 unless block 653 69 -1996 minecraft:air if block 653 68 -1996 minecraft:moss_block run setblock 653 68 -1996 minecraft:polished_blackstone_bricks",
+            "execute if loaded 653 69 -1996 unless block 653 69 -1996 minecraft:air run setblock 653 69 -1996 minecraft:air",
+            "execute if loaded 653 69 -1992 unless block 653 69 -1992 minecraft:air if block 653 68 -1992 minecraft:moss_block run setblock 653 68 -1992 minecraft:polished_blackstone_bricks",
+            "execute if loaded 653 69 -1992 unless block 653 69 -1992 minecraft:air run setblock 653 69 -1992 minecraft:air",
+            "execute if loaded 1590 72 -231 unless block 1590 72 -231 minecraft:air if block 1590 71 -231 minecraft:moss_block run setblock 1590 71 -231 pokemmi:ivoire_losange_or",
+            "execute if loaded 1590 72 -231 unless block 1590 72 -231 minecraft:air run setblock 1590 72 -231 minecraft:air",
+            "execute if loaded 1590 73 -231 unless block 1590 73 -231 minecraft:air if block 1590 72 -231 minecraft:moss_block run setblock 1590 72 -231 pokemmi:ivoire_losange_or",
+            "execute if loaded 1590 73 -231 unless block 1590 73 -231 minecraft:air run setblock 1590 73 -231 minecraft:air",
+            "execute if loaded 1808 64 -1275 unless block 1808 64 -1275 minecraft:air if block 1808 63 -1275 minecraft:moss_block run setblock 1808 63 -1275 minecraft:polished_andesite",
+            "execute if loaded 1808 64 -1275 unless block 1808 64 -1275 minecraft:air run setblock 1808 64 -1275 minecraft:air",
+            "execute if loaded 1812 64 -1275 unless block 1812 64 -1275 minecraft:air if block 1812 63 -1275 minecraft:moss_block run setblock 1812 63 -1275 minecraft:polished_andesite",
+            "execute if loaded 1812 64 -1275 unless block 1812 64 -1275 minecraft:air run setblock 1812 64 -1275 minecraft:air",
+            "execute if loaded 2116 65 -720 unless block 2116 65 -720 minecraft:air if block 2116 64 -720 minecraft:moss_block run setblock 2116 64 -720 minecraft:polished_deepslate",
+            "execute if loaded 2116 65 -720 unless block 2116 65 -720 minecraft:air run setblock 2116 65 -720 minecraft:air",
+            "execute if loaded 2120 65 -720 unless block 2120 65 -720 minecraft:air if block 2120 64 -720 minecraft:moss_block run setblock 2120 64 -720 minecraft:polished_deepslate",
+            "execute if loaded 2120 65 -720 unless block 2120 65 -720 minecraft:air run setblock 2120 65 -720 minecraft:air",
+            "execute if loaded 2316 69 -134 unless block 2316 69 -134 minecraft:air if block 2316 68 -134 minecraft:moss_block run setblock 2316 68 -134 dye_depot:slate_concrete",
+            "execute if loaded 2316 69 -134 unless block 2316 69 -134 minecraft:air run setblock 2316 69 -134 minecraft:air",
+            "execute if loaded 2320 69 -134 unless block 2320 69 -134 minecraft:air if block 2320 68 -134 minecraft:moss_block run setblock 2320 68 -134 dye_depot:slate_concrete",
+            "execute if loaded 2320 69 -134 unless block 2320 69 -134 minecraft:air run setblock 2320 69 -134 minecraft:air",
+            "execute if loaded 2420 56 486 unless block 2420 56 486 minecraft:air if block 2420 55 486 minecraft:moss_block run setblock 2420 55 486 minecraft:polished_andesite",
+            "execute if loaded 2420 56 486 unless block 2420 56 486 minecraft:air run setblock 2420 56 486 minecraft:air",
+            "execute if loaded 2424 56 486 unless block 2424 56 486 minecraft:air if block 2424 55 486 minecraft:moss_block run setblock 2424 55 486 minecraft:polished_andesite",
+            "execute if loaded 2424 56 486 unless block 2424 56 486 minecraft:air run setblock 2424 56 486 minecraft:air",
+            "execute if loaded 3302 48 1764 unless block 3302 48 1764 minecraft:air if block 3302 47 1764 minecraft:moss_block run setblock 3302 47 1764 minecraft:smooth_quartz",
+            "execute if loaded 3302 48 1764 unless block 3302 48 1764 minecraft:air run setblock 3302 48 1764 minecraft:air",
+            "execute if loaded 3306 47 1769 unless block 3306 47 1769 minecraft:air if block 3306 46 1769 minecraft:moss_block run setblock 3306 46 1769 minecraft:smooth_quartz",
+            "execute if loaded 3306 47 1769 unless block 3306 47 1769 minecraft:air run setblock 3306 47 1769 minecraft:air",
+            "execute if loaded 3318 47 1769 unless block 3318 47 1769 minecraft:air if block 3318 46 1769 minecraft:moss_block run setblock 3318 46 1769 minecraft:smooth_quartz",
+            "execute if loaded 3318 47 1769 unless block 3318 47 1769 minecraft:air run setblock 3318 47 1769 minecraft:air",
+            "execute if loaded 3322 48 1764 unless block 3322 48 1764 minecraft:air if block 3322 47 1764 minecraft:moss_block run setblock 3322 47 1764 minecraft:smooth_quartz",
+            "execute if loaded 3322 48 1764 unless block 3322 48 1764 minecraft:air run setblock 3322 48 1764 minecraft:air",
+            ""
+          ]
+        }
+      ],
+      "sha512": "124d523aabb190016f5480ff462d35a0e2e5214397a3c0ae6e2072769dde2920d2db1e4bcb1a381f26f4a46ac0b52d93d6f9ad85959b13f9740374d966a8f57d"
+    },
+    {
       "path": "global_packs/required_data/pokemmi_ville/data/pokemmi/npcs/cartographe_accueil.json",
       "from": null,
       "edits": [
@@ -51572,6 +52104,75 @@
         }
       ],
       "sha512": "efc832c5aaac0014f70dc827345997bca21b14607f831b5de1bc8e2263d3c2b646dc21fdf0582109e26e84bcacffab8f94dc3c77e8668f856bbadfa031d32ea2"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_academie/assets/pokemmi/bedrock/npcs/variations/50_equipe.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"name\": \"rad_gyms:trainer_leader\",",
+            "  \"order\": 50,",
+            "  \"variations\": [",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_capture\"",
+            "      ],",
+            "      \"model\": \"cobblemon:steve.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/capture.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_centre\"",
+            "      ],",
+            "      \"model\": \"cobblemon:steve.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/centre.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_combat\"",
+            "      ],",
+            "      \"model\": \"cobblemon:steve.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/combat.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_direction\"",
+            "      ],",
+            "      \"model\": \"cobblemon:alex.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/direction.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_eleve\"",
+            "      ],",
+            "      \"model\": \"cobblemon:alex.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/eleve.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_examinateur\"",
+            "      ],",
+            "      \"model\": \"cobblemon:alex.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/examinateur.png\"",
+            "    },",
+            "    {",
+            "      \"aspects\": [",
+            "        \"equipe_terrain\"",
+            "      ],",
+            "      \"model\": \"cobblemon:steve.geo\",",
+            "      \"texture\": \"pokemmi:textures/npc/equipe/terrain.png\"",
+            "    }",
+            "  ]",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "9c9d1cd208573b893a38bdd6e131cfdaa2469231a152d73ec126e34db796d0b802325cb66c1bbf74b0cdc69c62a4f5ce25b7ae070904f2fa4892aec115a2e0ee"
     },
     {
       "path": "global_packs/required_resources/pokemmi_academie/pack.mcmeta",
@@ -51921,6 +52522,96 @@
         }
       ],
       "sha512": "9a30d5bed416d731d0312a456cea9d760dedb6b7d8635cc2560d0eafccb5853dcf4a1b7970f360d5c64e2f717fe7aeb955968b96b5669d943ae815cd0ddb54b5"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/assets/minecraft/models/item/written_book.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"parent\": \"minecraft:item/generated\",",
+            "  \"textures\": {",
+            "    \"layer0\": \"minecraft:item/written_book\"",
+            "  },",
+            "  \"overrides\": [",
+            "    {",
+            "      \"predicate\": {",
+            "        \"custom_model_data\": 1",
+            "      },",
+            "      \"model\": \"pokemmi:item/diplome\"",
+            "    }",
+            "  ]",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "621ef8ce2a54255de438e87e0f9388e2e9480c531ce1bebef5c004aa70e5477d15a26a1fe1b88b6d8f944e4284865781f94b4517531d05873d7eaa01e2dc896a"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/assets/pokemmi/font/diplome.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"providers\": [",
+            "    {",
+            "      \"type\": \"bitmap\",",
+            "      \"file\": \"pokemmi:font/diplome.png\",",
+            "      \"height\": 126,",
+            "      \"ascent\": 7,",
+            "      \"chars\": [",
+            "        \"\"",
+            "      ]",
+            "    }",
+            "  ]",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "587c61c4ff3591164edad54b26cc62a256c50d30cae7e167c8ce51ef972ae1f2aa680ab3b1d22f1fa6f0f671f498718f6d673696d17ad236de0cee768188f2d7"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/assets/pokemmi/models/item/diplome.json",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{",
+            "  \"parent\": \"minecraft:item/handheld\",",
+            "  \"textures\": {",
+            "    \"layer0\": \"pokemmi:item/diplome\"",
+            "  }",
+            "}",
+            ""
+          ]
+        }
+      ],
+      "sha512": "4ca7d0349630987f3982a2a9ed2ff77bf49bd3627758a4759bfa99cb1a4fd28aa917a4c93025b36fdc1d2d1b2899db3f8bcd9d9dec15dc6b4935ef284125840b"
+    },
+    {
+      "path": "global_packs/required_resources/pokemmi_diplome/pack.mcmeta",
+      "from": null,
+      "edits": [
+        {
+          "at": 0,
+          "remove": 0,
+          "insert": [
+            "{ \"pack\": { \"pack_format\": 34, \"description\": \"PokeMMI : le diplôme de l’Académie\" } }",
+            ""
+          ]
+        }
+      ],
+      "sha512": "0651d61fdbafabd7efb8cf1225d6b52bde6a3858b8ad3d6f2e5a9b0ec0698b6ffd04a94c74c8fe90fda8b7b3fbbf934259d4e2b2252e3dbc799e1572aa4b566d"
     },
     {
       "path": "global_packs/required_resources/pokemmi_histoire/assets/pokemmi/bedrock/npcs/models/cynthia.geo.json",
