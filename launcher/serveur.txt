@@ -1,4 +1,4 @@
-version 0.3.12
+version 0.3.13
 base c41badb14f1a34f6ce236d67c44eabd5d740546e7e246d81c3d7f0340ce6ffaff51711f9a887e870afaf8f50a846092c0cded2de9ac1bff2e2a5056e32214491 397719225 https://cdn.modrinth.com/data/7VFXDm7c/versions/E2hQPmmZ/Cobblemon%20Academy%201.1.1.mrpack
 fichier ecb8cfbd80f76a0a415bf54bd1305f84079fe47e71afff3e49c630e842725a881d598c11dc98be7f0571bbb8a7e632af2de474385d51682068821a1bf058b6e4 3187102 https://cdn.modrinth.com/data/bii8qPSt/versions/bMsKMuKJ/ATi%20Structures%20V1.4.2%20%281.21%2B%29.jar mods/ATi Structures V1.4.2 (1.21+).jar
 dedans 1a9bdd118e084356158de87133d8c5f5d593f8d541aef3ff4c0ecff993f3e1e91d69a4160f0e0effa05a4dfcb8d910d1049c141615cd2ca5f76ecffd42befdfd 5643566 mods/Academy-mc1.21.1-v2.4.1-fabric-2.4.1.jar
@@ -145,7 +145,7 @@ fichier 6e6237b40f34f68ea68dadde0f53fdee2885a06f0935a8d928e54626b7bea43cc4972be5
 fichier 7fa30ed4735f1212e5cc449eb61168c52341d0ac38876f904dbd211301147402432c13ec7ef218bbedbffb24870fb7243e0239e21d0a80e2a8d537d26b55e4ea 824592 https://cdn.modrinth.com/data/6AQIaxuO/versions/8cYAgOX3/wthit-fabric-12.5.4.jar mods/wthit-fabric-12.5.4.jar
 fichier 4ca1ffa9274152e6b5bf978f03be0bd350599e2481ca42494b3a65f0390cb1c83284185f9758e41fe32136c42dc5d5944d6d355679b2939e2b1f592181fc1c89 2217959 https://cdn.modrinth.com/data/II7t6llZ/versions/5nUEDt1Z/wwoo-2.3.4.jar mods/wwoo-2.3.4.jar
 fichier 7ec418266402a702423da1f32433b731c3b27fbb493d6b1e63cffeaa31a6a8435493e45c8e5e64370910095b9cf39b52257e5b74b9bdb1ff606933db98862e3e 1123593 https://cdn.modrinth.com/data/1eAoo2KR/versions/kVxtKPT4/yet_another_config_lib_v3-3.7.1%2B1.21.1-fabric.jar mods/yet_another_config_lib_v3-3.7.1+1.21.1-fabric.jar
-zip 3a03e553d65d19de0d1b5f64af697f0a174b9fbfb3c20d4c271d0af6c25823d3f62769841913b8ac1b933f2430edd8e8241cd99909b4ff814d424b6c6cad0505 20088263 https://n4yto.github.io/pokemmi/pack/3a03e553d65d19de/serveur-fichiers.zip
+zip 1b8bce76f9cb236b46eaf11083830f4bb726e6359afa184e6772d767ad3f0e503fb0dc43957907c96c11157fba30f9372569b5d6ab51b8bcf52c91e8b7d7865e 20213244 https://n4yto.github.io/pokemmi/pack/1b8bce76f9cb236b/serveur-fichiers.zip
 monde
 fichier f972e34d2dffee6508053fbefe2532eb201e1abab5775c67ad8d3d8da72246982f3c930a9a1bf33fb458ddef554342aed3fc235082a6d7888fc964949558e1cb 97 https://n4yto.github.io/pokemmi/pack/f972e34d2dffee65/dimworldborder.dat world/DIM-1/data/dimworldborder.dat
 fichier 53dddf3f759e0e2177bca7bd43b60ed2a8b72ea7783a5c491d513580ab8abec7f4f010dd5477eb8bbaf3dfce7d95045b8142734fcee36a95a0b372103fb2f68c 109 https://n4yto.github.io/pokemmi/pack/53dddf3f759e0e21/raids.dat world/DIM-1/data/raids.dat
