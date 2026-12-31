@@ -1,4 +1,4 @@
-version 0.3.19
+version 0.3.20
 base c41badb14f1a34f6ce236d67c44eabd5d740546e7e246d81c3d7f0340ce6ffaff51711f9a887e870afaf8f50a846092c0cded2de9ac1bff2e2a5056e32214491 397719225 https://cdn.modrinth.com/data/7VFXDm7c/versions/E2hQPmmZ/Cobblemon%20Academy%201.1.1.mrpack
 fichier ecb8cfbd80f76a0a415bf54bd1305f84079fe47e71afff3e49c630e842725a881d598c11dc98be7f0571bbb8a7e632af2de474385d51682068821a1bf058b6e4 3187102 https://cdn.modrinth.com/data/bii8qPSt/versions/bMsKMuKJ/ATi%20Structures%20V1.4.2%20%281.21%2B%29.jar mods/ATi Structures V1.4.2 (1.21+).jar
 dedans 1a9bdd118e084356158de87133d8c5f5d593f8d541aef3ff4c0ecff993f3e1e91d69a4160f0e0effa05a4dfcb8d910d1049c141615cd2ca5f76ecffd42befdfd 5643566 mods/Academy-mc1.21.1-v2.4.1-fabric-2.4.1.jar
