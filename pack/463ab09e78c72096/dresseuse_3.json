@@ -1,0 +1,83 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_3') ? 'fini' : (q.player.has_tag('pokemmi.h.regle_3') ? 'lu' : (q.player.has_tag('pokemmi.h.piste_3') ? 'rappel' : (q.player.has_tag('pokemmi.h.tarif_3') ? 'dette' : 'pieds')))));"
+  ],
+  "pages": [
+    {
+      "id": "dette",
+      "input": [
+        "q.dialogue.set_page('regle');"
+      ],
+      "lines": [
+        "Moi, j'en suis à cinquante et un mille deux cents.",
+        "Neuf questions. La neuvième, c'était « Pardon ? »."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je me suis enfin trempé les pieds. L'eau est glacée.",
+        "Trois jours d'attente. Mon Gourmelet a mieux choisi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "lu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Tu l'as lu sans rien demander ?",
+        "... Cent deux mille quatre cents. Je te déteste un peu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "pieds",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je voulais juste me tremper les pieds.",
+        "Mon Gourmelet dort. Lui, au moins, il ne doit rien à personne."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le règlement, c'est la comptable qui l'a.",
+        "Ne demande rien. Tends juste la main."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "regle",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/piste_3');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La comptable garde le règlement. Personne ne l'a jamais lu.",
+        "J'ai demandé à le lire. C'était ma huitième question."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

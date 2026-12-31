@@ -1,0 +1,187 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_tag('pokemmi.h.depouille_8') ? 'ferme' : (q.player.has_tag('pokemmi.h.temoin_8') ? 'compte' : (q.player.has_tag('pokemmi.h.urne_8') ? 'rappel' : 'seul'))));"
+  ],
+  "pages": [
+    {
+      "id": "compte",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('papiers');"
+            ],
+            "text": "On ouvre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Vers la montagne ? Sans un mot ? Eux ?",
+        "... Bon. On ouvre. Je lis, tu comptes."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "On s'appelle Red, alors. On a enfin un nom.",
+        "Un dernier combat, avant que je plie le mien. Que ça finisse bien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ou",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/urne_8');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je me suis endormi sur l'urne. Au réveil, c'était comme ça.",
+        "Quelqu'un a dû les voir partir. Moi, je n'ose pas demander."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "papiers",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('tous');"
+            ],
+            "text": "Continue",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('qui');"
+            ],
+            "text": "C'est qui, Red ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Premier papier : « Red ». Ça ne me dit rien.",
+        "Deuxième : « Red ». Troisième : « Red »."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "qui",
+      "input": [
+        "q.dialogue.set_page('tous');"
+      ],
+      "lines": [
+        "Aucune idée. Personne ne l'avait proposé.",
+        "J'ai froid, d'un coup. Toi aussi ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je n'ouvre pas l'urne sans toi.",
+        "Elle est légère, pour un vote. Et elle est froide."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "seul",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('ou');"
+            ],
+            "text": "Où sont-ils ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('vote');"
+            ],
+            "text": "Et le vote ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu cherches la Team ? Il n'y a plus de Team.",
+        "Leurs uniformes sont là, sur les marches. Pliés. On ne plie jamais rien, nous."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tous",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/depouille_8');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "« Red ». « Red ». « Red ». C'est écrit sur tous les papiers.",
+        "Et celui-là... C'est mon écriture. Je n'ai jamais écrit ça."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "vote",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/urne_8');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On a enfin voté. Tous. L'urne est encore fermée.",
+        "Demande si quelqu'un les a vus partir. Après, on l'ouvre."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

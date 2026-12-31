@@ -1,0 +1,61 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/battu_a",
+      "description": "",
+      "displayName": "player_win_command",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/battu_a_perd",
+      "description": "",
+      "displayName": "player_lose_command",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:sbire_cri_a",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Brouille"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "salandit level=14",
+      "geodude level=14",
+      "rockruff level=15"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "vice_brouille"
+    ]
+  }
+}

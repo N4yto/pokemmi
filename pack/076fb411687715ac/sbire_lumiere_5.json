@@ -1,0 +1,61 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/eteinte_5",
+      "description": "",
+      "displayName": "player_win_command",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/eteinte_5_perd",
+      "description": "",
+      "displayName": "player_lose_command",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:sbire_lumiere_5",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Sbire de la lumière"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "phantump level=30",
+      "litwick level=30",
+      "haunter level=31"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "sbire_lumiere"
+    ]
+  }
+}

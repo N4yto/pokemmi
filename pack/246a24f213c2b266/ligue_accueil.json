@@ -1,0 +1,43 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:ligue/maitre') ? 'deja' : (q.player.has_advancement('pokemmi:badge/8') ? 'libre' : 'bloque'));"
+  ],
+  "pages": [
+    {
+      "id": "bloque",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à la Ligue. 4 combats, puis le Maître. Son meilleur Pokémon est au niveau 70.",
+        "Il te manque le Badge Écaille."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "libre",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à la Ligue. 4 combats, puis le Maître. Son meilleur Pokémon est au niveau 70.",
+        "Une défaite ou une sortie, et tu recommences tout."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à la Ligue. 4 combats, puis le Maître. Son meilleur Pokémon est au niveau 70.",
+        "Tu as déjà battu le Maître. Reviens défendre ton titre."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

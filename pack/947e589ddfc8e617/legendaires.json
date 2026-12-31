@@ -1,0 +1,381 @@
+{
+  "criteria": {
+    "legendaire_arceus": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/arceus": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_darkrai": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/darkrai": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_dialga": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/dialga": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_enamorus": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/enamorus": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_giratina": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/giratina": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_hoopa": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/hoopa": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_landorus": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/landorus": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_lugia": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/lugia": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_marshadow": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/marshadow": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_mewtwo": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/mewtwo": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_palkia": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/palkia": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_rayquaza": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/rayquaza": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_regice": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/regice": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_regigigas": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/regigigas": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_regirock": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/regirock": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_registeel": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/registeel": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_yveltal": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/yveltal": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "legendaire_zacian": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:legendaire/zacian": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Termine une quête légendaire.",
+    "frame": "task",
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": "Acte 8 : les légendaires"
+  },
+  "parent": "pokemmi:academie/diplome",
+  "requirements": [
+    [
+      "legendaire_zacian",
+      "legendaire_landorus",
+      "legendaire_hoopa",
+      "legendaire_marshadow",
+      "legendaire_yveltal",
+      "legendaire_enamorus",
+      "legendaire_regigigas",
+      "legendaire_regirock",
+      "legendaire_regice",
+      "legendaire_registeel",
+      "legendaire_lugia",
+      "legendaire_rayquaza",
+      "legendaire_mewtwo",
+      "legendaire_dialga",
+      "legendaire_palkia",
+      "legendaire_giratina",
+      "legendaire_darkrai",
+      "legendaire_arceus"
+    ]
+  ],
+  "rewards": {
+    "function": "pokemmi:academie/recompense/legendaires"
+  }
+}

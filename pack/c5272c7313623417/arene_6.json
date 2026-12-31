@@ -1,0 +1,93 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/5') ? (q.player.has_advancement('pokemmi:badge/6') ? (q.player.has_advancement('pokemmi:repos/arene_6') ? 'repos' : 'deja') : (q.player.has_advancement('pokemmi:histoire/galere_6') ? 'defi' : 'ferme')) : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu n'es pas encore assez solide pour moi.",
+        "Il te manque le Badge Linceul."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "L'acier résiste à presque tout. Trouve la faille, elle existe. On commence ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Revanche",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ton badge est déjà à toi. Une revanche, pour le plaisir ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "repos",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu aujourd'hui. Laisse-moi souffler, et reviens demain."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Ma forge est vide, et je n'ai même plus d'enseigne. Règle ce problème dehors, et je rallumerai la forge."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+'Fait venir Mewtwo près du joueur qui a battu le gardien. Lancé par la victoire, puis par la stèle.';
+t.p = q.player;
+t.d = t.p.data();
+!t.p.biome.is_in('#pokemmi:legendaire/mewtwo') ? {
+  t.p.tell('Mewtwo t’attend dans la salle : la Grotte Azurée. Red t’y emmène, au sommet. Utilise la stèle là-bas.');
+  return 0;
+};
+
+'Un seul à la fois, et le même : le rappeler ne change ni sa nature ni ses points forts.';
+t.la = 0;
+for_each(t.e, t.p.get_nearby_entities(64), {
+  t.e.has_tag('pokemmi_legendaire_mewtwo') ? {
+    t.e.has_tag('pokemmi_joueur_' + t.p.uuid) ? { t.la = 1; };
+  };
+});
+t.la > 0 ? {
+  t.p.tell('Mewtwo est déjà là.');
+  return 0;
+};
+'À trois blocs du joueur s’il y a la place, sinon sur lui. Le gardien battu est encore au nord.';
+t.w = t.p.world;
+t.x = math.floor(t.p.x);
+t.y = math.floor(t.p.y);
+t.z = math.floor(t.p.z);
+(t.w.is_air(t.x + 3, t.y, t.z) && t.w.is_air(t.x + 3, t.y + 1, t.z) && !t.w.is_air(t.x + 3, t.y - 1, t.z)) ? {
+  t.x = t.x + 3;
+} : {
+  (t.w.is_air(t.x - 3, t.y, t.z) && t.w.is_air(t.x - 3, t.y + 1, t.z) && !t.w.is_air(t.x - 3, t.y - 1, t.z)) ? { t.x = t.x - 3; };
+};
+t.k = t.w.spawn_pokemon(t.x, t.y, t.z, 'mewtwo level=70 tradeable=false');
+t.k == 0 ? {
+  t.p.tell('Mewtwo ne peut pas venir ici. Déplace-toi un peu, puis utilise la stèle.');
+  return 0;
+};
+t.k.add_tag('pokemmi_legendaire');
+t.k.add_tag('pokemmi_legendaire_mewtwo');
+t.k.add_tag('pokemmi_joueur_' + t.p.uuid);
+'Immobile, et aucune arme ne le blesse : il ne se perd qu’en combat Pokémon.';
+q.run_command('data merge entity ' + t.k.uuid + ' {Invulnerable:1b,NoAI:1b}');
+'Cinq minutes entre deux appels : un K.-O. ne se rejoue pas en boucle pour l’expérience.';
+t.d.pokemmi_mewtwo_attente = t.w.game_time + 6000;
+t.p.save_data();
+t.p.tell('Mewtwo est là, et n’attend que toi. Combats-le et capture-le. S’il tombe K.-O. ou si tu pars, la stèle le rappelle ici.');
+return 1;

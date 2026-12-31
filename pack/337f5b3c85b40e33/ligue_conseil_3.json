@@ -1,0 +1,60 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:ligue/conseil_2') ? (q.player.has_advancement('pokemmi:ligue/conseil_3') ? 'deja' : 'defi') : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu n'as rien à faire ici tant que tu n'as pas battu les deux premiers.",
+        "Il te manque la victoire contre : Deuxième membre du Conseil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');",
+              "q.player.in_battle ? { q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:ligue/debut'); };"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ici, tous les coups sont permis. Tu regardes ailleurs, tu perds. Clair ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "C'est réglé entre nous. Le quatrième membre du Conseil t'attend."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "(!q.player.has_advancement('pokemmi:academie/centre')) ? q.player.add_tag('pokemmi.lecon.centre') : 0;",
+    "(!q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? q.player.add_tag('pokemmi.lecon.commerce') : 0;",
+    "q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/centre') && !q.player.has_tag('pokemmi.vu.centre')) ? 'centre_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/centre')) ? 'centre-lecon' : ((q.player.has_advancement('pokemmi:academie/commerce') && !q.player.has_tag('pokemmi.vu.commerce')) ? 'commerce_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'commerce-lecon' : ((q.player.has_advancement('pokemmi:academie/commerce') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'commerce_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/centre')) ? 'centre_fin-bravo' : 'centre_fin-bravo')))))));"
+  ],
+  "pages": [
+    {
+      "id": "centre-charge",
+      "input": "q.dialogue.set_page('centre-consigne');",
+      "lines": [
+        "Une Machine de soin se recharge avec le temps. Si elle est vide, utilise celle d'à côté, ou sers-toi d'un Rappel."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "centre-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Utilise la Machine de soin, puis ouvre le PC."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "centre-lecon",
+      "input": "q.dialogue.set_page('centre-charge');",
+      "lines": [
+        "Il y a deux machines à connaître. La Machine de soin soigne ton équipe. Le PC garde tes autres Pokémon."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "centre_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.centre');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.centre');",
+              "q.dialogue.set_page('centre-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Parfait. Tu as reçu trois Rappels. Va voir le Prof de combat, Noa · Prof de combat, dans l'arène, au fond de l'aile gauche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "commerce-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "La Boutique est en ville, avec ses huit stands. Achète un objet, puis reviens me voir ici."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "commerce-echange",
+      "input": "q.dialogue.set_page('commerce-consigne');",
+      "lines": [
+        "Un échange de Pokémon se fait à deux. Relis bien ce que l'autre propose avant d'accepter."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "commerce-lecon",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('commerce-echange');"
+            ],
+            "text": "Et entre joueurs ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('commerce-consigne');"
+            ],
+            "text": "Je vais acheter.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu gagnes des pièces en battant des dresseurs. Dépense-les dans les boutiques : elles vendent, mais ne rachètent rien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "commerce_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.commerce');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.commerce');",
+              "q.dialogue.set_page('commerce-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu as fait ton premier achat ! Voici dix Super Balls, et elles sont offertes."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

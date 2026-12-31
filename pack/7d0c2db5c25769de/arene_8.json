@@ -1,0 +1,63 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/8/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/8/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_8",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Dragon"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "drakloak level=51 moves=dragonpulse,hex,uturn,willowisp held_item=cobblemon:eviolite",
+      "kommoo level=52 moves=dragonclaw,closecombat,dragondance,rockslide held_item=cobblemon:sitrus_berry",
+      "goodra level=53 moves=dragonpulse,icebeam,flamethrower,thunderbolt held_item=cobblemon:assault_vest",
+      "garchomp level=53 moves=dragonclaw,earthquake,stoneedge,swordsdance",
+      "hydreigon level=56 moves=dragonpulse,darkpulse,flamethrower,nastyplot held_item=cobblemon:life_orb"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_dragon"
+    ]
+  }
+}

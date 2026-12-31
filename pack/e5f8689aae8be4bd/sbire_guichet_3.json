@@ -1,0 +1,247 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_3') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_guichet') ? 'battu' : (q.player.has_tag('pokemmi.h.silence_3') ? 'colere' : (q.player.has_tag('pokemmi.h.regle_3') ? 'parle' : (q.player.has_tag('pokemmi.h.tarif_3') ? 'cher' : 'bonjour'))))));"
+  ],
+  "pages": [
+    {
+      "id": "battu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ruinée. Par un point d'interrogation.",
+        "Va voir la comptable. Moi, je ne demande plus rien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "bonjour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('quand');"
+            ],
+            "text": "Depuis quand ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('pourquoi');"
+            ],
+            "text": "Pourquoi ?",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('malin');"
+            ],
+            "text": "Je n'ai rien demandé",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Halte. La mer est payante. C'est cent.",
+        "Chaque question double le prix. C'est dans le règlement."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "cher",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Déjà de retour ? Ça fait toujours quatre cents.",
+        "Et ça, ce n'était pas une question. C'était de l'accueil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "colere",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je ne paie pas. Je n'ai jamais payé, moi. J'encaisse.",
+        "On règle ça en combat. C'est moins cher."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je parle sans poser de questions, maintenant.",
+        "Tu vas bien. Il fait beau. C'est très reposant."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "malin",
+      "input": [
+        "q.dialogue.set_page('suite');"
+      ],
+      "lines": [
+        "Tu l'as pensé très fort. Deux cents.",
+        "J'ai l'oreille, pour ces choses-là."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "muet",
+      "input": [
+        "q.dialogue.set_page('note');"
+      ],
+      "lines": [
+        "Tu ne dis rien ? Tu boudes ? C'est le prix ?",
+        "... Pourquoi tu comptes sur tes doigts ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "note",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/silence_3');",
+        "q.dialogue.set_page('colere');"
+      ],
+      "lines": [
+        "Comment ça, MES questions ? Je te dois combien ?",
+        "... Et celle-là, elle compte ? ... Et celle-là ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "parle",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('muet');"
+            ],
+            "text": "(Ne rien dire)",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('note');"
+            ],
+            "text": "Ça fait trois questions",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Encore toi ? Tu viens payer ? Tu as la somme ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "pourquoi",
+      "input": [
+        "q.dialogue.set_page('suite');"
+      ],
+      "lines": [
+        "Parce qu'elle est belle. Deux cents.",
+        "Le chef la veut toute. Alors on vend le reste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "quand",
+      "input": [
+        "q.dialogue.set_page('suite');"
+      ],
+      "lines": [
+        "Depuis trois jours. Deux cents.",
+        "Avant, c'était gratuit. Quel gâchis."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "reduction",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/tarif_3');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Oui. On réduit ta monnaie. Quatre cents.",
+        "Repasse quand tu veux. Avec des questions."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "suite",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('tout');"
+            ],
+            "text": "C'est tout ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('reduction');"
+            ],
+            "text": "Une réduction ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Autre chose ? N'hésite surtout pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tout",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/tarif_3');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Non. Quatre cents. Maintenant, c'est tout.",
+        "Repasse quand tu veux. Avec des questions."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

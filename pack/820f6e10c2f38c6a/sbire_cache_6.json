@@ -1,0 +1,141 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_6') ? 'fini' : (q.player.has_tag('pokemmi.h.parti_6') ? 'parti' : (q.player.has_tag('pokemmi.h.tablier_6') ? 'tablier' : (q.player.has_tag('pokemmi.h.fuite_6') ? 'attend' : (q.player.has_tag('pokemmi.h.reserves_6') ? 'aide' : 'chut'))))));"
+  ],
+  "pages": [
+    {
+      "id": "aide",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('partir');"
+            ],
+            "text": "Pars avec moi",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('reste');"
+            ],
+            "text": "Pourquoi tu restes ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Il a fini les réserves. Puis l'enseigne. Il dit que ça ne lui fait rien.",
+        "Hier, il a compté ce qui restait. Je crois qu'il m'a compté."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "attend",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Autre chose que l'uniforme. N'importe quoi.",
+        "Sauf un tonneau. Le vrai tonneau, il l'a mangé."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "chut",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Chut. Il n'y a personne, ici.",
+        "Je suis un tonneau. Passe ton chemin."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le tablier est au lavage. Dessous, j'ai encore l'uniforme.",
+        "Je l'enlèverai. Pas tout de suite. Sans lui, je ne sais pas qui je suis."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "parti",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Va lui parler, toi. Moi, je n'y arrive pas.",
+        "Il n'est pas méchant. Il est vide."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "partir",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/fuite_6');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On ne part pas de la Team. Personne ne sait comment on fait.",
+        "Il me reconnaîtra à l'uniforme. Il me faut d'autres habits."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "reste",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/fuite_6');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Avant, on mangeait ensemble. À table. On riait, même.",
+        "Aide-moi à partir. Il me faut autre chose que cet uniforme."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tablier",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/parti_6');",
+              "q.dialogue.close();"
+            ],
+            "text": "Oui. Mets-le",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Un tablier ? Pour moi ?",
+        "Il y a un sandwich dans la poche. ... Il est pour moi aussi ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

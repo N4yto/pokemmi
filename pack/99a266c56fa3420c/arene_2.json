@@ -1,0 +1,63 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/2/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/2/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_2",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Roche"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "geodude level=17 moves=rockthrow,bulldoze,stealthrock,defensecurl",
+      "rockruff level=18 moves=rocktomb,tackle,howl,sandattack",
+      "lileep level=18 moves=ancientpower,acid,confuseray,ingrain",
+      "nacli level=19 moves=rockthrow,mudshot,headbutt,harden",
+      "bastiodon level=21 moves=ancientpower,metalsound,takedown,irondefense held_item=cobblemon:sitrus_berry"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_roche"
+    ]
+  }
+}

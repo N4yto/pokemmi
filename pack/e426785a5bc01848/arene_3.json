@@ -1,0 +1,93 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/2') ? (q.player.has_advancement('pokemmi:badge/3') ? (q.player.has_advancement('pokemmi:repos/arene_3') ? 'repos' : 'deja') : (q.player.has_advancement('pokemmi:histoire/galere_3') ? 'defi' : 'ferme')) : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu coulerais tout de suite.",
+        "Il te manque le Badge Rocher."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "La marée monte. Tes attaques Électrik ne suffiront pas contre tous mes Pokémon. Prêt ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Revanche",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ton badge est déjà à toi. Une revanche, pour le plaisir ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "repos",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu aujourd'hui. Laisse-moi souffler, et reviens demain."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il paraît que la mer est payante. On me fait même payer mon propre bassin ! Règle ça, et on se battra."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

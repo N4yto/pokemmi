@@ -1,0 +1,49 @@
+{
+  "criteria": {
+    "achat": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "stats": [
+                  {
+                    "stat": "minecraft:traded_with_villager",
+                    "type": "minecraft:custom",
+                    "value": {
+                      "min": 1
+                    }
+                  }
+                ],
+                "type": "minecraft:player"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"pokemmi.lecon.commerce\"]}"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Écoute le Responsable du Centre, Toine · Responsable du Centre, puis achète un objet dans une boutique.",
+    "frame": "task",
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": "Acte 6 : le commerce"
+  },
+  "parent": "pokemmi:academie/diplome",
+  "rewards": {
+    "function": "pokemmi:academie/recompense/commerce"
+  }
+}

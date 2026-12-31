@@ -1,0 +1,657 @@
+{
+  "name": "rad_gyms:trainer_leader",
+  "order": 2,
+  "variations": [
+    {
+      "aspects": [
+        "cartographe"
+      ],
+      "texture": "pokemmi:textures/npc/cartographe.png"
+    },
+    {
+      "aspects": [
+        "passeur_galerie"
+      ],
+      "texture": "pokemmi:textures/npc/passeur_galerie.png"
+    },
+    {
+      "aspects": [
+        "passeuse_bibliotheque"
+      ],
+      "texture": "pokemmi:textures/npc/passeuse_bibliotheque.png"
+    },
+    {
+      "aspects": [
+        "passeuse_comptes"
+      ],
+      "texture": "pokemmi:textures/npc/passeuse_comptes.png"
+    },
+    {
+      "aspects": [
+        "passeuse_cuisine"
+      ],
+      "texture": "pokemmi:textures/npc/passeuse_cuisine.png"
+    },
+    {
+      "aspects": [
+        "portier_banquet"
+      ],
+      "texture": "pokemmi:textures/npc/portier_banquet.png"
+    },
+    {
+      "aspects": [
+        "portier_palais"
+      ],
+      "texture": "pokemmi:textures/npc/portier_palais.png"
+    },
+    {
+      "aspects": [
+        "portiere_escalier"
+      ],
+      "texture": "pokemmi:textures/npc/portiere_escalier.png"
+    },
+    {
+      "aspects": [
+        "portiere_observatoire"
+      ],
+      "texture": "pokemmi:textures/npc/portiere_observatoire.png"
+    },
+    {
+      "aspects": [
+        "portiere_tresor"
+      ],
+      "texture": "pokemmi:textures/npc/portiere_tresor.png"
+    },
+    {
+      "aspects": [
+        "prof_combat"
+      ],
+      "texture": "pokemmi:textures/npc/prof_combat.png"
+    },
+    {
+      "aspects": [
+        "combat_1_karateka"
+      ],
+      "texture": "pokemmi:textures/npc/combat_1_karateka.png"
+    },
+    {
+      "aspects": [
+        "combat_2_combattante"
+      ],
+      "texture": "pokemmi:textures/npc/combat_2_combattante.png"
+    },
+    {
+      "aspects": [
+        "combat_3_ninja"
+      ],
+      "texture": "pokemmi:textures/npc/combat_3_ninja.png"
+    },
+    {
+      "aspects": [
+        "roche_1_montagnard"
+      ],
+      "texture": "pokemmi:textures/npc/roche_1_montagnard.png"
+    },
+    {
+      "aspects": [
+        "roche_2_ruinemaniac"
+      ],
+      "texture": "pokemmi:textures/npc/roche_2_ruinemaniac.png"
+    },
+    {
+      "aspects": [
+        "roche_3_ranger"
+      ],
+      "texture": "pokemmi:textures/npc/roche_3_ranger.png"
+    },
+    {
+      "aspects": [
+        "eau_1_pecheur"
+      ],
+      "texture": "pokemmi:textures/npc/eau_1_pecheur.png"
+    },
+    {
+      "aspects": [
+        "eau_2_marin"
+      ],
+      "texture": "pokemmi:textures/npc/eau_2_marin.png"
+    },
+    {
+      "aspects": [
+        "eau_3_soeur_parasol"
+      ],
+      "texture": "pokemmi:textures/npc/eau_3_soeur_parasol.png"
+    },
+    {
+      "aspects": [
+        "electrik_1_guitariste"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_1_guitariste.png"
+    },
+    {
+      "aspects": [
+        "electrik_2_scientifique"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_2_scientifique.png"
+    },
+    {
+      "aspects": [
+        "electrik_3_intello"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_3_intello.png"
+    },
+    {
+      "aspects": [
+        "spectre_1_medium"
+      ],
+      "texture": "pokemmi:textures/npc/spectre_1_medium.png"
+    },
+    {
+      "aspects": [
+        "spectre_2_kinesiste"
+      ],
+      "texture": "pokemmi:textures/npc/spectre_2_kinesiste.png"
+    },
+    {
+      "aspects": [
+        "spectre_3_mystimaniac"
+      ],
+      "texture": "pokemmi:textures/npc/spectre_3_mystimaniac.png"
+    },
+    {
+      "aspects": [
+        "acier_1_ouvrier"
+      ],
+      "texture": "pokemmi:textures/npc/acier_1_ouvrier.png"
+    },
+    {
+      "aspects": [
+        "acier_2_cycliste"
+      ],
+      "texture": "pokemmi:textures/npc/acier_2_cycliste.png"
+    },
+    {
+      "aspects": [
+        "acier_3_loubard"
+      ],
+      "texture": "pokemmi:textures/npc/acier_3_loubard.png"
+    },
+    {
+      "aspects": [
+        "glace_1_skieuse"
+      ],
+      "texture": "pokemmi:textures/npc/glace_1_skieuse.png"
+    },
+    {
+      "aspects": [
+        "glace_2_skieur"
+      ],
+      "texture": "pokemmi:textures/npc/glace_2_skieur.png"
+    },
+    {
+      "aspects": [
+        "glace_3_topdresseur"
+      ],
+      "texture": "pokemmi:textures/npc/glace_3_topdresseur.png"
+    },
+    {
+      "aspects": [
+        "dragon_1_dracologue"
+      ],
+      "texture": "pokemmi:textures/npc/dragon_1_dracologue.png"
+    },
+    {
+      "aspects": [
+        "dragon_2_veteran"
+      ],
+      "texture": "pokemmi:textures/npc/dragon_2_veteran.png"
+    },
+    {
+      "aspects": [
+        "dragon_3_topdresseuse"
+      ],
+      "texture": "pokemmi:textures/npc/dragon_3_topdresseuse.png"
+    },
+    {
+      "aspects": [
+        "combat_joggeur"
+      ],
+      "texture": "pokemmi:textures/npc/combat_joggeur.png"
+    },
+    {
+      "aspects": [
+        "combat_vieux_sage"
+      ],
+      "texture": "pokemmi:textures/npc/combat_vieux_sage.png"
+    },
+    {
+      "aspects": [
+        "roche_cow_girl"
+      ],
+      "texture": "pokemmi:textures/npc/roche_cow_girl.png"
+    },
+    {
+      "aspects": [
+        "roche_fermier"
+      ],
+      "texture": "pokemmi:textures/npc/roche_fermier.png"
+    },
+    {
+      "aspects": [
+        "roche_campeur"
+      ],
+      "texture": "pokemmi:textures/npc/roche_campeur.png"
+    },
+    {
+      "aspects": [
+        "eau_couple_elle"
+      ],
+      "texture": "pokemmi:textures/npc/eau_couple_elle.png"
+    },
+    {
+      "aspects": [
+        "eau_couple_lui"
+      ],
+      "texture": "pokemmi:textures/npc/eau_couple_lui.png"
+    },
+    {
+      "aspects": [
+        "electrik_idole"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_idole.png"
+    },
+    {
+      "aspects": [
+        "electrik_journaliste"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_journaliste.png"
+    },
+    {
+      "aspects": [
+        "electrik_cameraman"
+      ],
+      "texture": "pokemmi:textures/npc/electrik_cameraman.png"
+    },
+    {
+      "aspects": [
+        "spectre_detective"
+      ],
+      "texture": "pokemmi:textures/npc/spectre_detective.png"
+    },
+    {
+      "aspects": [
+        "spectre_madame"
+      ],
+      "texture": "pokemmi:textures/npc/spectre_madame.png"
+    },
+    {
+      "aspects": [
+        "acier_collectionneur"
+      ],
+      "texture": "pokemmi:textures/npc/acier_collectionneur.png"
+    },
+    {
+      "aspects": [
+        "acier_policier"
+      ],
+      "texture": "pokemmi:textures/npc/acier_policier.png"
+    },
+    {
+      "aspects": [
+        "glace_gentleman"
+      ],
+      "texture": "pokemmi:textures/npc/glace_gentleman.png"
+    },
+    {
+      "aspects": [
+        "glace_mademoiselle"
+      ],
+      "texture": "pokemmi:textures/npc/glace_mademoiselle.png"
+    },
+    {
+      "aspects": [
+        "dragon_doyen"
+      ],
+      "texture": "pokemmi:textures/npc/dragon_doyen.png"
+    },
+    {
+      "aspects": [
+        "ville_serveuse"
+      ],
+      "texture": "pokemmi:textures/npc/ville_serveuse.png"
+    },
+    {
+      "aspects": [
+        "ville_serveur"
+      ],
+      "texture": "pokemmi:textures/npc/ville_serveur.png"
+    },
+    {
+      "aspects": [
+        "ville_aroma_lady"
+      ],
+      "texture": "pokemmi:textures/npc/ville_aroma_lady.png"
+    },
+    {
+      "aspects": [
+        "ville_artiste"
+      ],
+      "texture": "pokemmi:textures/npc/ville_artiste.png"
+    },
+    {
+      "aspects": [
+        "ville_pokefan_elle"
+      ],
+      "texture": "pokemmi:textures/npc/ville_pokefan_elle.png"
+    },
+    {
+      "aspects": [
+        "ville_ecoliere"
+      ],
+      "texture": "pokemmi:textures/npc/ville_ecoliere.png"
+    },
+    {
+      "aspects": [
+        "ville_gosse_de_riche"
+      ],
+      "texture": "pokemmi:textures/npc/ville_gosse_de_riche.png"
+    },
+    {
+      "aspects": [
+        "ville_eleveur"
+      ],
+      "texture": "pokemmi:textures/npc/ville_eleveur.png"
+    },
+    {
+      "aspects": [
+        "ville_hotesse"
+      ],
+      "texture": "pokemmi:textures/npc/ville_hotesse.png"
+    },
+    {
+      "aspects": [
+        "ville_eleveuse"
+      ],
+      "texture": "pokemmi:textures/npc/ville_eleveuse.png"
+    },
+    {
+      "aspects": [
+        "ville_pokefan_lui"
+      ],
+      "texture": "pokemmi:textures/npc/ville_pokefan_lui.png"
+    },
+    {
+      "aspects": [
+        "passeuse_jumeaux"
+      ],
+      "texture": "pokemmi:textures/npc/passeuse_jumeaux.png"
+    },
+    {
+      "aspects": [
+        "sbire_garde"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_garde.png"
+    },
+    {
+      "aspects": [
+        "sbire_invaincu"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_invaincu.png"
+    },
+    {
+      "aspects": [
+        "sbire_fache"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_fache.png"
+    },
+    {
+      "aspects": [
+        "sbire_tetu"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_tetu.png"
+    },
+    {
+      "aspects": [
+        "sbire_guichet"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_guichet.png"
+    },
+    {
+      "aspects": [
+        "sbire_comptable"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_comptable.png"
+    },
+    {
+      "aspects": [
+        "sbire_electricien"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_electricien.png"
+    },
+    {
+      "aspects": [
+        "sbire_architecte"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_architecte.png"
+    },
+    {
+      "aspects": [
+        "sbire_lumiere"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_lumiere.png"
+    },
+    {
+      "aspects": [
+        "sbire_immobile"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_immobile.png"
+    },
+    {
+      "aspects": [
+        "sbire_cache"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_cache.png"
+    },
+    {
+      "aspects": [
+        "sbire_assis"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_assis.png"
+    },
+    {
+      "aspects": [
+        "sbire_couche"
+      ],
+      "texture": "pokemmi:textures/npc/sbire_couche.png"
+    },
+    {
+      "aspects": [
+        "cynthia"
+      ],
+      "model": "pokemmi:cynthia.geo",
+      "texture": "pokemmi:textures/npc/cynthia.png"
+    },
+    {
+      "aspects": [
+        "champion_combat"
+      ],
+      "model": "pokemmi:champion_combat.geo",
+      "texture": "pokemmi:textures/npc/champion_combat.png"
+    },
+    {
+      "aspects": [
+        "champion_roche"
+      ],
+      "model": "pokemmi:champion_roche.geo",
+      "texture": "pokemmi:textures/npc/champion_roche.png"
+    },
+    {
+      "aspects": [
+        "champion_eau"
+      ],
+      "model": "pokemmi:champion_eau.geo",
+      "texture": "pokemmi:textures/npc/champion_eau.png"
+    },
+    {
+      "aspects": [
+        "champion_electrik"
+      ],
+      "model": "pokemmi:champion_electrik.geo",
+      "texture": "pokemmi:textures/npc/champion_electrik.png"
+    },
+    {
+      "aspects": [
+        "champion_spectre"
+      ],
+      "model": "pokemmi:champion_spectre.geo",
+      "texture": "pokemmi:textures/npc/champion_spectre.png"
+    },
+    {
+      "aspects": [
+        "champion_acier"
+      ],
+      "model": "pokemmi:champion_acier.geo",
+      "texture": "pokemmi:textures/npc/champion_acier.png"
+    },
+    {
+      "aspects": [
+        "champion_glace"
+      ],
+      "model": "pokemmi:champion_glace.geo",
+      "texture": "pokemmi:textures/npc/champion_glace.png"
+    },
+    {
+      "aspects": [
+        "champion_dragon"
+      ],
+      "model": "pokemmi:champion_dragon.geo",
+      "texture": "pokemmi:textures/npc/champion_dragon.png"
+    },
+    {
+      "aspects": [
+        "chef_helio"
+      ],
+      "model": "pokemmi:chef_helio.geo",
+      "texture": "pokemmi:textures/npc/chef_helio.png"
+    },
+    {
+      "aspects": [
+        "chef_guzma"
+      ],
+      "model": "pokemmi:chef_guzma.geo",
+      "texture": "pokemmi:textures/npc/chef_guzma.png"
+    },
+    {
+      "aspects": [
+        "chef_giovanni"
+      ],
+      "model": "pokemmi:chef_giovanni.geo",
+      "texture": "pokemmi:textures/npc/chef_giovanni.png"
+    },
+    {
+      "aspects": [
+        "chef_ghetis"
+      ],
+      "model": "pokemmi:chef_ghetis.geo",
+      "texture": "pokemmi:textures/npc/chef_ghetis.png"
+    },
+    {
+      "aspects": [
+        "chef_cassiopee"
+      ],
+      "model": "pokemmi:chef_cassiopee.geo",
+      "texture": "pokemmi:textures/npc/chef_cassiopee.png"
+    },
+    {
+      "aspects": [
+        "chef_lysandre"
+      ],
+      "model": "pokemmi:chef_lysandre.geo",
+      "texture": "pokemmi:textures/npc/chef_lysandre.png"
+    },
+    {
+      "aspects": [
+        "chef_max"
+      ],
+      "model": "pokemmi:chef_max.geo",
+      "texture": "pokemmi:textures/npc/chef_max.png"
+    },
+    {
+      "aspects": [
+        "cassis_frimeur"
+      ],
+      "model": "pokemmi:cassis_frimeur.geo",
+      "texture": "pokemmi:textures/npc/cassis_frimeur.png"
+    },
+    {
+      "aspects": [
+        "cassis_abime"
+      ],
+      "model": "pokemmi:cassis_abime.geo",
+      "texture": "pokemmi:textures/npc/cassis_abime.png"
+    },
+    {
+      "aspects": [
+        "cassis_simple"
+      ],
+      "model": "pokemmi:cassis_simple.geo",
+      "texture": "pokemmi:textures/npc/cassis_simple.png"
+    },
+    {
+      "aspects": [
+        "conseil_kabu"
+      ],
+      "model": "pokemmi:conseil_kabu.geo",
+      "texture": "pokemmi:textures/npc/conseil_kabu.png"
+    },
+    {
+      "aspects": [
+        "conseil_valeriane"
+      ],
+      "model": "pokemmi:conseil_valeriane.geo",
+      "texture": "pokemmi:textures/npc/conseil_valeriane.png"
+    },
+    {
+      "aspects": [
+        "conseil_pieris"
+      ],
+      "model": "pokemmi:conseil_pieris.geo",
+      "texture": "pokemmi:textures/npc/conseil_pieris.png"
+    },
+    {
+      "aspects": [
+        "conseil_erika"
+      ],
+      "model": "pokemmi:conseil_erika.geo",
+      "texture": "pokemmi:textures/npc/conseil_erika.png"
+    },
+    {
+      "aspects": [
+        "vice_brouille"
+      ],
+      "model": "pokemmi:vice_brouille.geo",
+      "texture": "pokemmi:textures/npc/vice_brouille.png"
+    },
+    {
+      "aspects": [
+        "vice_calque"
+      ],
+      "model": "pokemmi:vice_calque.geo",
+      "texture": "pokemmi:textures/npc/vice_calque.png"
+    },
+    {
+      "aspects": [
+        "vice_miette"
+      ],
+      "model": "pokemmi:vice_miette.geo",
+      "texture": "pokemmi:textures/npc/vice_miette.png"
+    },
+    {
+      "aspects": [
+        "vice_bulletin"
+      ],
+      "model": "pokemmi:vice_bulletin.geo",
+      "texture": "pokemmi:textures/npc/vice_bulletin.png"
+    }
+  ]
+}

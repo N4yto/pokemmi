@@ -1,0 +1,28 @@
+'Une Poké Ball touche un Pokémon. Pour Démétéros : à lui, une seule fois, l’objet encore sur lui. Un refus rend la balle.';
+t.k = q.pokemon;
+!t.k.has_tag('pokemmi_legendaire_landorus') ? { return 0; };
+t.p = q.pokeball.thrower;
+!t.k.has_tag('pokemmi_joueur_' + t.p.uuid) ? {
+  q.cancel();
+  t.p.tell('Démétéros attend quelqu’un d’autre.');
+  return 0;
+};
+'Revenu du disque après un plantage, alors que la capture avait été enregistrée.';
+t.p.has_advancement('pokemmi:legendaire/landorus') ? {
+  q.cancel();
+  t.k.discard();
+  t.p.tell('Démétéros t’a déjà rejoint. Un seul par joueur.');
+  return 0;
+};
+t.n = 0;
+for_each(t.s, t.p.inventory, {
+  t.s.is_of('cobblemon:landorus_bottle') ? { t.n = t.n + t.s.count; };
+});
+t.n < 1 ? {
+  q.cancel();
+  t.p.tell('La Bouteille de Démétéros n’est plus sur toi. Reprends l’objet, puis lance ta balle.');
+  return 0;
+};
+'Capturé, il n’aura plus d’étiquettes : la capture le reconnaît à son identifiant.';
+t.d = t.p.data();
+t.d.pokemmi_landorus_visee = t.k.id;

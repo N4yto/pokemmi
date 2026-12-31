@@ -1,0 +1,30 @@
+schedule function pokemmi:arenes/portes 1s replace
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/1=false},x=-1578,y=61,z=1143,dx=12,dy=5,dz=20] run function pokemmi:arene/2/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/1=false},x=-1610,y=61,z=1161,dx=12,dy=5,dz=22] run function pokemmi:arene/2/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/1=false},x=-1578,y=61,z=1181,dx=12,dy=6,dz=20] run function pokemmi:arene/2/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/1=false},x=-1610,y=71,z=1150,dx=44,dy=5,dz=44] run function pokemmi:arene/2/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/2=false},x=-952,y=64,z=2369,dx=11,dy=5,dz=11] run function pokemmi:arene/3/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/2=false},x=-973,y=72,z=2369,dx=22,dy=5,dz=11] run function pokemmi:arene/3/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/2=false},x=-983,y=64,z=2369,dx=11,dy=5,dz=11] run function pokemmi:arene/3/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/2=false},x=-984,y=64,z=2387,dx=44,dy=5,dz=44] run function pokemmi:arene/3/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/3=false},x=2096,y=56,z=-741,dx=20,dy=6,dz=12] run function pokemmi:arene/4/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/3=false},x=2106,y=56,z=-756,dx=24,dy=6,dz=12] run function pokemmi:arene/4/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/3=false},x=2120,y=56,z=-741,dx=20,dy=6,dz=12] run function pokemmi:arene/4/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/3=false},x=2096,y=65,z=-767,dx=44,dy=5,dz=44] run function pokemmi:arene/4/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/4=false},x=641,y=69,z=-2024,dx=10,dy=6,dz=18] run function pokemmi:arene/5/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/4=false},x=635,y=77,z=-2003,dx=18,dy=6,dz=18] run function pokemmi:arene/5/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/4=false},x=641,y=69,z=-1982,dx=10,dy=6,dz=18] run function pokemmi:arene/5/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/4=false},x=664,y=69,z=-2016,dx=44,dy=5,dz=44] run function pokemmi:arene/5/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/5=false},x=-2028,y=99,z=782,dx=19,dy=7,dz=10] run function pokemmi:arene/6/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/5=false},x=-2055,y=99,z=782,dx=19,dy=7,dz=10] run function pokemmi:arene/6/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/5=false},x=-2042,y=99,z=798,dx=20,dy=6,dz=10] run function pokemmi:arene/6/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/5=false},x=-2054,y=99,z=814,dx=44,dy=5,dz=44] run function pokemmi:arene/6/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/6=false},x=2291,y=63,z=-127,dx=20,dy=4,dz=10] run function pokemmi:arene/7/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/6=false},x=2306,y=59,z=-109,dx=20,dy=6,dz=9] run function pokemmi:arene/7/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/6=false},x=2323,y=55,z=-131,dx=18,dy=8,dz=10] run function pokemmi:arene/7/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/6=false},x=2296,y=55,z=-182,dx=44,dy=5,dz=44] run function pokemmi:arene/7/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/7=false},x=142,y=151,z=1429,dx=20,dy=5,dz=10] run function pokemmi:arene/8/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/7=false},x=162,y=159,z=1429,dx=20,dy=5,dz=10] run function pokemmi:arene/8/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/7=false},x=184,y=159,z=1429,dx=18,dy=5,dz=10] run function pokemmi:arene/8/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:badge/7=false},x=150,y=151,z=1378,dx=44,dy=5,dz=44] run function pokemmi:arene/8/dehors
+execute as @a[gamemode=!creative,gamemode=!spectator,advancements={pokemmi:ligue/conseil_1=true}] at @s run function pokemmi:ligue/enchainer

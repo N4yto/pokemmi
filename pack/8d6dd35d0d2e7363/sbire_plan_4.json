@@ -1,0 +1,118 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_4') ? 'fini' : (q.player.has_tag('pokemmi.h.panne_4') ? 'panne' : (q.player.has_tag('pokemmi.h.battu_carton') ? 'avis' : 'plan'))));"
+  ],
+  "pages": [
+    {
+      "id": "avis",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('champion');"
+            ],
+            "text": "Un vrai champion",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('badges');"
+            ],
+            "text": "Des vrais badges",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('manque');"
+            ],
+            "text": "Une panne",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Alors ? Dis-moi ce que l'autre arène a de plus que nous.",
+        "Quoi que ce soit, je le fais copier. En deux fois plus grand."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "badges",
+      "input": [
+        "q.dialogue.set_page('avis');"
+      ],
+      "lines": [
+        "Les nôtres sont recyclables. Les leurs, non. Un point pour nous.",
+        "Autre chose ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "champion",
+      "input": [
+        "q.dialogue.set_page('avis');"
+      ],
+      "lines": [
+        "Le nôtre a passé une heure à copier sa coiffure. Ça compte.",
+        "Autre chose ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Notre panne marche très bien. La leur est déjà finie. On a gagné.",
+        "Le chef regarde toujours ce que fait l'autre. Jamais ce qu'il a, lui."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "manque",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/panne_4');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Une panne ? Ils ont une panne, et pas nous ?!",
+        "Toute l'arène dans le noir ? ... Que c'est beau. Il nous la faut."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "panne",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Va voir l'électricien, devant l'autre arène. Qu'il débranche tout.",
+        "Et que notre panne soit plus longue que la leur."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "plan",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "C'est la même arène, avec un bloc de plus. Donc c'est mieux.",
+        "Je n'écoute que les vainqueurs. Bats le champion. Le nôtre."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

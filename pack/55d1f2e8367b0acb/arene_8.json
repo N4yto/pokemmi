@@ -1,0 +1,93 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/7') ? (q.player.has_advancement('pokemmi:badge/8') ? (q.player.has_advancement('pokemmi:repos/arene_8') ? 'repos' : 'deja') : (q.player.has_advancement('pokemmi:histoire/galere_8') ? 'defi' : 'ferme')) : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Mes dragons ne parlent pas à n'importe qui.",
+        "Il te manque le Badge Givre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Mes dragons n'ont jamais aimé perdre. Toi non plus ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Revanche",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ton badge est déjà à toi. Une revanche, pour le plaisir ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "repos",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu aujourd'hui. Laisse-moi souffler, et reviens demain."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "La Team est partie en laissant ses affaires sur mes marches. Il reste un sbire, avec une urne. Va l'écouter."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

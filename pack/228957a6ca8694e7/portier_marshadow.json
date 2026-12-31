@@ -1,0 +1,85 @@
+{
+  "initializationAction": [
+    "q.run_script('pokemmi:donjon_marshadow_portier');"
+  ],
+  "pages": [
+    {
+      "id": "entrer",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_script('pokemmi:donjon_marshadow_entrer');"
+            ],
+            "text": "Entrer",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Pas encore",
+            "value": "choix_1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Dans les cristaux, ton reflet te suit. Regarde-le bien : il ne t'imite pas toujours. Tu entres ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Marshadow t'a déjà rejoint. Il n'y a plus rien pour toi ici."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le diplôme de l'Académie pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "badge",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le badge 5 pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "objet",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te manque un objet : L'Âme Z. Sans lui, le gardien ne viendra pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "meteo",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Cette porte ne s'ouvre que sous l'orage."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

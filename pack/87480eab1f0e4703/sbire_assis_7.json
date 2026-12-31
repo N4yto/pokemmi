@@ -1,0 +1,158 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_7') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_neige_7') ? 'debout' : (q.player.has_tag('pokemmi.h.maison_7') ? 'soupe' : (q.player.has_tag('pokemmi.h.assis_7') ? 'rappel' : 'bonjour')))));"
+  ],
+  "pages": [
+    {
+      "id": "bonjour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('pourquoi');"
+            ],
+            "text": "Lève-toi",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('team');"
+            ],
+            "text": "Et la Team ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "On s'est assis cinq minutes. C'était mardi.",
+        "Fais pareil. On est bien. On ne sent plus rien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "debout",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je cours éteindre la soupe. Enfin, je marche. Enfin, bientôt.",
+        "Va le dire à l'autre sbire, celui qui est couché. On l'appelait le Rapide."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "feu",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "... Sur le feu. Depuis mardi.",
+        "AIDE-MOI À ME LEVER ! Un combat, vite, que je sente mes jambes !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La soupe a détruit la casserole. La maison, elle, n'a rien.",
+        "J'ai tout nettoyé. Je ne me suis pas assis une seule fois."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "pourquoi",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/assis_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Pour aller où ?",
+        "... Tu vois. Toi non plus, tu ne sais pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il y en a un qui a raté son train, à côté.",
+        "Le premier jour, il se vantait. Il ne se vante plus. C'est pire."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "soupe",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('feu');"
+            ],
+            "text": "Sur le feu ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('feu');"
+            ],
+            "text": "Depuis mardi ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Chez moi ? Personne ne m'attend. Il y a juste la soupe.",
+        "Je l'ai laissée sur le feu, mardi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "team",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/assis_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le chef dit que rien ne presse. Il le dit en bâillant.",
+        "Avant, ça m'aurait fait rire."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

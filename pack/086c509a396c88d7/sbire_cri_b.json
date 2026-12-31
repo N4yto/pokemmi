@@ -1,0 +1,90 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_2') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_b') ? 'battu' : (q.player.has_tag('pokemmi.h.vote_2') ? 'colere' : (q.player.has_tag('pokemmi.h.cri_b') ? 'deja' : 'crie')))));"
+  ],
+  "pages": [
+    {
+      "id": "battu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je boude. Au moins, ça ne fait rien tomber.",
+        "Va voir l'autre. Sans courir, le sol tremble."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "colere",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ce vote est truqué. Je le sais, c'est moi qui l'ai truqué.",
+        "Et j'ai perdu ! Viens là, toi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "crie",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/cri_b');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "« Les Rochers » ? Ridicule. Ça ne fait peur à personne.",
+        "« Les Cailloux », ça c'est un nom. LES CAILLOUX !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Un rocher, c'est un caillou qui se vante.",
+        "Je l'ai dit calmement. Il en est tombé un quand même."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On revote vendredi. À main levée, et en silence.",
+        "J'ai déjà levé la main."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

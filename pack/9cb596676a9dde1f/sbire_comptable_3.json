@@ -1,0 +1,129 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_3') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_guichet') ? 'total' : (q.player.has_tag('pokemmi.h.silence_3') ? 'entend' : (q.player.has_tag('pokemmi.h.regle_3') ? 'relu' : (q.player.has_tag('pokemmi.h.piste_3') ? 'regle' : 'compte'))))));"
+  ],
+  "pages": [
+    {
+      "id": "compte",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Cent, deux cents, quatre cents, huit cents...",
+        "Tu m'as parlé. J'ai perdu le fil. Cent, deux cents..."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "entend",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ça crie, au guichet.",
+        "Elle vient de lire l'article un, je crois."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La mer est gratuite. J'en suis malade.",
+        "Le chef en veut toujours plus. Moi, je veux un total juste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "regle",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('toute');"
+            ],
+            "text": "Toute question",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('toute');"
+            ],
+            "text": "Même les vôtres",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu ne demandes rien. Enfin quelqu'un de poli.",
+        "Tiens, lis. Article un : toute question double le prix."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "relu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Article deux : la comptable ne prête pas d'argent.",
+        "J'ai ajouté cet article après avoir rencontré la Team."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "total",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai refait le total. La Team se doit trois millions à elle-même.",
+        "Il faut bien que quelqu'un paie. Toi, par exemple."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "toute",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/regle_3');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Oui, toute question, de n'importe qui. C'est écrit.",
+        "La sbire du guichet n'a jamais lu jusque-là. Elle ne regarde que les images."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

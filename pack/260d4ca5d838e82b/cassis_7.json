@@ -1,0 +1,130 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_tag('pokemmi.h.leve_7') ? 'part' : (q.player.has_tag('pokemmi.h.maison_7') ? 'maison' : 'assis')));"
+  ],
+  "pages": [
+    {
+      "id": "assis",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('non');"
+            ],
+            "text": "Lève-toi, on se bat",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('ou');"
+            ],
+            "text": "Tu allais où ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tiens. C'est toi.",
+        "J'ai raté mon train. ... Je l'ai laissé partir, en fait."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "lampe",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/galere_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "... Oui. Elle l'est toujours.",
+        "Je monte d'abord. J'ai quelqu'un à voir, là-haut. Après, je rentre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "maison",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je réfléchis. Ne m'attends pas.",
+        "Au fait. Tu parles tout haut, devant les arènes. Il n'y a personne, tu sais ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "non",
+      "input": [
+        "q.dialogue.set_page('assis');"
+      ],
+      "lines": [
+        "Non. Cette fois, je te laisse la victoire.",
+        "C'est moi qui le dis. Note la date."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ou",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/maison_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Chez moi. Le soir, il y a une lampe à la fenêtre.",
+        "Je me suis assis, et je n'ai plus eu envie. De rien. Même pas de gagner."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "part",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('train');"
+            ],
+            "text": "Il y en a toujours un",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('lampe');"
+            ],
+            "text": "La lampe est allumée",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ils se lèvent tous. C'est agaçant.",
+        "Il y a un autre train, tu crois ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "train",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/galere_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Alors je prends le prochain. Pas pour rentrer. Pas encore.",
+        "Il y a quelqu'un, là-haut, qui ne s'est jamais relevé."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "criteria": {
+    "pvn": {
+      "conditions": {
+        "battle_types": [
+          "pvn"
+        ],
+        "count": 0,
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"pokemmi.lecon.combat\"]}"
+            }
+          }
+        ]
+      },
+      "trigger": "cobblemon:battles_won"
+    },
+    "pvw": {
+      "conditions": {
+        "battle_types": [
+          "pvw"
+        ],
+        "count": 0,
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"pokemmi.lecon.combat\"]}"
+            }
+          }
+        ]
+      },
+      "trigger": "cobblemon:battles_won"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Écoute le Prof de combat, Noa · Prof de combat (arène, au fond de l'aile gauche), puis bats un Pokémon sauvage et un dresseur.",
+    "frame": "task",
+    "icon": {
+      "id": "cobblemon:exp_candy_xs"
+    },
+    "title": "Cours 4 : le combat"
+  },
+  "parent": "pokemmi:academie/accueil",
+  "rewards": {
+    "function": "pokemmi:academie/recompense/combat"
+  }
+}

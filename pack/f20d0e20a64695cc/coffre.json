@@ -1,0 +1,174 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "chance": 0.002,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/zacian": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:rusted_sword",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/landorus": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:landorus_bottle",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/hoopa": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:ring",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/marshadow": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:z_soul",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/yveltal": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:cocoon_of_destruction",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/enamorus": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:enamorus_bottle",
+          "type": "minecraft:item"
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "type_specific": {
+                    "advancements": {
+                      "pokemmi:legendaire/regigigas": true
+                    },
+                    "type": "minecraft:player"
+                  }
+                }
+              }
+            }
+          ],
+          "name": "cobblemon:titan_totem",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pokemmi:coffres/butin"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

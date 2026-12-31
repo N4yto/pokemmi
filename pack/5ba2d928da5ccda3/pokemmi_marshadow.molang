@@ -1,0 +1,28 @@
+'Un Pokémon vient d’être capturé. Pour Marshadow : on vérifie qu’il est rangé, puis on ferme la quête.';
+t.k = q.pokemon;
+t.p = q.player;
+t.d = t.p.data();
+t.id = t.k.id;
+t.d.pokemmi_marshadow_visee != t.id ? { return 0; };
+t.equipe = t.p.party.find_by_id(t.id);
+t.pc = t.p.pc.find_by_id(t.id);
+'Équipe et PC pleins : Cobblemon perd le Pokémon capturé. La quête reste ouverte, on le rappelle tout de suite.';
+(t.equipe == 0 && t.pc == 0) ? {
+  t.d.pokemmi_marshadow_attente = 0;
+  t.p.save_data();
+  t.p.tell('Ton équipe et ton PC sont pleins : Marshadow s’est échappé. Libère une place, puis rappelle-le avec L’Âme Z.');
+  return 0;
+};
+'Cobblemon enregistre l’équipe et le PC toutes les 30 secondes : la capture se vérifie au retour si le serveur tombe avant.';
+t.d.pokemmi_marshadow_prise = t.id;
+t.p.save_data();
+t.reste = 1;
+for_each(t.s, t.p.inventory, {
+  (t.reste > 0 && t.s.is_of('cobblemon:z_soul')) ? {
+    t.n = math.min(t.reste, t.s.count);
+    t.s.shrink(t.n);
+    t.reste = t.reste - t.n;
+  };
+});
+q.run_command('advancement grant ' + t.p.username + ' only pokemmi:legendaire/marshadow');
+t.p.tell('Marshadow rejoint ton aventure.');

@@ -1,0 +1,65 @@
+{
+  "criteria": {
+    "healing_machine": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "cobblemon:healing_machine"
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"pokemmi.lecon.centre\"]}"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:default_block_use"
+    },
+    "pc": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "cobblemon:pc"
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"pokemmi.lecon.centre\"]}"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:default_block_use"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Écoute le Responsable du Centre, Toine · Responsable du Centre (aile droite), puis utilise une Machine de soin et un PC.",
+    "frame": "task",
+    "icon": {
+      "id": "cobblemon:healing_machine"
+    },
+    "title": "Cours 3 : le Centre Pokémon"
+  },
+  "parent": "pokemmi:academie/accueil",
+  "rewards": {
+    "function": "pokemmi:academie/recompense/centre"
+  }
+}

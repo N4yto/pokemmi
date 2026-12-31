@@ -1,0 +1,83 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_1') ? 'fini' : (q.player.has_tag('pokemmi.h.nom_1') ? 'note' : (q.player.has_tag('pokemmi.h.commande_1') ? 'enquete' : 'boude'))));"
+  ],
+  "pages": [
+    {
+      "id": "boude",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je ne veux pas en parler.",
+        "... Mon Gourmelet non plus. Il dort."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "enquete",
+      "input": [
+        "q.dialogue.set_page('tours');"
+      ],
+      "lines": [
+        "Une dresseuse redoutable ? C'est ce qu'il raconte ?",
+        "Mon Gourmelet dormait. Il a dormi pendant tout le combat."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il est descendu ? Bien fait.",
+        "Je le raconterais bien à mon Gourmelet, mais il dort."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "note",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Une plaque... En pierre, en plus.",
+        "Écris bien « endormi ». En gros."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "plaque",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/nom_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Sur la plaque, ne mets pas mon nom.",
+        "Mets « un Gourmelet endormi ». Lui, il s'en fiche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tours",
+      "input": [
+        "q.dialogue.set_page('plaque');"
+      ],
+      "lines": [
+        "Il lui a fallu onze tours. Contre un Pokémon qui dort.",
+        "À la fin, mon Gourmelet ronflait encore."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

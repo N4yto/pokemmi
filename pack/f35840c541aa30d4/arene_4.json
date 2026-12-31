@@ -1,0 +1,63 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/4/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/4/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_4",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Électrik"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "luxio level=28 moves=spark,bite,charge,roar",
+      "charjabug level=29 moves=bugbite,spark,mudslap,stickyweb",
+      "toxtricity level=30 moves=spark,sludgebomb,taunt,thunderwave",
+      "raichu level=31 moves=thunderbolt,brickbreak,fakeout,nastyplot",
+      "ampharos level=33 moves=thunderpunch,dragonpulse,confuseray,thunderwave held_item=cobblemon:sitrus_berry"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_electrik"
+    ]
+  }
+}

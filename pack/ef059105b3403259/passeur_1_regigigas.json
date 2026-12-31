@@ -1,0 +1,53 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "q.run_script('pokemmi:donjon_regigigas_victoire_1');",
+      "description": "on_player_wins",
+      "displayName": "on_player_wins",
+      "type": "TEXT",
+      "variableName": "on_player_wins"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:passeur_1_regigigas",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Passeuse du Vestibule"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "hypno level=48",
+      "musharna level=48"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 4,
+  "variations": {
+    "tenue": [
+      "jogger"
+    ]
+  }
+}

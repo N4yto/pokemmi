@@ -1,0 +1,107 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_tag('pokemmi.h.reveil_5a') ? 'fini' : (q.player.has_tag('pokemmi.h.lumiere_5') ? 'regard' : 'loin')));"
+  ],
+  "pages": [
+    {
+      "id": "caninos",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/reveil_5a');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Faim ? Non, il a mangé ce matin. ... C'était quand, ce matin ?",
+        "... Viens là, toi. Viens. Pardon."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "elle",
+      "input": [
+        "q.dialogue.set_page('regard');"
+      ],
+      "lines": [
+        "Là-haut. Tu ne la vois pas ? Tu regardes mal.",
+        "(Il n'y a personne. Juste la lumière.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il a mangé deux fois. Il ne me lâche plus.",
+        "Je ne me rappelle déjà plus son visage, à elle. Tant mieux."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "loin",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Chut. Elle va se retourner.",
+        "(Derrière lui, un Caninos est couché. Il ne le quitte pas des yeux.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "minute",
+      "input": [
+        "q.dialogue.set_page('regard');"
+      ],
+      "lines": [
+        "Oui, oui. Dans une minute.",
+        "(Il a de la poussière sur les épaules.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "regard",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('minute');"
+            ],
+            "text": "Lève-toi",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('caninos');"
+            ],
+            "text": "Ton Caninos a faim",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('elle');"
+            ],
+            "text": "Qui ça, elle ?",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Encore un instant. Elle va se retourner.",
+        "(Derrière lui, un Caninos attend, une gamelle vide entre les pattes.)"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

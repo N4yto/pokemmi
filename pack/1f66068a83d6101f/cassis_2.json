@@ -1,0 +1,165 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:badge/2') ? 'badge' : (!q.player.has_advancement('pokemmi:badge/1') ? 'tot' : (q.player.has_advancement('pokemmi:histoire/cassis_2') ? 'deja' : (!q.player.has_tag('pokemmi.h.contre') ? 'starter' : 'bonjour')))));"
+  ],
+  "pages": [
+    {
+      "id": "badge",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_2');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Deux badges ? Pareil.",
+        "Le mien brille plus. Je l'ai frotté toute la nuit."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "bonjour",
+      "input": [
+        "q.dialogue.set_page('hasard');"
+      ],
+      "lines": [
+        "Toi, ici ? Quel hasard. Je t'attends depuis hier.",
+        "Mon premier badge, je l'ai eu du premier coup. Au quatrième essai."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_2');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je te laisse passer devant. C'est une stratégie.",
+        "Laquelle ? Elle est secrète. Même pour moi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "hasard",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai un Pokémon de plus. Rien à voir avec toi.",
+        "Il a juste pris des notes sur toi, pendant trois jours."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "starter",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_feu');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Plante",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_eau');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Feu",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_plante');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Eau",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai perdu ma fiche sur toi. Ne le dis à personne.",
+        "Ton starter, c'était quel type, déjà ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tot",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Pas encore de badge ? Moi, j'en ai un.",
+        "Je ne te le montre pas. Je te le raconte, c'est mieux."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

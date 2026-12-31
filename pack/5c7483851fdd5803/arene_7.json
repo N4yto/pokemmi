@@ -1,0 +1,93 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/6') ? (q.player.has_advancement('pokemmi:badge/7') ? (q.player.has_advancement('pokemmi:repos/arene_7') ? 'repos' : 'deja') : (q.player.has_advancement('pokemmi:histoire/galere_7') ? 'defi' : 'ferme')) : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il fait trop froid pour toi ici.",
+        "Il te manque le Badge Engrenage."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ici, on glisse vite et on tombe fort. Tu gardes la tête froide ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Revanche",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ton badge est déjà à toi. Une revanche, pour le plaisir ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "repos",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu aujourd'hui. Laisse-moi souffler, et reviens demain."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Ils sont tous assis devant chez moi, dans la neige. Moi, je n'ai pas réussi à les relever. Fais-le, et on se battra."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "q.run_script('pokemmi:donjon_regigigas_victoire_2');",
+      "description": "on_player_wins",
+      "displayName": "on_player_wins",
+      "type": "TEXT",
+      "variableName": "on_player_wins"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:passeur_2_regigigas",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Passeuse de la Glace"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "slowking level=50",
+      "xatu level=50",
+      "grumpig level=50"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 4,
+  "variations": {
+    "tenue": [
+      "passeuse_bibliotheque"
+    ]
+  }
+}

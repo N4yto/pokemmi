@@ -1,0 +1,31 @@
+# Cassis prend le starter qui bat celui du joueur.
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={bulbasaur=true}}] run tag @s add pokemmi.h.contre.charmander
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={charmander=true}}] run tag @s add pokemmi.h.contre.squirtle
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={squirtle=true}}] run tag @s add pokemmi.h.contre.bulbasaur
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={chikorita=true}}] run tag @s add pokemmi.h.contre.cyndaquil
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={cyndaquil=true}}] run tag @s add pokemmi.h.contre.totodile
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={totodile=true}}] run tag @s add pokemmi.h.contre.chikorita
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={treecko=true}}] run tag @s add pokemmi.h.contre.torchic
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={torchic=true}}] run tag @s add pokemmi.h.contre.mudkip
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={mudkip=true}}] run tag @s add pokemmi.h.contre.treecko
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={turtwig=true}}] run tag @s add pokemmi.h.contre.chimchar
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={chimchar=true}}] run tag @s add pokemmi.h.contre.piplup
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={piplup=true}}] run tag @s add pokemmi.h.contre.turtwig
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={snivy=true}}] run tag @s add pokemmi.h.contre.tepig
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={tepig=true}}] run tag @s add pokemmi.h.contre.oshawott
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={oshawott=true}}] run tag @s add pokemmi.h.contre.snivy
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={chespin=true}}] run tag @s add pokemmi.h.contre.fennekin
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={fennekin=true}}] run tag @s add pokemmi.h.contre.froakie
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={froakie=true}}] run tag @s add pokemmi.h.contre.chespin
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={rowlet=true}}] run tag @s add pokemmi.h.contre.litten
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={litten=true}}] run tag @s add pokemmi.h.contre.popplio
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={popplio=true}}] run tag @s add pokemmi.h.contre.rowlet
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={grookey=true}}] run tag @s add pokemmi.h.contre.scorbunny
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={scorbunny=true}}] run tag @s add pokemmi.h.contre.sobble
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={sobble=true}}] run tag @s add pokemmi.h.contre.grookey
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={sprigatito=true}}] run tag @s add pokemmi.h.contre.fuecoco
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={fuecoco=true}}] run tag @s add pokemmi.h.contre.quaxly
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={quaxly=true}}] run tag @s add pokemmi.h.contre.sprigatito
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={pikachu=true}}] run tag @s add pokemmi.h.contre.turtwig
+execute if entity @s[advancements={pokemmi:histoire/guet/starter={eevee=true}}] run tag @s add pokemmi.h.contre.chimchar
+tag @s add pokemmi.h.contre

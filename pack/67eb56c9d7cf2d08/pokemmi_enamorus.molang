@@ -1,0 +1,32 @@
+'Retour d’un joueur dont la capture de Amovénus n’a pas été suivie d’un départ normal : le serveur est tombé.';
+t.p = q.player;
+t.d = t.p.data();
+t.id = t.d.pokemmi_enamorus_prise;
+t.id == 0 ? { return 0; };
+t.equipe = t.p.party.find_by_id(t.id);
+t.pc = t.p.pc.find_by_id(t.id);
+'La note reste jusqu’au départ : un second plantage rendrait l’ancien inventaire et l’ancien progrès.';
+'Pas enregistré : la capture n’a pas eu lieu. On rend l’objet, et le gardien reste battu.';
+(t.equipe == 0 && t.pc == 0) ? {
+  t.d.pokemmi_enamorus_attente = 0;
+  t.p.save_data();
+  q.run_command('advancement revoke ' + t.p.username + ' only pokemmi:legendaire/enamorus');
+t.n = 0;
+for_each(t.s, t.p.inventory, {
+  t.s.is_of('cobblemon:enamorus_bottle') ? { t.n = t.n + t.s.count; };
+});
+  t.n < 1 ? { q.run_command('give ' + t.p.username + ' cobblemon:enamorus_bottle'); };
+  t.p.tell('Le serveur s’est arrêté pendant ta capture. Amovénus t’attend toujours : le Cœur fleuri, dans le Lagon en fleur.');
+  return 0;
+};
+'Enregistré : on rejoue seulement la fin.';
+t.p.has_advancement('pokemmi:legendaire/enamorus') ? { return 0; };
+t.reste = 1;
+for_each(t.s, t.p.inventory, {
+  (t.reste > 0 && t.s.is_of('cobblemon:enamorus_bottle')) ? {
+    t.n = math.min(t.reste, t.s.count);
+    t.s.shrink(t.n);
+    t.reste = t.reste - t.n;
+  };
+});
+q.run_command('advancement grant ' + t.p.username + ' only pokemmi:legendaire/enamorus');

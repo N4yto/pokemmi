@@ -1,0 +1,93 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/4') ? (q.player.has_advancement('pokemmi:badge/5') ? (q.player.has_advancement('pokemmi:repos/arene_5') ? 'repos' : 'deja') : (q.player.has_advancement('pokemmi:histoire/galere_5') ? 'defi' : 'ferme')) : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Je ne te vois pas. Es-tu seulement là ?",
+        "Il te manque le Badge Dynamo."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Les attaques Normal et Combat me passent à travers. Tu entends ce bruit derrière toi ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Revanche",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Ton badge est déjà à toi. Une revanche, pour le plaisir ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "repos",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu aujourd'hui. Laisse-moi souffler, et reviens demain."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Des gens fixent une lumière, là-haut, sans bouger. Elle n'est pas à moi. Réveille-les, et on se battra."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

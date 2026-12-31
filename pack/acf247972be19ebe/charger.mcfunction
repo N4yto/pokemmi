@@ -1,0 +1,22 @@
+scoreboard objectives add pokemmi.fin dummy
+scoreboard objectives add pokemmi.fin_jour dummy
+scoreboard objectives add pokemmi.pose dummy
+scoreboard objectives add pokemmi.tenues trigger
+scoreboard objectives add pokemmi.cache_fin_haut_zacian dummy
+scoreboard objectives add pokemmi.cache_fin_ile_zacian dummy
+scoreboard objectives add pokemmi.cache_fin_haut_landorus dummy
+scoreboard objectives add pokemmi.cache_fin_ile_landorus dummy
+scoreboard objectives add pokemmi.cache_fin_haut_hoopa dummy
+scoreboard objectives add pokemmi.cache_fin_ile_hoopa dummy
+scoreboard objectives add pokemmi.cache_fin_haut_marshadow dummy
+scoreboard objectives add pokemmi.cache_fin_ile_marshadow dummy
+scoreboard objectives add pokemmi.cache_fin_haut_enamorus dummy
+scoreboard objectives add pokemmi.cache_fin_ile_enamorus dummy
+scoreboard objectives add pokemmi.cache_fin_haut_yveltal dummy
+scoreboard objectives add pokemmi.cache_fin_ile_yveltal dummy
+scoreboard objectives add pokemmi.cache_fin_haut_regigigas dummy
+scoreboard objectives add pokemmi.cache_fin_ile_regigigas dummy
+scoreboard objectives add pokemmi.cache_fin_casquette dummy
+scoreboard objectives add pokemmi.cache_fin_repas dummy
+scoreboard objectives add pokemmi.cache_red dummy
+function pokemmi:fin/ronde

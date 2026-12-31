@@ -1,0 +1,148 @@
+{
+  "initializationAction": [
+    "q.run_script('pokemmi:donjon_marshadow_passeur_1');"
+  ],
+  "pages": [
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~13 ~0 ~54 0 0');"
+            ],
+            "text": "Ressortir",
+            "value": "choix_1"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Rester ici",
+            "value": "choix_2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Mes deux Pokémon se copient. Je ne sais même plus lequel a commencé. Viens voir."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "passe",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~26 ~0 ~-11 180 0');"
+            ],
+            "text": "Passer",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~13 ~0 ~54 0 0');"
+            ],
+            "text": "Ressortir",
+            "value": "choix_1"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Rester ici",
+            "value": "choix_2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu m'as battu. Je te fais passer ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "refus",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~13 ~0 ~54 0 0');"
+            ],
+            "text": "Ressortir",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Rester ici",
+            "value": "choix_1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Bats d'abord le passeur précédent. Je ne bouge pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tard",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~13 ~0 ~54 0 0');"
+            ],
+            "text": "Ressortir",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Rester ici",
+            "value": "choix_1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le portier ne t'attend plus. Ressors et va lui reparler."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

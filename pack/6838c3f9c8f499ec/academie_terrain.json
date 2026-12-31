@@ -1,0 +1,132 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "(!q.player.has_advancement('pokemmi:academie/terrain')) ? q.player.add_tag('pokemmi.lecon.terrain') : 0;",
+    "q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/terrain') && !q.player.has_tag('pokemmi.vu.terrain')) ? 'terrain_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/terrain')) ? 'terrain-lecon' : ((q.player.has_advancement('pokemmi:academie/legendaires') && !q.player.has_tag('pokemmi.vu.legendaires')) ? 'legendaires_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legendaires') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legendaires-lecon' : ((q.player.has_advancement('pokemmi:academie/legendaires') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legendaires_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/terrain')) ? 'terrain_fin-bravo' : 'terrain_fin-bravo')))))));"
+  ],
+  "pages": [
+    {
+      "id": "terrain-biomes",
+      "input": "q.dialogue.set_page('terrain-shiny');",
+      "lines": [
+        "La forêt, le désert, la montagne : chaque endroit a ses Pokémon. Si tu en cherches un, va voir ailleurs."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "terrain-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Reviens quand tu auras capturé cinq Pokémon en tout."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "terrain-lecon",
+      "input": "q.dialogue.set_page('terrain-biomes');",
+      "lines": [
+        "Autour de la ville, les Pokémon sauvages sont faibles. Plus tu avances d'arène en arène, plus ils sont forts. Regarde leur niveau avant de te battre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "terrain-shiny",
+      "input": "q.dialogue.set_page('terrain-consigne');",
+      "lines": [
+        "Un Pokémon avec des couleurs inhabituelles est un chromatique. C'est très rare : capture-le avant tout le reste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "terrain_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.terrain');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.terrain');",
+              "q.dialogue.set_page('terrain-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Te voilà prêt. Voici dix Super Balls. Va voir le Jury de l'Académie, Kiara · Jury de l'Académie pour l'examen : à l'étage, au-dessus du hall."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legendaires-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Les premières quêtes demandent le quatrième badge. Termines-en une, celle que tu veux."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legendaires-lecon",
+      "input": "q.dialogue.set_page('legendaires-objets');",
+      "lines": [
+        "Un légendaire n'apparaît jamais dans la nature. Chacun a sa quête : un objet à trouver, un lieu où aller et un gardien à battre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legendaires-objets",
+      "input": "q.dialogue.set_page('legendaires-consigne');",
+      "lines": [
+        "L'objet se trouve dans les coffres des bâtiments de l'île. Il faut de la chance. En ville et dans les gares, les rumeurs disent où aller."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legendaires_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.legendaires');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.legendaires');",
+              "q.dialogue.set_page('legendaires-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu as un légendaire à tes côtés ! Voici vingt Hyper Balls pour continuer."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

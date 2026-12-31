@@ -1,0 +1,90 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_2') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_a') ? 'battu' : (q.player.has_tag('pokemmi.h.vote_2') ? 'colere' : (q.player.has_tag('pokemmi.h.cri_a') ? 'deja' : 'crie')))));"
+  ],
+  "pages": [
+    {
+      "id": "battu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je ne crie plus. J'ai mal à la gorge.",
+        "Ça fait trois jours que j'ai mal."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "colere",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "On recompte ! Je recompte toujours, quand ça ne va pas.",
+        "Bats-moi, et j'arrête de compter."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "crie",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/cri_a');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La Team n'a pas de nom. On en discute, entre adultes.",
+        "Moi, je propose « Les Rochers ». LES ROCHERS !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Regarde : à force de crier, on a fait tomber un rocher de plus.",
+        "Écoute les deux autres. Tu verras, ils ont tort."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On parle tout bas, maintenant.",
+        "C'est affreux. On s'entend."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

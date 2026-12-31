@@ -1,0 +1,92 @@
+{
+  "pages": [
+    {
+      "id": "accueil",
+      "input": {
+        "options": [
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Au revoir",
+            "value": "partir"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ces lieux cachent des légendaires. Leurs objets sont dans les coffres des bâtiments, avec de la chance."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_1",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un lagon couvert de fleurs se cache au sud-ouest de la ville. Les amoureux y disparaissent."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_2",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Quand quelqu'un se met en colère, on voit des éclairs au nord-est de la ville."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_3",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Une tour se dresse au nord-est de la ville. L'or y entre, mais il n'en ressort jamais."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_4",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il y a une grotte au nord de la ville. Là-bas, ton reflet te regarde avec jalousie."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_5",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il paraît qu'un temple dort à l'est de la ville. Ceux qui s'y couchent ne voient jamais rien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_6",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Une drôle d'odeur flotte au nord-ouest de la ville. Ceux qui la suivent ont toujours faim."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_7",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "On dit qu'une forêt s'étend au nord-est de la ville. Ceux qui gardent la tête haute n'y entrent jamais."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players",
+        "cobblemon:battler"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "autoHealParty": true,
+  "battleConfiguration": {
+    "canChallenge": false
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:academie/victoire",
+      "description": "",
+      "displayName": "player_win_command",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:academie/defaite",
+      "description": "",
+      "displayName": "player_lose_command",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:academie_examinateur",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Kiara · Jury de l'Académie"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "pidgey level=6",
+      "geodude level=8",
+      "shinx level=10"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 2,
+  "variations": {
+    "equipe": [
+      "equipe_examinateur"
+    ],
+    "tenue": [
+      "model"
+    ]
+  }
+}

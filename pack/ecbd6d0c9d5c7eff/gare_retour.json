@@ -1,0 +1,134 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:academie/diplome') ? 'retour' : 'diplome');"
+  ],
+  "pages": [
+    {
+      "id": "retour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "!q.player.in_battle ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/spawn'); };"
+            ],
+            "text": "Retour au spawn",
+            "value": "spawn"
+          },
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le train du retour est là. Tu montes ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": {
+        "options": [
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Pour prendre le train, il te faut le diplôme. Va voir la Direction, à l'Académie. Tu peux aller à la première arène à pied."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu es en plein combat. Finis-le, le train attendra."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_1",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Une dame a suivi un parfum au sud-ouest de la ville. Elle a oublié son train, et tout le reste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_2",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur furieux d'avoir perdu est parti au nord-est de la ville. On entend encore le tonnerre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_3",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un collectionneur est parti au nord-est de la ville. Il voulait tout avoir, et il n'est pas revenu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_4",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur jaloux de son rival est parti au nord de la ville. Il n'en est jamais sorti."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_5",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un voyageur est parti faire la sieste à l'est de la ville. On attend toujours son réveil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_6",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "On parle d'un laboratoire abandonné au nord-ouest de la ville. Quelque chose y mange encore."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_7",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un champion est parti au nord-est de la ville prouver qu'il était le meilleur. On n'a retrouvé que sa statue."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

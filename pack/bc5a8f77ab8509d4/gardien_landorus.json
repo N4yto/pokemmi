@@ -1,0 +1,54 @@
+{
+  "allowProjectileHits": false,
+  "autoHealParty": true,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": false
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "landorus",
+      "description": "espece",
+      "displayName": "espece",
+      "type": "TEXT",
+      "variableName": "espece"
+    },
+    {
+      "defaultValue": "q.run_script('pokemmi:legendaire_landorus_victoire');",
+      "description": "on_player_wins",
+      "displayName": "on_player_wins",
+      "type": "TEXT",
+      "variableName": "on_player_wins"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "script": "pokemmi:legendaire_parler",
+    "type": "script"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Guzma"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "galvantula",
+      "toxtricity",
+      "luxray",
+      "ampharos"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 4,
+  "variations": {
+    "tenue": [
+      "chef_guzma"
+    ]
+  }
+}

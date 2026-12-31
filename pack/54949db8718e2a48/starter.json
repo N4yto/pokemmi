@@ -1,0 +1,214 @@
+{
+  "criteria": {
+    "bulbasaur": {
+      "conditions": {
+        "species": "bulbasaur"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "charmander": {
+      "conditions": {
+        "species": "charmander"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "chespin": {
+      "conditions": {
+        "species": "chespin"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "chikorita": {
+      "conditions": {
+        "species": "chikorita"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "chimchar": {
+      "conditions": {
+        "species": "chimchar"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "cyndaquil": {
+      "conditions": {
+        "species": "cyndaquil"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "eevee": {
+      "conditions": {
+        "species": "eevee"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "fennekin": {
+      "conditions": {
+        "species": "fennekin"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "froakie": {
+      "conditions": {
+        "species": "froakie"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "fuecoco": {
+      "conditions": {
+        "species": "fuecoco"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "grookey": {
+      "conditions": {
+        "species": "grookey"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "litten": {
+      "conditions": {
+        "species": "litten"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "mudkip": {
+      "conditions": {
+        "species": "mudkip"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "oshawott": {
+      "conditions": {
+        "species": "oshawott"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "pikachu": {
+      "conditions": {
+        "species": "pikachu"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "piplup": {
+      "conditions": {
+        "species": "piplup"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "popplio": {
+      "conditions": {
+        "species": "popplio"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "quaxly": {
+      "conditions": {
+        "species": "quaxly"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "rowlet": {
+      "conditions": {
+        "species": "rowlet"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "scorbunny": {
+      "conditions": {
+        "species": "scorbunny"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "snivy": {
+      "conditions": {
+        "species": "snivy"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "sobble": {
+      "conditions": {
+        "species": "sobble"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "sprigatito": {
+      "conditions": {
+        "species": "sprigatito"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "squirtle": {
+      "conditions": {
+        "species": "squirtle"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "tepig": {
+      "conditions": {
+        "species": "tepig"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "torchic": {
+      "conditions": {
+        "species": "torchic"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "totodile": {
+      "conditions": {
+        "species": "totodile"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "treecko": {
+      "conditions": {
+        "species": "treecko"
+      },
+      "trigger": "cobblemon:pick_starter"
+    },
+    "turtwig": {
+      "conditions": {
+        "species": "turtwig"
+      },
+      "trigger": "cobblemon:pick_starter"
+    }
+  },
+  "requirements": [
+    [
+      "bulbasaur",
+      "charmander",
+      "chespin",
+      "chikorita",
+      "chimchar",
+      "cyndaquil",
+      "eevee",
+      "fennekin",
+      "froakie",
+      "fuecoco",
+      "grookey",
+      "litten",
+      "mudkip",
+      "oshawott",
+      "pikachu",
+      "piplup",
+      "popplio",
+      "quaxly",
+      "rowlet",
+      "scorbunny",
+      "snivy",
+      "sobble",
+      "sprigatito",
+      "squirtle",
+      "tepig",
+      "torchic",
+      "totodile",
+      "treecko",
+      "turtwig"
+    ]
+  ],
+  "rewards": {
+    "function": "pokemmi:histoire/guet/starter"
+  }
+}

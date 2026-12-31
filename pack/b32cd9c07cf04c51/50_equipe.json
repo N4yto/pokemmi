@@ -1,0 +1,55 @@
+{
+  "name": "rad_gyms:trainer_leader",
+  "order": 50,
+  "variations": [
+    {
+      "aspects": [
+        "equipe_capture"
+      ],
+      "model": "pokemmi:equipe_capture.geo",
+      "texture": "pokemmi:textures/npc/equipe/capture.png"
+    },
+    {
+      "aspects": [
+        "equipe_centre"
+      ],
+      "model": "pokemmi:equipe_centre.geo",
+      "texture": "pokemmi:textures/npc/equipe/centre.png"
+    },
+    {
+      "aspects": [
+        "equipe_combat"
+      ],
+      "model": "pokemmi:equipe_combat.geo",
+      "texture": "pokemmi:textures/npc/equipe/combat.png"
+    },
+    {
+      "aspects": [
+        "equipe_direction"
+      ],
+      "model": "pokemmi:equipe_direction.geo",
+      "texture": "pokemmi:textures/npc/equipe/direction.png"
+    },
+    {
+      "aspects": [
+        "equipe_eleve"
+      ],
+      "model": "pokemmi:equipe_eleve.geo",
+      "texture": "pokemmi:textures/npc/equipe/eleve.png"
+    },
+    {
+      "aspects": [
+        "equipe_examinateur"
+      ],
+      "model": "pokemmi:equipe_examinateur.geo",
+      "texture": "pokemmi:textures/npc/equipe/examinateur.png"
+    },
+    {
+      "aspects": [
+        "equipe_terrain"
+      ],
+      "model": "pokemmi:equipe_terrain.geo",
+      "texture": "pokemmi:textures/npc/equipe/terrain.png"
+    }
+  ]
+}

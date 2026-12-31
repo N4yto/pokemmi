@@ -1,0 +1,106 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_5') ? 'fini' : (q.player.has_tag('pokemmi.h.eteinte_5') ? 'noir' : 'regarde')));"
+  ],
+  "pages": [
+    {
+      "id": "autre",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ce n'est pas le mien. Le mien dort tout le temps.",
+        "Celui-là a les yeux ouverts. Je ne le connais pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "doute",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/galere_5');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le mien ronfle. Lui, il me regarde comme si j'allais repartir.",
+        "... Je suis partie combien de temps ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il dort. Moi, non.",
+        "Dès que je ferme les yeux, il fait clair."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "noir",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('doute');"
+            ],
+            "text": "C'est le tien",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('doute');"
+            ],
+            "text": "Il t'a attendue",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "C'est éteint. ... Il fait froid, ici.",
+        "Il est à qui, ce Gourmelet ? Il me suit partout."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "regarde",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('autre');"
+            ],
+            "text": "Ton Gourmelet t'attend",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Partir",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je ne veux pas en parler. Je regarde.",
+        "(Derrière elle, un Gourmelet. Pour une fois, il ne dort pas.)"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

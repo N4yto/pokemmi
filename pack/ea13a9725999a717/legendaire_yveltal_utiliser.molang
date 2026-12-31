@@ -1,0 +1,67 @@
+'Lancé par le clic droit sur cobblemon:cocoon_of_destruction (config/academy/item_logic.json). Aucun refus ne consomme l’objet.';
+t.p = q.player;
+t.d = t.p.data();
+t.p.has_advancement('pokemmi:legendaire/yveltal') ? {
+  t.p.tell('Yveltal t’a déjà rejoint. Un seul par joueur.');
+  return 0;
+};
+t.p.in_battle ? {
+  t.p.tell('Termine d’abord ton combat.');
+  return 0;
+};
+!t.p.has_advancement('pokemmi:badge/6') ? {
+  t.p.tell('Le Cocon de l’Annihilation reste inerte. Il te faut le badge 6.');
+  return 0;
+};
+
+!t.p.biome.is_in('#pokemmi:legendaire/yveltal') ? {
+  t.p.tell('Le Cocon de l’Annihilation ne fonctionne qu’à un seul endroit : l’Arbre blanc, dans le Laboratoire affamé.');
+  return 0;
+};
+'On peut creuser jusqu’ici : le chemin se vérifie par les passeurs battus, pas par les murs.';
+t.d.pokemmi_yveltal_passeur < 2 ? {
+  t.p.tell('Le Cocon de l’Annihilation reste inerte. Bats d’abord le dernier passeur.');
+  return 0;
+};
+t.p.world.game_time > t.d.pokemmi_yveltal_entree ? {
+  t.p.tell('Le portier ne t’attend plus. Ressors et va lui reparler.');
+  return 0;
+};
+t.p.world.game_time < t.d.pokemmi_yveltal_attente ? {
+  t.p.tell('Le Cocon de l’Annihilation reste inerte. Reviens dans quelques minutes.');
+  return 0;
+};
+'Le gardien est déjà battu : il ne reste qu’à capturer Yveltal.';
+t.d.pokemmi_yveltal_vaincu ? {
+  q.run_script('pokemmi:legendaire_yveltal_apparaitre');
+  return 0;
+};
+t.p.food_level > 6 ? {
+  t.p.tell('Le cocon reste fermé. Il ne s’ouvre que si tu as faim : trois cuisses au maximum sur ta barre de faim.');
+  return 0;
+};
+'Un seul gardien à la fois par joueur : le précédent s’en va.';
+for_each(t.e, t.p.get_nearby_entities(64), {
+  (t.e.is_npc && t.e.has_tag('pokemmi_gardien')) ? {
+    t.e.has_tag('pokemmi_joueur_' + t.p.uuid) ? { t.e.discard(); };
+  };
+});
+'À deux blocs du joueur s’il y a la place, sinon sur lui.';
+t.x = t.p.x;
+t.y = t.p.y;
+t.z = t.p.z;
+t.w = t.p.world;
+(t.w.is_air(t.x, t.y, t.z - 2) && t.w.is_air(t.x, t.y + 1, t.z - 2) && !t.w.is_air(t.x, t.y - 1, t.z - 2)) ? {
+  t.z = t.z - 2;
+} : {
+  (t.w.is_air(t.x + 2, t.y, t.z) && t.w.is_air(t.x + 2, t.y + 1, t.z) && !t.w.is_air(t.x + 2, t.y - 1, t.z)) ? { t.x = t.x + 2; };
+};
+t.npc = t.w.spawn_npc(t.x, t.y, t.z, 'pokemmi:gardien_yveltal', 50);
+t.npc == 0 ? {
+  t.p.tell('Le gardien ne peut pas venir ici. Déplace-toi un peu.');
+  return 0;
+};
+t.npc.add_tag('pokemmi_gardien');
+t.npc.add_tag('pokemmi_joueur_' + t.p.uuid);
+t.p.tell('Max apparaît. Parle-lui pour l’affronter.');
+return 1;

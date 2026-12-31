@@ -1,0 +1,19 @@
+'Une balle ne prend pas un Pokémon trop fort pour les badges de son lanceur (Tanguy, 30/12/2026 : « si tu croises un Pokémon level 40, tu le captures, c’est assez facile »). Le plafond est le plus haut niveau du prochain champion, plus un. Niveaux : outils/arenes/arenes.json.';
+t.k = q.pokemon;
+'Les légendaires de quête ont déjà leur propre règle.';
+(t.k.has_tag('pokemmi_legendaire_mewtwo') || t.k.has_tag('pokemmi_legendaire_enamorus') || t.k.has_tag('pokemmi_legendaire_hoopa') || t.k.has_tag('pokemmi_legendaire_landorus')) ? { return 0; };
+(t.k.has_tag('pokemmi_legendaire_marshadow') || t.k.has_tag('pokemmi_legendaire_regigigas') || t.k.has_tag('pokemmi_legendaire_yveltal') || t.k.has_tag('pokemmi_legendaire_zacian')) ? { return 0; };
+t.p = q.pokeball.thrower;
+t.max = 15;
+t.p.has_advancement('pokemmi:badge/1') ? { t.max = 21; };
+t.p.has_advancement('pokemmi:badge/2') ? { t.max = 27; };
+t.p.has_advancement('pokemmi:badge/3') ? { t.max = 32; };
+t.p.has_advancement('pokemmi:badge/4') ? { t.max = 38; };
+t.p.has_advancement('pokemmi:badge/5') ? { t.max = 43; };
+t.p.has_advancement('pokemmi:badge/6') ? { t.max = 49; };
+t.p.has_advancement('pokemmi:badge/7') ? { t.max = 55; };
+t.p.has_advancement('pokemmi:badge/8') ? { t.max = 100; };
+t.k.level > t.max ? {
+  q.cancel();
+  t.p.tell('Trop fort pour toi : tu peux capturer jusqu’au niveau ' + t.max + '. Gagne ton prochain badge.');
+};

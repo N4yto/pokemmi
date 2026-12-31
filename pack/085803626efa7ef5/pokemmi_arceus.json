@@ -1,0 +1,229 @@
+{
+  "species": "cobblemon:arceus",
+  "order": 11,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:arceus",
+      "model": "cobblemon:arceus.geo",
+      "texture": "cobblemon:textures/pokemon/0493_arceus/arceus.png",
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "shiny"
+      ],
+      "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_shiny.png"
+    },
+    {
+      "aspects": [
+        "fire-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_fire.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "water-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_water.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "grass-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_grass.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "electric-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_electric.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "ice-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_ice.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "fighting-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_fighting.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "poison-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_poison.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "ground-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_ground.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "flying-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_flying.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "psychic-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_psychic.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "bug-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_bug.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "rock-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_rock.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "ghost-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_ghost.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "dragon-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_dragon.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "dark-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_dark.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "steel-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_steel.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": [
+        "fairy-plate"
+      ],
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0493_arceus/arceus_emmisive_fairy.png",
+          "emissive": true
+        }
+      ]
+    }
+  ]
+}

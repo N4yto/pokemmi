@@ -1,0 +1,98 @@
+Skins trouvés sur SkinsDB, https://skinsdb.terraqueststudios.net, lus le 26/12/2026.
+Changement : passés de 64 x 32 à 64 x 64, bras affinés d'une colonne, côté gauche en miroir du droit.
+Chaque version changée garde la licence de son original.
+
+cartographe.png : « Female », de TenPlus1, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1263.png
+passeur_galerie.png : « Trader 3 », de TenPlus1, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1260.png
+passeuse_bibliotheque.png : « Elf Princess », de Rin0002, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1273.png
+passeuse_comptes.png : « Female Train Driver », de Glory!, CC 0 (1.0), https://creativecommons.org/publicdomain/zero/1.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_815.png
+passeuse_cuisine.png : « Farmer8 », de sdzen, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2014.png
+portier_banquet.png : « Mr Business », de Gold, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_827.png
+portier_palais.png : « character_CTF_blue_knight », de Sam_0, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2035.png
+portiere_escalier.png : « pretresse 2 », de AuroreTheWolf, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_1122.png
+portiere_observatoire.png : « Witch », de loupicate, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_886.png
+portiere_tresor.png : « Pirate girl », de Misty, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_467.png
+prof_combat.png : « Knighted Celtina », de Celtina, CC 0 (1.0), https://creativecommons.org/publicdomain/zero/1.0/
+  https://skinsdb.terraqueststudios.net/skinsdata/skins/character_2336.png
+
+Skins de minecraftskins.com, avec l'accord de leurs auteurs demandé par Tanguy (29/12/2026).
+Changement, pour les skins à bras larges : bras affinés d'une colonne.
+
+combat_1_karateka.png : de Skycrafts, https://www.minecraftskins.com/skin/23914295/
+combat_2_combattante.png : de Skycrafts, https://www.minecraftskins.com/skin/23918422/
+combat_3_ninja.png : de Skycrafts, https://www.minecraftskins.com/skin/23900302/
+roche_1_montagnard.png : de Skycrafts, https://www.minecraftskins.com/skin/23920064/
+roche_2_ruinemaniac.png : de Skycrafts, https://www.minecraftskins.com/skin/23880446/
+roche_3_ranger.png : de Skycrafts, https://www.minecraftskins.com/skin/23889738/
+eau_1_pecheur.png : de Skycrafts, https://www.minecraftskins.com/skin/23916736/
+eau_2_marin.png : de Skycrafts, https://www.minecraftskins.com/skin/23885219/
+eau_3_soeur_parasol.png : de Skycrafts, https://www.minecraftskins.com/skin/23869999/
+electrik_1_guitariste.png : de Skycrafts, https://www.minecraftskins.com/skin/23880393/
+electrik_2_scientifique.png : de Skycrafts, https://www.minecraftskins.com/skin/23889697/
+electrik_3_intello.png : de Skycrafts, https://www.minecraftskins.com/skin/24485693/
+spectre_1_medium.png : de Skycrafts, https://www.minecraftskins.com/skin/24409035/
+spectre_2_kinesiste.png : de Skycrafts, https://www.minecraftskins.com/skin/23880406/
+spectre_3_mystimaniac.png : de kandlewicke, https://www.minecraftskins.com/skin/24064940/
+acier_1_ouvrier.png : de Skycrafts, https://www.minecraftskins.com/skin/23874318/
+acier_2_cycliste.png : de Skycrafts, https://www.minecraftskins.com/skin/23914477/
+acier_3_loubard.png : de Skycrafts, https://www.minecraftskins.com/skin/23874320/
+glace_1_skieuse.png : de Skycrafts, https://www.minecraftskins.com/skin/23876277/
+glace_2_skieur.png : de Skycrafts, https://www.minecraftskins.com/skin/23876278/
+glace_3_topdresseur.png : de Skycrafts, https://www.minecraftskins.com/skin/23878678/
+dragon_1_dracologue.png : de Skycrafts, https://www.minecraftskins.com/skin/23900134/
+dragon_2_veteran.png : de Skycrafts, https://www.minecraftskins.com/skin/23900646/
+dragon_3_topdresseuse.png : de Skycrafts, https://www.minecraftskins.com/skin/23903983/
+combat_joggeur.png : de Skycrafts, https://www.minecraftskins.com/skin/23910334/
+combat_vieux_sage.png : de Skycrafts, https://www.minecraftskins.com/skin/24432663/
+roche_cow_girl.png : de Skycrafts, https://www.minecraftskins.com/skin/23872524/
+roche_fermier.png : de Skycrafts, https://www.minecraftskins.com/skin/23872520/
+roche_campeur.png : de Skycrafts, https://www.minecraftskins.com/skin/23924251/
+eau_couple_elle.png : de Skycrafts, https://www.minecraftskins.com/skin/23905916/
+eau_couple_lui.png : de Skycrafts, https://www.minecraftskins.com/skin/23905917/
+electrik_idole.png : de Skycrafts, https://www.minecraftskins.com/skin/23869992/
+electrik_journaliste.png : de Skycrafts, https://www.minecraftskins.com/skin/23869995/
+electrik_cameraman.png : de Skycrafts, https://www.minecraftskins.com/skin/23869997/
+spectre_detective.png : de Skycrafts, https://www.minecraftskins.com/skin/23880396/
+spectre_madame.png : de Skycrafts, https://www.minecraftskins.com/skin/23894086/
+acier_collectionneur.png : de Skycrafts, https://www.minecraftskins.com/skin/23891641/
+acier_policier.png : de Skycrafts, https://www.minecraftskins.com/skin/23889969/
+glace_gentleman.png : de Skycrafts, https://www.minecraftskins.com/skin/23894087/
+glace_mademoiselle.png : de Skycrafts, https://www.minecraftskins.com/skin/23894090/
+dragon_doyen.png : de Skycrafts, https://www.minecraftskins.com/skin/24378000/
+ville_serveuse.png : de Skycrafts, https://www.minecraftskins.com/skin/23902174/
+ville_serveur.png : de Skycrafts, https://www.minecraftskins.com/skin/23902406/
+ville_aroma_lady.png : de Skycrafts, https://www.minecraftskins.com/skin/23922943/
+ville_artiste.png : de Skycrafts, https://www.minecraftskins.com/skin/23912746/
+ville_pokefan_elle.png : de Skycrafts, https://www.minecraftskins.com/skin/23912100/
+ville_ecoliere.png : de Skycrafts, https://www.minecraftskins.com/skin/23872525/
+ville_gosse_de_riche.png : de Skycrafts, https://www.minecraftskins.com/skin/23894091/
+ville_eleveur.png : de Skycrafts, https://www.minecraftskins.com/skin/23912475/
+ville_hotesse.png : de Skycrafts, https://www.minecraftskins.com/skin/24434097/
+ville_eleveuse.png : de Skycrafts, https://www.minecraftskins.com/skin/23912474/
+ville_pokefan_lui.png : de Skycrafts, https://www.minecraftskins.com/skin/23912322/
+
+Modèles 3D d'après des skins de minecraftskins.com, mis en volume par PokéMMI, avec le même accord :
+
+chef_helio.png : d'après Skycrafts, https://www.minecraftskins.com/skin/23858925/
+chef_guzma.png : d'après lmdc222, https://www.minecraftskins.com/skin/24374822/
+chef_giovanni.png : d'après FloridaManTim, https://www.minecraftskins.com/skin/23169336/
+chef_ghetis.png : d'après MarshallTV, https://www.minecraftskins.com/skin/22960267/
+chef_lysandre.png : d'après PokeBlockS2, https://www.minecraftskins.com/skin/23776466/
+chef_max.png : d'après XxSURJxX, https://www.minecraftskins.com/skin/23672288/
+conseil_valeriane.png : d'après SoyPelinXd, https://www.minecraftskins.com/skin/23637222/
+conseil_pieris.png : d'après Oohboyy, https://www.minecraftskins.com/skin/23097114/
+conseil_erika.png : d'après Skycrafts, https://www.minecraftskins.com/skin/24171183/
+chef_cassiopee.png : d'après penny_sv.png du mod Rad Gyms 0.5.2, GPL-3.0.
+
+Les autres images de ce dossier sont dessinées par PokéMMI, dans outils/histoire (src/tenues.rs, sbires et modeles-3d).
+champion_*.png : les Pokémon portés sont des modèles de Cobblemon, réduits et recopiés dans la texture des personnages (non commercial).

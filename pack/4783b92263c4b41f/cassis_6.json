@@ -1,0 +1,211 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:badge/6') ? 'badge' : (!q.player.has_advancement('pokemmi:badge/5') ? 'tot' : (q.player.has_advancement('pokemmi:histoire/cassis_6') ? 'deja' : (!q.player.has_tag('pokemmi.h.contre') ? 'starter' : 'bonjour')))));"
+  ],
+  "pages": [
+    {
+      "id": "badge",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_6');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Six badges. Moi aussi. On finira par se croiser en haut.",
+        "Tout en haut, je veux dire."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "bonjour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('moi');"
+            ],
+            "text": "Toi ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('personne');"
+            ],
+            "text": "Personne",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Cinq badges. Des vrais, cette fois. Tu peux souffler dessus.",
+        "Dis. Tu connais quelqu'un qui n'a jamais perdu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_6');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je ne reste pas. J'ai un chemin à demander.",
+        "Une montagne. Dès que j'en parle, les gens se taisent."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "moi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "... Non. Pas moi. Et ne le répète pas.",
+        "Il y en a un, là-haut. Il a perdu une fois, il paraît. Une seule."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "personne",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Il y en a un, là-haut. Il a perdu une fois, il paraît. Une seule.",
+        "Depuis, il ne parle plus. ... On se bat ? J'aime mieux ça."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "starter",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_feu');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Plante",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_eau');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Feu",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_plante');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Eau",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ma fiche sur toi est pleine. Sauf une case. Toujours la même.",
+        "Ton starter, c'était quel type, déjà ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tot",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Reviens avec cinq badges. Moi, je les ai. Des vrais.",
+        "Le carton a fondu. Je ne veux pas en parler."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

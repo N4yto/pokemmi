@@ -1,0 +1,305 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:academie/diplome') ? (((q.player.has_advancement('pokemmi:gare/vu/ligue')) || (((q.player.has_advancement('pokemmi:gare/vu/arene_1')) || (q.player.has_advancement('pokemmi:badge/1'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_2')) || (q.player.has_advancement('pokemmi:badge/2'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_3')) || (q.player.has_advancement('pokemmi:badge/3'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8'))))) ? 'depart' : 'aucun') : 'diplome');"
+  ],
+  "pages": [
+    {
+      "id": "aucun",
+      "input": {
+        "options": [
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le train ne va que là où tu es déjà allé. Rejoins une arène à pied, et il t'y ramènera quand tu veux."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "depart",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "((q.player.has_advancement('pokemmi:gare/vu/ligue')) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/ligue'); };"
+            ],
+            "isVisible": "q.player.has_advancement('pokemmi:gare/vu/ligue');",
+            "text": "La Ligue",
+            "value": "ligue"
+          },
+          {
+            "action": "q.dialogue.set_page('revoir_1');",
+            "isVisible": "((q.player.has_advancement('pokemmi:gare/vu/arene_1')) || (q.player.has_advancement('pokemmi:badge/1'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_2')) || (q.player.has_advancement('pokemmi:badge/2'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_3')) || (q.player.has_advancement('pokemmi:badge/3'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8')));",
+            "text": "Une arène",
+            "value": "revoir"
+          },
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Bienvenue à la gare. Où vas-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "revoir_1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_1')) || (q.player.has_advancement('pokemmi:badge/1'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_1'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_1')) || (q.player.has_advancement('pokemmi:badge/1'));",
+            "text": "Arène Combat",
+            "value": "arene_1"
+          },
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_2')) || (q.player.has_advancement('pokemmi:badge/2'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_2'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_2')) || (q.player.has_advancement('pokemmi:badge/2'));",
+            "text": "Arène Roche",
+            "value": "arene_2"
+          },
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_3')) || (q.player.has_advancement('pokemmi:badge/3'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_3'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_3')) || (q.player.has_advancement('pokemmi:badge/3'));",
+            "text": "Arène Eau",
+            "value": "arene_3"
+          },
+          {
+            "action": "q.dialogue.set_page('revoir_2');",
+            "isVisible": "((q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8')));",
+            "text": "Suite",
+            "value": "suite"
+          },
+          {
+            "action": "q.dialogue.set_page('depart');",
+            "isVisible": "!(((q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8'))));",
+            "text": "Retour",
+            "value": "retour"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À quelle arène vas-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "revoir_2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_4'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_4')) || (q.player.has_advancement('pokemmi:badge/4'));",
+            "text": "Arène Électrik",
+            "value": "arene_4"
+          },
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_5'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_5')) || (q.player.has_advancement('pokemmi:badge/5'));",
+            "text": "Arène Spectre",
+            "value": "arene_5"
+          },
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_6'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_6')) || (q.player.has_advancement('pokemmi:badge/6'));",
+            "text": "Arène Acier",
+            "value": "arene_6"
+          },
+          {
+            "action": "q.dialogue.set_page('revoir_3');",
+            "isVisible": "((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8')));",
+            "text": "Suite",
+            "value": "suite"
+          },
+          {
+            "action": "q.dialogue.set_page('depart');",
+            "isVisible": "!(((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) || ((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8'))));",
+            "text": "Retour",
+            "value": "retour"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À quelle arène vas-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "revoir_3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_7'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_7')) || (q.player.has_advancement('pokemmi:badge/7'));",
+            "text": "Arène Glace",
+            "value": "arene_7"
+          },
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "(((q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8'))) && !q.player.in_battle) ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/arene_8'); };"
+            ],
+            "isVisible": "(q.player.has_advancement('pokemmi:gare/vu/arene_8')) || (q.player.has_advancement('pokemmi:badge/8'));",
+            "text": "Arène Dragon",
+            "value": "arene_8"
+          },
+          {
+            "action": "q.dialogue.set_page('depart');",
+            "isVisible": "!(0);",
+            "text": "Retour",
+            "value": "retour"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À quelle arène vas-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": {
+        "options": [
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Pour prendre le train, il te faut le diplôme. Va voir la Direction, à l'Académie. Tu peux aller à la première arène à pied."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu es en plein combat. Finis-le, le train attendra."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_1",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Une dame a suivi un parfum au sud-ouest de la ville. Elle a oublié son train, et tout le reste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_2",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur furieux d'avoir perdu est parti au nord-est de la ville. On entend encore le tonnerre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_3",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un collectionneur est parti au nord-est de la ville. Il voulait tout avoir, et il n'est pas revenu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_4",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur jaloux de son rival est parti au nord de la ville. Il n'en est jamais sorti."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_5",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un voyageur est parti faire la sieste à l'est de la ville. On attend toujours son réveil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_6",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "On parle d'un laboratoire abandonné au nord-ouest de la ville. Quelque chose y mange encore."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_7",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un champion est parti au nord-est de la ville prouver qu'il était le meilleur. On n'a retrouvé que sa statue."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

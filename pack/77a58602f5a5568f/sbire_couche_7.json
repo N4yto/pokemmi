@@ -1,0 +1,101 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_7') ? 'fini' : (q.player.has_tag('pokemmi.h.leve_7') ? 'leve' : (q.player.has_tag('pokemmi.h.battu_neige_7') ? 'voit' : 'dort'))));"
+  ],
+  "pages": [
+    {
+      "id": "dort",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je me lève dans cinq minutes.",
+        "Ne demande pas lesquelles."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le chef n'est pas venu nous chercher.",
+        "Il n'a plus envie de rien. Même pas de rentrer chez lui. Surtout pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "gagne",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/leve_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "J'ai gagné. ... Et je gagne quoi ?",
+        "... Rien. D'accord. Un pied, puis l'autre. C'est tout ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "leve",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Debout, on voit plus loin. J'avais oublié.",
+        "Il reste encore ton ami. Il fait semblant de ne pas t'attendre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "reste",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/leve_7');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Tu dis ça pour que je me lève.",
+        "... Ça marche. Je te déteste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "voit",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('gagne');"
+            ],
+            "text": "Bravo, tu as gagné",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('reste');"
+            ],
+            "text": "Reste là, alors",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Il s'est levé ? Lui ?",
+        "... On avait parié. Le dernier assis a gagné."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

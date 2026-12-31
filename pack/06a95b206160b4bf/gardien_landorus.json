@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "id": "accueil",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_script('pokemmi:legendaire_landorus_ceder');"
+            ],
+            "text": "Te faire taire.",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Respirer, puis combattre.",
+            "value": "choix_1"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_script('pokemmi:legendaire_landorus_ceder');"
+            ],
+            "text": "Frapper le premier.",
+            "value": "choix_2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Encore un faible. Tes Pokémon ont honte de toi. Alors, que vas-tu faire ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

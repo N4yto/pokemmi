@@ -1,0 +1,17 @@
+{
+  "initializationAction": ["q.run_script('pokemmi:red_parler');"],
+  "speakers": {"npc": {"name": {"type": "expression", "expression": "q.npc.name"}, "face": "q.npc.face(false);"}},
+  "pages": [
+    {"id": "muet", "speaker": "npc", "lines": ["..."], "input": "q.dialogue.close();"},
+    {"id": "demain", "speaker": "npc", "lines": ["...", "Il a déjà détourné le regard. Reviens demain."], "input": "q.dialogue.close();"},
+    {"id": "defi", "speaker": "npc", "lines": ["..."], "input": {"type": "option", "vertical": true, "options": [
+      {"text": "Le défier (une fois par jour, sans soin)", "value": "oui", "action": ["q.dialogue.close();", "q.run_script('pokemmi:red_defier');"]},
+      {"text": "Redescendre", "value": "non", "action": "q.dialogue.close();"}
+    ]}},
+    {"id": "battu", "speaker": "npc", "lines": ["...", "Il regarde derrière toi. On t'attend."], "input": "q.dialogue.close();"},
+    {"id": "grotte", "speaker": "npc", "lines": ["...", "Il te tend la main. T'emmener à la Grotte Azurée ?"], "input": {"type": "option", "vertical": true, "options": [
+      {"text": "Y aller", "value": "oui", "action": ["q.dialogue.close();", "q.run_script('pokemmi:red_grotte');"]},
+      {"text": "Plus tard (lui reparler)", "value": "non", "action": "q.dialogue.close();"}
+    ]}}
+  ]
+}

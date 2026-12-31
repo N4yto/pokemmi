@@ -1,0 +1,51 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/6') ? 'deja' : (q.player.has_advancement('pokemmi:badge/5') ? (q.player.has_advancement('pokemmi:histoire/galere_6') ? 'libre' : 'ferme') : 'bloque'));"
+  ],
+  "pages": [
+    {
+      "id": "bloque",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Acier. Le meilleur Pokémon du champion est au niveau 44.",
+        "Il te manque le Badge Linceul."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "libre",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Acier. Le meilleur Pokémon du champion est au niveau 44.",
+        "Le champion est au fond. Soigne ton équipe, puis défie-le."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Acier. Le meilleur Pokémon du champion est au niveau 44.",
+        "Tu as déjà le Badge Engrenage. Tu peux demander une revanche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Ma forge est vide, et je n'ai même plus d'enseigne. Règle ce problème dehors, et je rallumerai la forge."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

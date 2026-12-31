@@ -1,0 +1,89 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_4') ? 'fini' : (q.player.has_tag('pokemmi.h.panne_4') ? 'panne' : (q.player.has_tag('pokemmi.h.battu_carton') ? 'battu' : (q.player.has_tag('pokemmi.h.cable_4') ? 'defi' : 'original')))));"
+  ],
+  "pages": [
+    {
+      "id": "battu",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Encore un badge ? J'en ai toute une planche. Il faut juste découper.",
+        "L'architecte, à côté, adore qu'on compare."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Bienvenue dans la vraie arène. Enfin, la deuxième vraie.",
+        "J'ai la même équipe que le champion, en plus petite. Elle était en solde."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je suis champion dans le noir. C'est plus facile.",
+        "Personne ne voit que je perds."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "original",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Tu n'as pas vu l'original ? Va d'abord devant.",
+        "Sinon, tu ne verras pas que c'est mieux ici."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "panne",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On va avoir une panne ? Comme les grands ?",
+        "J'ai une bougie. Eux, ils n'ont pas de bougie."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

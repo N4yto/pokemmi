@@ -1,0 +1,166 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "q.dialogue.set_page(((!q.player.has_advancement('pokemmi:academie/diplome') && q.player.has_advancement('pokemmi:academie/examen')) ? 'diplome-remise' : ((q.player.has_advancement('pokemmi:academie/accueil') && !q.player.has_tag('pokemmi.vu.accueil')) ? 'accueil-bonjour' : ((q.player.has_advancement('pokemmi:academie/rentree') && !q.player.has_tag('pokemmi.vu.rentree')) ? 'rentree_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree-starter' : ((q.player.has_advancement('pokemmi:academie/legende') && !q.player.has_tag('pokemmi.vu.legende')) ? 'legende_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende-lecon' : ((q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/accueil')) ? 'accueil-bonjour' : 'accueil-bonjour'))))))))));"
+  ],
+  "pages": [
+    {
+      "id": "accueil-bonjour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('accueil-debutant');"
+            ],
+            "text": "Non, apprends-moi.",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('accueil-habitue');"
+            ],
+            "text": "Oui, je veux l'examen.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Bienvenue à l'Académie ! Tu connais déjà Cobblemon ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "accueil-debutant",
+      "input": "q.dialogue.set_page('accueil-plan');",
+      "lines": [
+        "Il y a cinq cours, dans l'ordre que tu veux, puis un examen. Le diplôme ouvre le train et les quêtes légendaires. Les arènes sont déjà ouvertes."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "accueil-habitue",
+      "input": "q.player.add_tag('pokemmi.vu.accueil'); q.dialogue.close();",
+      "lines": [
+        "Très bien. Va voir le Jury de l'Académie, Kiara · Jury de l'Académie, à l'étage, au-dessus du hall. Tu peux encore suivre les cours."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "accueil-plan",
+      "input": "q.player.add_tag('pokemmi.vu.accueil'); q.dialogue.set_page(((!q.player.has_advancement('pokemmi:academie/diplome') && q.player.has_advancement('pokemmi:academie/examen')) ? 'diplome-remise' : ((q.player.has_advancement('pokemmi:academie/accueil') && !q.player.has_tag('pokemmi.vu.accueil')) ? 'accueil-bonjour' : ((q.player.has_advancement('pokemmi:academie/rentree') && !q.player.has_tag('pokemmi.vu.rentree')) ? 'rentree_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree-starter' : ((q.player.has_advancement('pokemmi:academie/legende') && !q.player.has_tag('pokemmi.vu.legende')) ? 'legende_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende-lecon' : ((q.player.has_advancement('pokemmi:academie/legende') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'legende_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/rentree')) ? 'rentree_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/accueil')) ? 'accueil-bonjour' : 'accueil-bonjour'))))))))));",
+      "lines": [
+        "Dans l'aile gauche : le cours de capture, puis celui de combat au fond. Dans l'aile droite : le Centre, puis le terrain. L'examen est à l'étage."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rentree-conseil",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Prends celui qui te plaît, aucun choix ne te bloquera. Les autres, tu pourras les trouver ou les échanger plus tard."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rentree-starter",
+      "input": "q.dialogue.set_page('rentree-conseil');",
+      "lines": [
+        "Pour commencer, choisis ton premier Pokémon. Tu as le choix entre tous les starters, de Kanto à Paldea."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rentree_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.rentree');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.rentree');",
+              "q.dialogue.set_page('rentree-starter');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Beau choix. Tu as reçu dix Poké Balls. Va voir le Prof de capture, Tanguy · Prof de capture : il est dans la première salle de l'aile gauche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome-remise",
+      "input": "q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/diplome'); q.dialogue.close();",
+      "lines": [
+        "Au nom de l'Académie, voici ton diplôme. Tu peux maintenant prendre le train à la gare et faire les quêtes légendaires."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legende-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Deviens Maître de la Ligue, puis reviens me voir."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legende-lecon",
+      "input": "q.dialogue.set_page('legende-consigne');",
+      "lines": [
+        "Il te reste un titre à prendre. Avec les huit badges, tu peux entrer à la Ligue. Le titre de Maître est remis en jeu chaque mois."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "legende_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.legende');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.legende');",
+              "q.dialogue.set_page('legende-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu es arrivé ici sans un seul Pokémon. Te voilà Maître. L'Académie est fière de toi."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

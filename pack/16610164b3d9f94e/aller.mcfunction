@@ -1,0 +1,37 @@
+execute if score @s lieu matches 1 run function beta:liste
+execute if score @s lieu matches 2 in minecraft:overworld run tp @s 0 69 208 178 0
+execute if score @s lieu matches 3 in minecraft:overworld run tp @s 0 69 218 0 0
+execute if score @s lieu matches 4 in minecraft:overworld run tp @s 1577 65 -155 -180 0
+execute if score @s lieu matches 5 in minecraft:overworld run tp @s -962 65 2187 -35 0
+execute if score @s lieu matches 6 in minecraft:overworld run tp @s 2108 71 -611 -161 0
+execute if score @s lieu matches 7 in minecraft:overworld run tp @s 2288 64 119 -159 0
+execute if score @s lieu matches 8 in minecraft:overworld run tp @s 352 67 87 179 0
+execute if score @s lieu matches 9 in minecraft:overworld run tp @s -1300 72 1180 68 0
+execute if score @s lieu matches 10 in minecraft:overworld run tp @s 565 64 -1904 -162 0
+execute if score @s lieu matches 11 in minecraft:overworld run tp @s -2032 69 642 -12 0
+execute if score @s lieu matches 12 in minecraft:overworld run tp @s 172 90 1657 -176 0
+execute if score @s lieu matches 13 in minecraft:overworld run tp @s 312 98 1668 -153 0
+execute if score @s lieu matches 14 in minecraft:overworld run tp @s 892 72 -1872 -179 0
+execute if score @s lieu matches 15 in minecraft:overworld run tp @s 1036 66 -480 -180 0
+execute if score @s lieu matches 16 in minecraft:overworld run tp @s 1824 64 -1216 -180 0
+execute if score @s lieu matches 17 in minecraft:overworld run tp @s -228 133 -968 179 0
+execute if score @s lieu matches 18 in minecraft:overworld run tp @s -696 64 1628 179 0
+execute if score @s lieu matches 19 in minecraft:overworld run tp @s -1444 79 -1884 178 0
+execute if score @s lieu matches 20 in minecraft:overworld run tp @s 2396 75 584 -179 0
+execute if score @s lieu matches 21 in minecraft:overworld run tp @s -3968 73 1832 -180 0
+execute if score @s lieu matches 22 in minecraft:overworld run tp @s 2000 64 -3820 -180 0
+execute if score @s lieu matches 23 in minecraft:overworld run tp @s -4870 95 -2737 104 0
+execute if score @s lieu matches 24 in pokemmi:temps_arrete run tp @s 0 267 90 179 0
+execute if score @s lieu matches 25 in pokemmi:espace_brise run tp @s 0 246 29 178 0
+execute if score @s lieu matches 26 in pokemmi:monde_distorsion run tp @s 0 276 30 -178 0
+execute if score @s lieu matches 27 in minecraft:overworld run tp @s 1872 106 3892 178 0
+execute if score @s lieu matches 28 in minecraft:overworld run tp @s 224 70 4789 -180 0
+execute if score @s lieu matches 29 in minecraft:overworld run tp @s 3312 63 1831 179 0
+execute if score @s lieu matches 30 in minecraft:overworld run tp @s -160 63 -3813 178 0
+execute if score @s lieu matches 31 in minecraft:overworld run tp @s 4576 69 -1141 -179 0
+execute if score @s lieu matches 32 in minecraft:overworld run tp @s -3520 64 -4212 -180 0
+execute if score @s lieu matches 33 in minecraft:overworld run tp @s 48 120 -944 172 0
+execute if score @s lieu matches 34 in minecraft:overworld run tp @s -208 63 2537 -170 0
+execute if score @s lieu matches 35 in minecraft:overworld run tp @s -1688 104 -946 -175 0
+execute if score @s lieu matches 36 in minecraft:overworld run tp @s 512 140 1350 -180 0
+scoreboard players set @s lieu 0

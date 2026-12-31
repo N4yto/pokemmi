@@ -1,0 +1,130 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_5') ? 'fini' : (q.player.has_tag('pokemmi.h.eteinte_5') ? 'noir' : (q.player.has_tag('pokemmi.h.reveil_5a') && q.player.has_tag('pokemmi.h.reveil_5b') ? 'colere' : (q.player.has_tag('pokemmi.h.lumiere_5') ? 'rappel' : 'garde')))));"
+  ],
+  "pages": [
+    {
+      "id": "colere",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu les as réveillés. Et moi, qui me réveille ?",
+        "Je vais l'éteindre. Occupe-moi, pour que je ne la regarde pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La cheffe, elle, n'a jamais levé la tête. Pas une fois.",
+        "Elle a dit : « Quelqu'un m'a regardée comme ça, un jour. »"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "garde",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('peur');"
+            ],
+            "text": "Éteins-la",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('quoi');"
+            ],
+            "text": "Ils regardent quoi ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Baisse les yeux. Il y a une lumière, là-haut.",
+        "On l'a allumée pour faire joli. Depuis, plus personne ne bouge."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "noir",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "C'est fait. Il fait tout noir, là-haut.",
+        "Il reste la dresseuse. Elle, je ne comprends pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "peur",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/lumiere_5');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il faudrait la regarder. J'ai essayé, lundi.",
+        "Quand j'ai baissé la tête, on était jeudi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "quoi",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/lumiere_5');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ce qu'ils veulent le plus. Chacun voit autre chose.",
+        "Leurs Pokémon attendent derrière eux. Depuis des jours."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Crier ne sert à rien. J'ai crié.",
+        "Parle-leur de ce qu'ils ont oublié, juste derrière eux."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

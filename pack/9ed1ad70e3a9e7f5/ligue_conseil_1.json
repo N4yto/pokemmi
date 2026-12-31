@@ -1,0 +1,60 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/8') ? (q.player.has_advancement('pokemmi:ligue/conseil_1') ? 'deja' : 'defi') : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "La Ligue se mérite.",
+        "Il te manque le Badge Écaille."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');",
+              "q.player.in_battle ? { q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:ligue/debut'); };"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "Bienvenue à la Ligue. Quatre combats d'affilée, puis le Maître. Une défaite ou une sortie, et tu recommences tout. Prêt ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu m'as déjà battu. Le deuxième membre du Conseil t'attend."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

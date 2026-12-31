@@ -1,0 +1,150 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_2') ? 'fini' : (q.player.has_tag('pokemmi.h.battu_a') && q.player.has_tag('pokemmi.h.battu_b') ? 'silence' : (q.player.has_tag('pokemmi.h.vote_2') ? 'attente' : (q.player.has_tag('pokemmi.h.cri_a') && q.player.has_tag('pokemmi.h.cri_b') && q.player.has_tag('pokemmi.h.cri_c') ? 'vote' : (q.player.has_tag('pokemmi.h.cri_c') ? 'deja' : 'crie'))))));"
+  ],
+  "pages": [
+    {
+      "id": "attente",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Calme-les, toi. Moi, je n'ose pas. Je les connais.",
+        "Un combat chacun, et ils n'auront plus de voix."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "calme",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/galere_2');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On dégage l'entrée. À la main, sans un bruit.",
+        "Voilà. C'est fait. ON A RÉUSSI !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "crie",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/cri_c');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ne les écoute pas. Eux, ils crient. Moi, j'explique.",
+        "J'EXPLIQUE : « LES PIERRES » !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "L'entrée ? Quelque part derrière les rochers.",
+        "Écoute les deux autres, et dis-nous qui a raison."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La Team n'a toujours pas de nom.",
+        "Mais maintenant, on n'est pas d'accord en silence. C'est un progrès."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "pareil",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/vote_2');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La même chose ?! Dis-le plus bas.",
+        "... Trop tard. Ils ont entendu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "resultat",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/vote_2');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Deux voix, une voix, une voix. On a un résultat !",
+        "Les deux autres vont bien le prendre. Je vais leur dire."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "silence",
+      "input": [
+        "q.dialogue.set_page('calme');"
+      ],
+      "lines": [
+        "Écoute. Rien. Plus un cri.",
+        "C'est le chef qui nous a appris à crier. Lui, il crie plus fort que la foudre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "vote",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('resultat');"
+            ],
+            "text": "Les Rochers",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('resultat');"
+            ],
+            "text": "Les Cailloux",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('resultat');"
+            ],
+            "text": "Les Pierres",
+            "value": "choix2"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('pareil');"
+            ],
+            "text": "C'est la même chose",
+            "value": "choix3"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Trois noms, trois votes, une voix chacun. Depuis trois jours.",
+        "Il nous faut une quatrième voix. La tienne."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

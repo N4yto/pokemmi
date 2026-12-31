@@ -1,0 +1,157 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_1') ? 'fini' : (q.player.has_tag('pokemmi.h.gravee_1') ? 'livree' : (q.player.has_tag('pokemmi.h.pose_1') && q.player.has_tag('pokemmi.h.nom_1') ? 'plaque' : (q.player.has_tag('pokemmi.h.pose_1') ? 'sansnom' : (q.player.has_tag('pokemmi.h.nom_1') ? 'sanspose' : (q.player.has_tag('pokemmi.h.commande_1') ? 'rappel' : (q.player.has_tag('pokemmi.h.statue_1') ? 'commande' : 'calme'))))))));"
+  ],
+  "pages": [
+    {
+      "id": "besoin",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/commande_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il me manque deux choses. Sa pose, au moment de gagner.",
+        "Et le nom de la perdante, pour la plaque."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "calme",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je sculpte des Pokémon, d'habitude.",
+        "Eux, au moins, ils ne réclament pas un plus gros menton."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "commande",
+      "input": [
+        "q.dialogue.set_page('besoin');"
+      ],
+      "lines": [
+        "Encore pour la statue ? Trois jours qu'il me crie dessus.",
+        "« Ma victoire, en pierre ! » Mais je n'y étais pas, moi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il n'en veut plus. Elle lui faisait de l'ombre.",
+        "Je vais lui ajouter un groin. Elle fera un beau Gourmelet."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "flatte",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/gravee_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "« Au plus grand dresseur du monde. » Très bien.",
+        "Je mets « du monde » en tout petit. Va lui dire que c'est prêt."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "livree",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "C'est prêt. Va le lui dire, moi je n'y retourne pas.",
+        "Avec le socle, elle fait deux têtes de plus que lui."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "plaque",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('verite');"
+            ],
+            "text": "La vérité",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('flatte');"
+            ],
+            "text": "Ce qu'il veut lire",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai tout. Il reste la plaque.",
+        "Alors, j'écris quoi ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il me faut sa pose et le nom de la perdante.",
+        "La pose, c'est lui qui l'a. Le nom, demande dans la salle du milieu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "sansnom",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Regard au loin ? Il regardait où ?... Bon, je note.",
+        "Il me manque le nom de la perdante. Elle est dans la salle du milieu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "sanspose",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Un Gourmelet endormi. Je vois. Je vois très bien.",
+        "Il me manque sa pose. Demande-lui, il ne parle que de ça."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "verite",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/gravee_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "« Vainqueur d'un Gourmelet qui dormait. »",
+        "C'est la plus belle plaque de ma carrière. Va lui dire que c'est prêt."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

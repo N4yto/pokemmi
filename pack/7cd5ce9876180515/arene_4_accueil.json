@@ -1,0 +1,51 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/4') ? 'deja' : (q.player.has_advancement('pokemmi:badge/3') ? (q.player.has_advancement('pokemmi:histoire/galere_4') ? 'libre' : 'ferme') : 'bloque'));"
+  ],
+  "pages": [
+    {
+      "id": "bloque",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Électrik. Le meilleur Pokémon du champion est au niveau 33.",
+        "Il te manque le Badge Marée."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "libre",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Électrik. Le meilleur Pokémon du champion est au niveau 33.",
+        "Le champion est au fond. Soigne ton équipe, puis défie-le."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Électrik. Le meilleur Pokémon du champion est au niveau 33.",
+        "Tu as déjà le Badge Dynamo. Tu peux demander une revanche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il n'y a plus de courant chez moi, et derrière, tout brille. Rends-moi le courant, et on se battra."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

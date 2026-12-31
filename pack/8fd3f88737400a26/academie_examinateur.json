@@ -1,0 +1,4311 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/examen') && !q.player.has_tag('pokemmi.vu.examen')) ? 'examen_reussi-bravo' : ((!q.player.has_advancement('pokemmi:academie/examen')) ? (q.player.has_advancement('pokemmi:academie/theorie') ? 'examen_combat-defi' : 'examen-regles') : ((q.player.has_advancement('pokemmi:academie/examen')) ? 'examen_reussi-bravo' : 'examen_reussi-bravo'))));"
+  ],
+  "pages": [
+    {
+      "id": "examen-regles",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = 0;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-1-1' : (v.question == 2 ? 'question-1-2' : (v.question == 3 ? 'question-1-3' : (v.question == 4 ? 'question-1-4' : 'question-1-5')))));"
+            ],
+            "text": "Je commence.",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Je reviendrai plus tard.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Il y a huit questions. Il faut au moins six bonnes réponses, puis me battre en combat. Si tu rates, tu pourras recommencer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "examen_reussi-bravo",
+      "input": "q.player.add_tag('pokemmi.vu.examen'); q.dialogue.close();",
+      "lines": [
+        "Tu as réussi la théorie et la pratique ! Va voir la Direction de l'Académie, Léa · Direction de l'Académie, en bas, dans le hall."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "examen_rate-echec",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = 0;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-1-1' : (v.question == 2 ? 'question-1-2' : (v.question == 3 ? 'question-1-3' : (v.question == 4 ? 'question-1-4' : 'question-1-5')))));"
+            ],
+            "text": "Je recommence.",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Je vais réviser.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        {
+          "expression": "'Tu as ' + math.floor(v.score) + ' sur 8, et il en faut 6. Relis tes cours, puis reviens quand tu veux.'",
+          "type": "expression"
+        }
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "examen_combat-defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Au combat !",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Je reviens plus tard.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Théorie validée ! Place à la pratique : bats mes trois Pokémon. Soigne d'abord ton équipe si besoin."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-1-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Eau",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Plante",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Insecte",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Plante",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Insecte",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Eau",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Insecte",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Eau",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Plante",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Feu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-1-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Électrik",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Acier",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Électrik",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Acier",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Acier",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Électrik",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Eau ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-1-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Eau",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Sol",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Sol",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Eau",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Eau",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Sol",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Plante ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-1-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Eau",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Normal",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Normal",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Eau",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Normal",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Eau",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Roche ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-1-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Fée",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Plante",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Fée",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Plante",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Plante",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-2-1' : (v.question == 2 ? 'question-2-2' : (v.question == 3 ? 'question-2-3' : (v.question == 4 ? 'question-2-4' : 'question-2-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Fée",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Dragon ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-2-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Combat",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Sol",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Électrik",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Sol",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Électrik",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Combat",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Électrik",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Combat",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Sol",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Vol ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-2-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Psy",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Ténèbres",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Roche",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Ténèbres",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Roche",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Psy",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Roche",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Psy",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Ténèbres",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Combat ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-2-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Glace",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Combat",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Poison",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Combat",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Poison",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Glace",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Poison",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Glace",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Combat",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Acier ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-2-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Combat",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Poison",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Ténèbres",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Poison",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Ténèbres",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Combat",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Ténèbres",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Combat",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Poison",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Psy ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-2-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Plante",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Eau",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Plante",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Eau",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Eau",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-3-1' : (v.question == 2 ? 'question-3-2' : (v.question == 3 ? 'question-3-3' : (v.question == 4 ? 'question-3-4' : 'question-3-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Plante",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type est super efficace contre le type Glace ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-3-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts doublés",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Aucun effet",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts normaux",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Aucun effet",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts normaux",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts doublés",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts normaux",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts doublés",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Aucun effet",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Électrik touche un Pokémon de type Sol. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-3-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Une attaque Ténèbres",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Une attaque Spectre",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Une attaque Normal",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Une attaque Spectre",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Une attaque Normal",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Une attaque Ténèbres",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Une attaque Normal",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Une attaque Ténèbres",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Une attaque Spectre",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quelle attaque ne touche pas un Pokémon de type Spectre ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-3-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Vol",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Roche",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Feu",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Roche",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Feu",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Vol",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Feu",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Vol",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Roche",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quel type ne craint pas du tout les attaques Sol ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-3-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Combat",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Psy",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Fée",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Psy",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Fée",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Combat",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Fée",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Combat",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Psy",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Les attaques de quel type ne font rien à un Pokémon de type Ténèbres ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-3-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Poison",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Acier",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dragon",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Acier",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dragon",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Poison",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dragon",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Poison",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-4-1' : (v.question == 2 ? 'question-4-2' : (v.question == 3 ? 'question-4-3' : (v.question == 4 ? 'question-4-4' : 'question-4-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Acier",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Les attaques de quel type ne font rien à un Pokémon de type Fée ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-4-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts réduits",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts doublés",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Aucun effet",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts doublés",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Aucun effet",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts réduits",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Aucun effet",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts réduits",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts doublés",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Eau touche un Pokémon de type Plante. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-4-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts réduits",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts doublés",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Aucun effet",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts doublés",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Aucun effet",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts réduits",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Aucun effet",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts réduits",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts doublés",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Combat touche un Pokémon de type Normal. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-4-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts normaux",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts réduits",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts multipliés par quatre",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts réduits",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts multipliés par quatre",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts normaux",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts multipliés par quatre",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts normaux",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts réduits",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Électrik touche un Pokémon à la fois Eau et Vol. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-4-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts réduits",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts normaux",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts doublés",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts normaux",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts doublés",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts réduits",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts doublés",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts réduits",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts normaux",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Feu touche un Pokémon de type Eau. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-4-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts doublés",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Aucun effet",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dégâts normaux",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Aucun effet",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts normaux",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dégâts doublés",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts normaux",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dégâts doublés",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-5-1' : (v.question == 2 ? 'question-5-2' : (v.question == 3 ? 'question-5-3' : (v.question == 4 ? 'question-5-4' : 'question-5-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Aucun effet",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Une attaque Poison touche un Pokémon de type Acier. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-5-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Fer",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Or",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Cuivre",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Or",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Cuivre",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Fer",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Cuivre",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Fer",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Or",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Pour fabriquer des Poké Balls, on met quatre Noigrumes Rouges autour d'un lingot. Lequel ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-5-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Quatre",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Une",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Huit",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Une",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Huit",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Quatre",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Huit",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Quatre",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Une",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quatre Noigrumes Rouges et un lingot de cuivre : combien de Poké Balls obtiens-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-5-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Au fond de l'eau",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Sur des arbres",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dans les grottes",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Sur des arbres",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dans les grottes",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Au fond de l'eau",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dans les grottes",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Au fond de l'eau",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Sur des arbres",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Où poussent les Noigrumes ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-5-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À rappeler un Pokémon",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À gagner un niveau",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À ranimer un Pokémon K.O.",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À gagner un niveau",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À ranimer un Pokémon K.O.",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À rappeler un Pokémon",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À ranimer un Pokémon K.O.",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À rappeler un Pokémon",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À gagner un niveau",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À quoi sert un Rappel ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-5-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "R",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "F",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "M",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "F",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "M",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "R",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "M",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "R",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-6-1' : (v.question == 2 ? 'question-6-2' : (v.question == 3 ? 'question-6-3' : (v.question == 4 ? 'question-6-4' : 'question-6-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "F",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Sur quelle touche appuies-tu pour combattre un Pokémon sauvage ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-6-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il lui faut une Potion",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Elle doit se recharger",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Elle ne marche que la nuit",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Elle doit se recharger",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Elle ne marche que la nuit",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il lui faut une Potion",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Elle ne marche que la nuit",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il lui faut une Potion",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Elle doit se recharger",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ta Machine de soin neuve ne soigne pas tout de suite. Pourquoi ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-6-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dans ton inventaire",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Elles sont relâchées",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Dans le PC",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Elles sont relâchées",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dans le PC",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Dans ton inventaire",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dans le PC",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Dans ton inventaire",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Elles sont relâchées",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Où vont tes captures quand ton équipe est pleine ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-6-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À garder tes autres Pokémon",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À soigner ton équipe",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "À acheter des Poké Balls",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À soigner ton équipe",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À acheter des Poké Balls",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "À garder tes autres Pokémon",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À acheter des Poké Balls",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À garder tes autres Pokémon",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "À soigner ton équipe",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À quoi sert le PC ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-6-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Seulement ton premier Pokémon",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Toute ton équipe",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Les Pokémon rangés dans le PC",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Toute ton équipe",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Les Pokémon rangés dans le PC",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Seulement ton premier Pokémon",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Les Pokémon rangés dans le PC",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Seulement ton premier Pokémon",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Toute ton équipe",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Que soigne la Machine de soin ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-6-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je la casse et je la repose",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je mets un Pokémon dans le PC",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "J'utilise celle d'à côté",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je mets un Pokémon dans le PC",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "J'utilise celle d'à côté",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je la casse et je la repose",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "J'utilise celle d'à côté",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je la casse et je la repose",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-7-1' : (v.question == 2 ? 'question-7-2' : (v.question == 3 ? 'question-7-3' : (v.question == 4 ? 'question-7-4' : 'question-7-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je mets un Pokémon dans le PC",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "La Machine de soin est vide et tu es pressé. Que fais-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-7-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "L'affaiblir",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Le soigner",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Le mettre K.O.",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Le soigner",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Le mettre K.O.",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "L'affaiblir",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Le mettre K.O.",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "L'affaiblir",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Le soigner",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Que faut-il faire à un Pokémon sauvage avant de lui lancer une Poké Ball ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-7-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Plus difficile",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Plus facile",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Impossible",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Plus facile",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Impossible",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Plus difficile",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Impossible",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Plus difficile",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Plus facile",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Un Pokémon sauvage est endormi. Le capturer devient..."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-7-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il entre seul dans ta Ball",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il va dans le PC",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "C'est raté, il est perdu",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il va dans le PC",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "C'est raté, il est perdu",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il entre seul dans ta Ball",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "C'est raté, il est perdu",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il entre seul dans ta Ball",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il va dans le PC",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Tu mets K.O. le Pokémon que tu voulais capturer. Que se passe-t-il ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-7-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Hyper Ball",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Super Ball",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Poké Ball",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Super Ball",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Poké Ball",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Hyper Ball",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Poké Ball",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Hyper Ball",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Super Ball",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Laquelle de ces Balls capture le mieux ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-7-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Quatre",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Six",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Huit",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Six",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Huit",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Quatre",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Huit",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Quatre",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.tour = math.random_integer(0, 2);",
+              "v.question = math.random_integer(1, 5);",
+              "q.dialogue.set_page((v.question == 1 ? 'question-8-1' : (v.question == 2 ? 'question-8-2' : (v.question == 3 ? 'question-8-3' : (v.question == 4 ? 'question-8-4' : 'question-8-5')))));"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Six",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Combien de Pokémon peux-tu avoir dans ton équipe ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-8-1",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "De ton équipe",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "De l'heure",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "De l'endroit où il vit",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "De l'heure",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "De l'endroit où il vit",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "De ton équipe",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "De l'endroit où il vit",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "De ton équipe",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "De l'heure",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "De quoi dépend le niveau d'un Pokémon sauvage ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-8-2",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il a des couleurs rares",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il est de type Fée",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Il a déjà évolué",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il est de type Fée",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il a déjà évolué",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Il a des couleurs rares",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il a déjà évolué",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il a des couleurs rares",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Il est de type Fée",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Qu'a de spécial un Pokémon chromatique ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-8-3",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "J'attends sans bouger",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je change de paysage",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je relâche mon équipe",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je change de paysage",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je relâche mon équipe",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "J'attends sans bouger",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je relâche mon équipe",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "J'attends sans bouger",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je change de paysage",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le Pokémon que tu cherches n'est pas ici. Que fais-tu ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-8-4",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Petits",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Rares",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Forts",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Rares",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Forts",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Petits",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Forts",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Petits",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Rares",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Plus tu avances d'arène en arène, plus les Pokémon sauvages sont..."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "question-8-5",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je le capture",
+            "value": "t0r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je le mets K.O.",
+            "value": "t0r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 0;",
+            "text": "Je continue ma route",
+            "value": "t0r2"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je le mets K.O.",
+            "value": "t1r1"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je continue ma route",
+            "value": "t1r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 1;",
+            "text": "Je le capture",
+            "value": "t1r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je continue ma route",
+            "value": "t2r2"
+          },
+          {
+            "action": [
+              "v.score = v.score + 1;",
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je le capture",
+            "value": "t2r0"
+          },
+          {
+            "action": [
+              "v.score >= 6 ? { q.run_command('execute as ' + q.player.uuid + ' run advancement grant @s only pokemmi:academie/theorie'); };",
+              "q.dialogue.set_page(v.score >= 6 ? 'examen_combat-defi' : 'examen_rate-echec');"
+            ],
+            "isVisible": "v.tour == 2;",
+            "text": "Je le mets K.O.",
+            "value": "t2r1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Un chromatique apparaît devant toi. Que fais-tu en premier ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

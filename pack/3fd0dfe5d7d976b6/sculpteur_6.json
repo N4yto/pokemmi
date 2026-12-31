@@ -1,0 +1,124 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_6') ? 'fini' : (q.player.has_tag('pokemmi.h.parti_6') ? 'parti' : (q.player.has_tag('pokemmi.h.tablier_6') ? 'prete' : (q.player.has_tag('pokemmi.h.fuite_6') ? 'tablier' : (q.player.has_tag('pokemmi.h.reserves_6') ? 'rappel' : 'vide'))))));"
+  ],
+  "pages": [
+    {
+      "id": "enseigne",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/reserves_6');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Avec les clous. Il a dit : « Ça ne me fait rien. »",
+        "Son collègue se cache. Va le voir, il tremble."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "J'ai refait l'enseigne. En bois, on ne sait jamais.",
+        "L'affamé vient la voir, le soir. Il la regarde. Il ne la mange pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "parti",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il porte déjà trois seaux. Il rit. Enfin, je crois qu'il rit.",
+        "Reste l'autre. Surveille tes poches."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "prete",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Dis-lui qu'on commence à six heures.",
+        "Et qu'ici, le soir, on a le droit de rentrer chez soi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "qui",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/reserves_6');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le sbire, là. Il mâche encore. Ne tends pas la main.",
+        "Il y en a un deuxième, qui se cache. Lui, il tremble."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "L'autre se cache toujours. Parle doucement.",
+        "Moi, je compte ce qui reste. C'est vite fait."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tablier",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/tablier_6');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il veut partir, et il lui faut un autre habit ?",
+        "Prends mon tablier. S'il mange à midi, comme tout le monde, je le garde."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "vide",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('qui');"
+            ],
+            "text": "Qui ça ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('enseigne');"
+            ],
+            "text": "L'enseigne ?!",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je venais poser l'enseigne. En fer, pour changer.",
+        "Il l'a mangée, puis la forge. Il n'avait même pas l'air content."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/battu_carton",
+      "description": "",
+      "displayName": "player_win_command",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/battu_carton_perd",
+      "description": "",
+      "displayName": "player_lose_command",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:sbire_carton_4",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Calque"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "shinx level=23",
+      "pawmi level=24",
+      "flaaffy level=25"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "vice_calque"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+'Retour d’un joueur dont la capture de Mewtwo n’a pas été suivie d’un départ normal : le serveur est tombé.';
+t.p = q.player;
+t.d = t.p.data();
+t.id = t.d.pokemmi_mewtwo_prise;
+t.id == 0 ? { return 0; };
+t.equipe = t.p.party.find_by_id(t.id);
+t.pc = t.p.pc.find_by_id(t.id);
+'La note reste jusqu’au départ : un second plantage rendrait l’ancien inventaire et l’ancien progrès.';
+'Pas enregistré : la capture n’a pas eu lieu. On rend l’objet, et le gardien reste battu.';
+(t.equipe == 0 && t.pc == 0) ? {
+  t.d.pokemmi_mewtwo_attente = 0;
+  t.p.save_data();
+  q.run_command('advancement revoke ' + t.p.username + ' only pokemmi:legendaire/mewtwo');
+t.n = 1;
+  t.n < 1 ? { q.run_command('give ' + t.p.username + ' minecraft:air'); };
+  t.p.tell('Le serveur s’est arrêté pendant ta capture. Mewtwo t’attend toujours : la Grotte Azurée. Red t’y emmène, au sommet.');
+  return 0;
+};
+'Enregistré : on rejoue seulement la fin.';
+t.p.has_advancement('pokemmi:legendaire/mewtwo') ? { return 0; };
+
+q.run_command('advancement grant ' + t.p.username + ' only pokemmi:legendaire/mewtwo');

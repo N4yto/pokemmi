@@ -1,0 +1,63 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/3/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/3/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_3",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Eau"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "quagsire level=23 moves=mudshot,watergun,slam,yawn held_item=cobblemon:oran_berry",
+      "mareanie level=24 moves=venoshock,bite,toxicspikes,recover",
+      "basculin level=24 moves=aquajet,bite,headbutt,scaryface",
+      "gyarados level=25 moves=waterfall,icefang,bite,dragondance",
+      "milotic level=27 moves=waterpulse,disarmingvoice,dragontail,aquaring held_item=cobblemon:sitrus_berry"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_eau"
+    ]
+  }
+}

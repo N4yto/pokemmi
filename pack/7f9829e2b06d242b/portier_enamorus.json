@@ -1,0 +1,85 @@
+{
+  "initializationAction": [
+    "q.run_script('pokemmi:donjon_enamorus_portier');"
+  ],
+  "pages": [
+    {
+      "id": "entrer",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_script('pokemmi:donjon_enamorus_entrer');"
+            ],
+            "text": "Entrer",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Pas encore",
+            "value": "choix_1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "À cette heure, l'eau dit la vérité. Elle voit qui aime, et qui veut seulement posséder. Tu entres ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Amovénus t'a déjà rejoint. Il n'y a plus rien pour toi ici."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le diplôme de l'Académie pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "badge",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le badge 5 pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "objet",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te manque un objet : La Bouteille d'Amovénus. Sans lui, le gardien ne viendra pas."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "moment",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Cette porte ne s'ouvre qu'à l'aube."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

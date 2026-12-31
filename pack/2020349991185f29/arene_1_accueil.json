@@ -1,0 +1,42 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:badge/1') ? 'deja' : (q.player.has_advancement('pokemmi:histoire/galere_1') ? 'libre' : 'ferme'));"
+  ],
+  "pages": [
+    {
+      "id": "libre",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Combat. Le meilleur Pokémon du champion est au niveau 17.",
+        "Le champion est au fond. Soigne ton équipe, puis défie-le."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bienvenue à l'arène Combat. Le meilleur Pokémon du champion est au niveau 17.",
+        "Tu as déjà le Badge Ceinture. Tu peux demander une revanche."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ferme",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un sbire de la Team occupe mon podium, tu as dû l'entendre. Fais-le descendre, et on pourra se battre."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

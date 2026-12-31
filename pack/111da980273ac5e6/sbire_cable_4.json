@@ -1,0 +1,119 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_4') ? 'fini' : (q.player.has_tag('pokemmi.h.panne_4') ? 'ordre' : (q.player.has_tag('pokemmi.h.cable_4') ? 'rappel' : 'prise'))));"
+  ],
+  "pages": [
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Chez nous, la panne est magnifique. On ne voit rien.",
+        "On a déjà eu un visiteur. Il s'est cogné."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "meme",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/cable_4');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On a tout copié. Les murs, le champion, la file d'attente.",
+        "Suis les câbles. Je suis fier des câbles."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "ordre",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Débrancher ? Pour copier une panne ? J'ai mis trois jours !",
+        "Bats-moi d'abord. Comme ça, j'aurai une bonne raison de débrancher."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "prise",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('meme');"
+            ],
+            "text": "La même arène ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('refus');"
+            ],
+            "text": "Rebranche",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je n'ai pas volé le courant. Je l'ai déménagé.",
+        "Il est derrière, dans la même arène. Mais en mieux."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rappel",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Les câbles partent derrière. Ne marche pas dessus.",
+        "J'en ai tiré deux fois trop. Pour faire mieux que l'original."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "refus",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/cable_4');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je ne débranche que si l'architecte le demande.",
+        "Elle ne le demandera jamais. Va voir, suis les câbles."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

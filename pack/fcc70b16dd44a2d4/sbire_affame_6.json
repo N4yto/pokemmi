@@ -1,0 +1,67 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_6') ? 'fini' : (q.player.has_tag('pokemmi.h.parti_6') ? 'seul' : 'mache')));"
+  ],
+  "pages": [
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Il m'a apporté la moitié de son sandwich. On a mangé assis.",
+        "Ça n'avait pas de goût. Mais j'en ai laissé."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "mache",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Occupé.",
+        "(Il mâche. Ça grince.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "seul",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Il manque quelqu'un. Je le sens là, dans le ventre.",
+        "J'ai tout mangé, et il manque toujours quelque chose."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

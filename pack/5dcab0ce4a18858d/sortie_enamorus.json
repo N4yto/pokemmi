@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "id": "mot",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~12 ~0 ~33 -180 0');"
+            ],
+            "text": "Me soigner",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('execute at ' + q.npc.uuid + ' positioned ~ ~0.5 ~ align y run tp ' + q.player.uuid + ' ~0 ~0 ~96 0 0');"
+            ],
+            "text": "Ressortir",
+            "value": "choix_1"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Rester ici",
+            "value": "choix_2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je t'ai suivi. Tu veux te soigner d'abord, ou ressortir ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

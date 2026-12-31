@@ -1,0 +1,131 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "q.run_script('pokemmi:academie_collection');",
+    "(!q.player.has_advancement('pokemmi:academie/capture')) ? q.player.add_tag('pokemmi.lecon.capture') : 0;",
+    "q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/capture') && !q.player.has_tag('pokemmi.vu.capture')) ? 'capture_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/capture')) ? 'capture-lecon' : ((q.player.has_advancement('pokemmi:academie/collection') && !q.player.has_tag('pokemmi.vu.collection')) ? 'collection_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/collection') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'collection-lecon' : ((q.player.has_advancement('pokemmi:academie/collection') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'collection_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/capture')) ? 'capture_fin-bravo' : 'capture_fin-bravo')))))));"
+  ],
+  "pages": [
+    {
+      "id": "capture-fabrication",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Place quatre Noigrumes Rouges en croix autour d'un lingot de cuivre : tu obtiens quatre Poké Balls. Les Noigrumes poussent sur des arbres."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "capture-lecon",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('capture-fabrication');"
+            ],
+            "text": "Et sans Poké Balls ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "J'y vais.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Vise un Pokémon sauvage et appuie sur R : le combat commence. Affaiblis-le, puis lance-lui une Poké Ball."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "capture_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.capture');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.capture');",
+              "q.dialogue.set_page('capture-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "C'est ta première capture ! Voici des Poké Balls et des Potions. Va voir le Responsable du Centre, Toine · Responsable du Centre, dans la première salle de l'aile droite."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "collection-conseil",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Cherche ailleurs, à une autre heure ou par un autre temps : tu n'y trouveras pas les mêmes Pokémon."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "collection-lecon",
+      "input": "q.dialogue.set_page('collection-conseil');",
+      "lines": [
+        {
+          "expression": "'Capture cent espèces différentes de Pokémon, sans compter les légendaires. Tu en as ' + math.floor(v.especes) + '.'",
+          "type": "expression"
+        }
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "collection_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.collection');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.collection');",
+              "q.dialogue.set_page('collection-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Cent espèces ! Voici des Rapide Balls et des Super Bonbons. Il en reste encore beaucoup à découvrir."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

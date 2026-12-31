@@ -1,0 +1,31 @@
+{
+  "hitbox": "player",
+  "resourceIdentifier": "pokemmi:histoire",
+  "variations": {"tenue": ["red"]},
+  "names": ["..."],
+  "canDespawn": false,
+  "isMovable": false,
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "allowProjectileHits": false,
+  "autoHealParty": true,
+  "skill": 5,
+  "ai": [{"type": "apply_behaviours", "behaviours": ["cobblemon:core", "cobblemon:looks_at_players"]}],
+  "battleConfiguration": {"canChallenge": false, "simultaneousBattles": true, "healAfterwards": true},
+  "interaction": {"type": "dialogue", "dialogue": "pokemmi:red"},
+  "config": [
+    {"variableName": "on_player_wins", "displayName": "on_player_wins", "description": "", "type": "TEXT", "defaultValue": "q.run_script('pokemmi:red_victoire');"}
+  ],
+  "party": {
+    "type": "simple",
+    "isStatic": false,
+    "pokemon": [
+      "pikachu level=100 min_perfect_ivs=6 nature=jolly attack_ev=252 speed_ev=252 held_item=cobblemon:light_ball moves=volttackle,extremespeed,playrough,brickbreak",
+      "lapras level=100 min_perfect_ivs=6 nature=modest hp_ev=252 special_attack_ev=252 ability=waterabsorb held_item=cobblemon:leftovers moves=freezedry,surf,thunderbolt,psychic",
+      "snorlax level=100 min_perfect_ivs=6 nature=careful hp_ev=252 special_defence_ev=252 ability=thickfat held_item=cobblemon:chesto_berry moves=bodyslam,crunch,earthquake,rest",
+      "venusaur level=100 min_perfect_ivs=6 nature=bold hp_ev=252 defence_ev=252 held_item=cobblemon:black_sludge moves=gigadrain,sludgebomb,sleeppowder,synthesis",
+      "charizard level=100 min_perfect_ivs=6 nature=timid special_attack_ev=252 speed_ev=252 held_item=cobblemon:life_orb moves=fireblast,airslash,focusblast,dragonpulse",
+      "blastoise level=100 min_perfect_ivs=6 nature=modest special_attack_ev=252 speed_ev=252 held_item=cobblemon:white_herb moves=shellsmash,hydropump,icebeam,darkpulse"
+    ]
+  }
+}

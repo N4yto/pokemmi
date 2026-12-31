@@ -1,0 +1,165 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((!q.player.has_advancement('pokemmi:academie/diplome') ? 'avant' : (q.player.has_advancement('pokemmi:badge/1') ? 'badge' : (q.player.has_advancement('pokemmi:histoire/cassis_1') ? 'deja' : (!q.player.has_tag('pokemmi.h.contre') ? 'starter' : 'bonjour')))));"
+  ],
+  "pages": [
+    {
+      "id": "avant",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Pas de diplôme, pas de combat.",
+        "J'ai eu le mien ce matin. Bien avant toi, donc."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "badge",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_1');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Un badge ? Moi aussi.",
+        "Je l'ai eu avant toi. Personne ne regardait, c'est dommage."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "bonjour",
+      "input": [
+        "q.dialogue.set_page('hasard');"
+      ],
+      "lines": [
+        "Enfin ! Je crie ton nom depuis une heure.",
+        "Moi, c'est Cassis. Futur Maître de la Ligue. Retiens bien."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_1');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Encore là ? Moi aussi. Je te laisse un peu d'avance.",
+        "Par pitié."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "hasard",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai pris le starter qui bat le tien.",
+        "Un pur hasard. J'ai seulement demandé trois fois ce que tu avais pris."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "starter",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_feu');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Plante",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_eau');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Feu",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_plante');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Eau",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai une fiche sur toi. Il manque juste une case.",
+        "Ton starter, c'était quel type, déjà ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

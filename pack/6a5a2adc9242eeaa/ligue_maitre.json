@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/maitre/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/maitre/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_maitre",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Cynthia, Maître de la Ligue"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "milotic level=67 moves=surf,icebeam,recover,dragonpulse held_item=cobblemon:leftovers",
+      "arboliva level=67 moves=energyball,gigadrain,dazzlinggleam,leechseed held_item=cobblemon:sitrus_berry",
+      "aegislash level=68 moves=shadowclaw,ironhead,kingsshield,swordsdance",
+      "ceruledge level=68 moves=bitterblade,shadowclaw,closecombat,swordsdance held_item=cobblemon:focus_sash",
+      "dragapult level=69 moves=dragonclaw,shadowball,flamethrower,uturn held_item=cobblemon:lum_berry",
+      "garchomp level=70 moves=dragonclaw,earthquake,stoneedge,swordsdance held_item=cobblemon:life_orb"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "cynthia"
+    ]
+  }
+}

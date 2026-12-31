@@ -1,0 +1,143 @@
+{
+  "escapeAction": "q.dialogue.close();",
+  "initializationAction": [
+    "(!q.player.has_advancement('pokemmi:academie/combat')) ? q.player.add_tag('pokemmi.lecon.combat') : 0;",
+    "q.dialogue.set_page(((q.player.has_advancement('pokemmi:academie/combat') && !q.player.has_tag('pokemmi.vu.combat')) ? 'combat_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/combat')) ? 'combat-lecon' : ((q.player.has_advancement('pokemmi:academie/arenes') && !q.player.has_tag('pokemmi.vu.arenes')) ? 'arenes_fin-bravo' : ((!q.player.has_advancement('pokemmi:academie/arenes') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'arenes-lecon' : ((q.player.has_advancement('pokemmi:academie/arenes') && q.player.has_advancement('pokemmi:academie/diplome')) ? 'arenes_fin-bravo' : ((q.player.has_advancement('pokemmi:academie/combat')) ? 'combat_fin-bravo' : 'combat_fin-bravo')))))));"
+  ],
+  "pages": [
+    {
+      "id": "combat-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Bats un Pokémon sauvage, puis un dresseur. Mon élève, à l'autre bout de l'arène, ne demande que ça."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat-immunites",
+      "input": "q.dialogue.set_page('combat-consigne');",
+      "lines": [
+        "Oui. Les attaques Électrik ne font rien au type Sol, les attaques Normal rien au Spectre, les attaques Dragon rien à la Fée."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat-lecon",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('combat-immunites');"
+            ],
+            "text": "Il y a des pièges ?",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('combat-consigne');"
+            ],
+            "text": "Je veux me battre.",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Chaque attaque a un type. L'Eau bat le Feu, le Feu bat la Plante, la Plante bat l'Eau."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.combat');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.combat');",
+              "q.dialogue.set_page('combat-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Bien joué. Tu as reçu des Bonbons Exp. Va voir le Prof de terrain, Kilian · Prof de terrain, dans la serre, au fond de l'aile droite."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "arenes-consigne",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Reviens avec le badge Dynamo, de l'arène Électrik, et le badge Linceul, de l'arène Spectre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "arenes-lecon",
+      "input": "q.dialogue.set_page('arenes-pouvoirs');",
+      "lines": [
+        "Il y a huit arènes, à faire dans l'ordre. Pour gagner les trois premières, il suffit de bien choisir les types et de bien monter en niveau."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "arenes-pouvoirs",
+      "input": "q.dialogue.set_page('arenes-consigne');",
+      "lines": [
+        "À partir de la quatrième arène, tu pourras utiliser de nouveaux pouvoirs, comme la Méga-Évolution."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "arenes_fin-bravo",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.arenes');",
+              "q.dialogue.close();"
+            ],
+            "text": "Merci !",
+            "value": "merci"
+          },
+          {
+            "action": [
+              "q.player.add_tag('pokemmi.vu.arenes');",
+              "q.dialogue.set_page('arenes-lecon');"
+            ],
+            "text": "Tu peux répéter le cours ?",
+            "value": "relire"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Les badges Dynamo et Linceul sont à toi ! Voici trois Super Bonbons. Pour entrer à la Ligue, il te faut les huit badges."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

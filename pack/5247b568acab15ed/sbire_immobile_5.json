@@ -1,0 +1,107 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_tag('pokemmi.h.reveil_5b') ? 'fini' : (q.player.has_tag('pokemmi.h.lumiere_5') ? 'regard' : 'loin')));"
+  ],
+  "pages": [
+    {
+      "id": "chante",
+      "input": [
+        "q.dialogue.set_page('regard');"
+      ],
+      "lines": [
+        "Tu es trop loin. D'ici, on les entend très bien.",
+        "(Ses doigts jouent. Il n'y a rien dans ses mains.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Quelqu'un est resté assis à côté de moi, tout ce temps.",
+        "... Non ? Personne ? J'ai dû rêver ça aussi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "loin",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Écoute. Toute la salle chante avec moi.",
+        "(Il n'y a pas un bruit. Derrière elle, un Salarsen attend.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "regard",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('chante');"
+            ],
+            "text": "Personne ne chante",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('salle');"
+            ],
+            "text": "Quelle salle ?",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('salarsen');"
+            ],
+            "text": "Salarsen t'attend pour jouer",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Encore une chanson. Ils en veulent encore.",
+        "(Derrière elle, un Salarsen tient sa guitare. Une corde a cassé.)"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "salarsen",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/reveil_5b');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "On répète à six heures. Il est toujours en avance...",
+        "... Il m'attend depuis combien de répétitions ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "salle",
+      "input": [
+        "q.dialogue.set_page('regard');"
+      ],
+      "lines": [
+        "La plus grande. Et elle est pleine.",
+        "(Il n'y a presque personne. Et personne ne l'écoute.)"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

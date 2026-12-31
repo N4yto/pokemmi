@@ -1,0 +1,212 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_1') ? 'fini' : (!q.player.has_tag('pokemmi.h.porte_1') ? 'porte' : (q.player.has_tag('pokemmi.h.gravee_1') ? 'statue' : (q.player.has_tag('pokemmi.h.pose_1') ? 'attente' : (q.player.has_tag('pokemmi.h.commande_1') ? 'pose' : (q.player.has_tag('pokemmi.h.statue_1') ? 'presse' : 'podium')))))));"
+  ],
+  "pages": [
+    {
+      "id": "attente",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je garde la pose. Depuis trois jours.",
+        "Je ne sens plus mon bras gauche. Dépêche-toi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "belle",
+      "input": [
+        "q.dialogue.set_page('jaloux');"
+      ],
+      "lines": [
+        "Magnifique comment ? Plus que moi ?",
+        "... Tu as hésité. Ça s'est entendu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je remonte demain. Là, je m'habitue au sol.",
+        "Le chef va être déçu. Enfin non. Il ne regarde que lui."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "grande",
+      "input": [
+        "q.dialogue.set_page('jaloux');"
+      ],
+      "lines": [
+        "Plus grande ? Plus grande que MOI ?",
+        "Je voulais une statue. Pas de la concurrence."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "jaloux",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Les gens vont la regarder, elle. Et elle, elle ne perdra jamais.",
+        "Il me faut une deuxième victoire. Tout de suite. Toi !"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "perdante",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/pose_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Contre qui ? Une dresseuse redoutable.",
+        "Elle est dans la salle du milieu. Elle s'en remet doucement."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "podium",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('refus');"
+            ],
+            "text": "Descends de là",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('risque');"
+            ],
+            "text": "On se bat ?",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Ne monte pas. Le podium, c'est une seule place.",
+        "Un combat, une victoire. Cent pour cent. Tu connais mieux ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "porte",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Les admirateurs, c'est à l'entrée.",
+        "Mon collègue tient la liste. Elle est vide, mais il la tient."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "pose",
+      "input": [
+        "q.dialogue.set_page('perdante');"
+      ],
+      "lines": [
+        "Ma pose de victoire ? Bras croisés. Regard au loin.",
+        "Très au loin. Je n'ai rien vu du combat."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "presse",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Alors, elle avance, ma statue ?",
+        "Dis-lui que le menton doit être plus haut. Encore plus haut."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "refus",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/statue_1');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Je descends quand j'ai ma statue.",
+        "Le sculpteur traîne. Va le presser, il est à côté."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "risque",
+      "input": [
+        "q.dialogue.set_page('refus');"
+      ],
+      "lines": [
+        "Contre toi ? Et risquer mes cent pour cent ?",
+        "Un vrai champion sait s'arrêter. Moi, je me suis arrêté à un."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "statue",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('belle');"
+            ],
+            "text": "Magnifique",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('grande');"
+            ],
+            "text": "Plus grande que toi",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Elle est finie ? Alors ? Elle est comment ?"
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "initializationAction": [
+    "q.run_script('pokemmi:donjon_zacian_portier');"
+  ],
+  "pages": [
+    {
+      "id": "entrer",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.run_script('pokemmi:donjon_zacian_entrer');"
+            ],
+            "text": "Entrer",
+            "value": "choix_0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();",
+              "0;"
+            ],
+            "text": "Pas encore",
+            "value": "choix_1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Les fiers prennent le grand sentier, et finissent devant un rocher. Les humbles suivent les lanternes bleues. Tu entres ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Zacian t'a déjà rejoint. Il n'y a plus rien pour toi ici."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le diplôme de l'Académie pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "badge",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te faut le badge 4 pour entrer."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "objet",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Il te manque un objet : L'Épée Rouillée. Sans lui, le gardien ne viendra pas."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face(false);",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:ligue/conseil_1') ? (q.player.has_advancement('pokemmi:ligue/conseil_2') ? 'deja' : 'defi') : 'refus');"
+  ],
+  "pages": [
+    {
+      "id": "refus",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Pas si vite. Ici, on passe dans l'ordre.",
+        "Il te manque la victoire contre : Premier membre du Conseil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "defi",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');",
+              "q.player.in_battle ? { q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:ligue/debut'); };"
+            ],
+            "text": "Combattre",
+            "value": "oui"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Plus tard",
+            "value": "non"
+          }
+        ],
+        "type": "option",
+        "vertical": false
+      },
+      "lines": [
+        "On me croit sans danger avec mes fées. C'est une erreur. Tu la fais aussi ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu as déjà gagné notre combat. Va voir le troisième membre du Conseil."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

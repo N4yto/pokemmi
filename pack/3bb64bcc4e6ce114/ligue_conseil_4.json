@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_4/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_4/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_conseil_4",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Quatrième membre du Conseil"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "leafeon level=64 moves=leafblade,xscissor,quickattack,swordsdance",
+      "roserade level=64 moves=energyball,sludgebomb,shadowball,toxicspikes held_item=cobblemon:focus_sash",
+      "decidueye level=65 moves=leafblade,spiritshackle,suckerpunch,swordsdance",
+      "meowscarada level=65 moves=flowertrick,nightslash,playrough,uturn held_item=cobblemon:life_orb",
+      "trevenant level=65 moves=hornleech,shadowclaw,earthquake,willowisp held_item=cobblemon:sitrus_berry",
+      "torterra level=67 moves=woodhammer,earthquake,stoneedge,crunch held_item=cobblemon:leftovers"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "conseil_erika"
+    ]
+  }
+}

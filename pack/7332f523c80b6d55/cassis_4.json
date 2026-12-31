@@ -1,0 +1,211 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:badge/4') ? 'badge' : (!q.player.has_advancement('pokemmi:badge/3') ? 'tot' : (q.player.has_advancement('pokemmi:histoire/cassis_4') ? 'deja' : (!q.player.has_tag('pokemmi.h.contre') ? 'starter' : 'bonjour')))));"
+  ],
+  "pages": [
+    {
+      "id": "badge",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_4');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le tien fait du bruit quand il tombe ? Bizarre.",
+        "Le mien flotte. C'est la version de luxe."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "bonjour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.set_page('carton');"
+            ],
+            "text": "Il est en carton",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.set_page('joli');"
+            ],
+            "text": "Très joli",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Quatre badges. Compte-les. Pas trop près.",
+        "Le dernier a encore son code-barres. C'est rare, il paraît."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "carton",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "En carton ? En carton RIGIDE. Je sens de la jalousie.",
+        "Ça se comprend. Moi aussi, je serais jaloux de moi."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "deja",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "isVisible": "!q.player.has_advancement('pokemmi:repos/cassis_4');",
+            "text": "Revanche",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Je ne rentre pas dans l'arène. J'ai déjà le badge.",
+        "Et il pleut dans dix minutes. Je dois le protéger."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "joli",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.dialogue.close();",
+              "q.npc.start_battle(q.player, 'single');"
+            ],
+            "text": "Combattre",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.dialogue.close();"
+            ],
+            "text": "Plus tard",
+            "value": "choix1"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Merci. Tu vois, quand tu veux, tu as du goût.",
+        "Tu peux le regarder. Souffler dessus, non."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "starter",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_feu');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Plante",
+            "value": "choix0"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_eau');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Feu",
+            "value": "choix1"
+          },
+          {
+            "action": [
+              "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/contre_plante');",
+              "q.dialogue.set_page('bonjour');"
+            ],
+            "text": "Eau",
+            "value": "choix2"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "J'ai refait ma fiche sur toi. En plus grand. Il manque la même case.",
+        "Ton starter, c'était quel type, déjà ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "tot",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Reviens avec trois badges. J'en ai quatre, moi.",
+        "Le quatrième, tu ne pourrais pas comprendre. Il est très léger."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

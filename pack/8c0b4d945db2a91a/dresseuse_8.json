@@ -1,0 +1,61 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page((q.player.has_advancement('pokemmi:histoire/galere_8') ? 'fini' : (q.player.has_tag('pokemmi.h.temoin_8') ? 'dit' : (q.player.has_tag('pokemmi.h.urne_8') ? 'nuit' : 'veille'))));"
+  ],
+  "pages": [
+    {
+      "id": "dit",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Ils avaient les yeux ouverts. Comme moi, devant la lumière.",
+        "Raconte-le au sbire. Doucement."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "fini",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Le dernier est parti aussi. Il m'a dit bonsoir. Il était midi.",
+        "Mon Gourmelet s'est rendormi. Il tourne le dos à la montagne."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "nuit",
+      "input": [
+        "q.run_command('execute as ' + q.player.uuid + ' at @s run function pokemmi:histoire/etape/temoin_8');",
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "La Team ? Ils sont passés cette nuit. En rang. Sans un bruit.",
+        "Eux, sans un bruit. Ils montaient vers la montagne."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "veille",
+      "input": [
+        "q.dialogue.close();"
+      ],
+      "lines": [
+        "Mon Gourmelet n'a pas dormi de la nuit.",
+        "Il regarde la montagne. Je n'aime pas ça."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

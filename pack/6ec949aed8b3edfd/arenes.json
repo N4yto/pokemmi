@@ -1,0 +1,55 @@
+{
+  "criteria": {
+    "badge_4": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:badge/4": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "badge_5": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "advancements": {
+                  "pokemmi:badge/5": true
+                },
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Gagne le badge Dynamo (arène Électrik) et le badge Linceul (arène Spectre).",
+    "frame": "task",
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": "Acte 7 : les grandes arènes"
+  },
+  "parent": "pokemmi:academie/diplome",
+  "rewards": {
+    "function": "pokemmi:academie/recompense/arenes"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "rad_gyms:trainer_leader",
+  "order": 1,
+  "variations": [
+    {
+      "aspects": [
+        "ari"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/ari.png"
+    },
+    {
+      "aspects": [
+        "artist"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/artist.png"
+    },
+    {
+      "aspects": [
+        "bird_keeper"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/bird_keeper.png"
+    },
+    {
+      "aspects": [
+        "black_belt"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/black_belt.png"
+    },
+    {
+      "aspects": [
+        "boarder"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/boarder.png"
+    },
+    {
+      "aspects": [
+        "bug_catcher"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/bug_catcher.png"
+    },
+    {
+      "aspects": [
+        "engineer"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/engineer.png"
+    },
+    {
+      "aspects": [
+        "firebreather"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/firebreather.png"
+    },
+    {
+      "aspects": [
+        "gardener"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/gardener.png"
+    },
+    {
+      "aspects": [
+        "guitarist"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/guitarist.png"
+    },
+    {
+      "aspects": [
+        "hiker"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/hiker.png"
+    },
+    {
+      "aspects": [
+        "jogger"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/jogger.png"
+    },
+    {
+      "aspects": [
+        "kai"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/kai.png"
+    },
+    {
+      "aspects": [
+        "model"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/model.png"
+    },
+    {
+      "aspects": [
+        "office_worker"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/office_worker.png"
+    },
+    {
+      "aspects": [
+        "psychic"
+      ],
+      "texture": "cobblemonraiddens:textures/npcs/trainers/psychic.png"
+    }
+  ]
+}
