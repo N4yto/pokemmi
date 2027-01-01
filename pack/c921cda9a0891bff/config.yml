@@ -1,0 +1,171 @@
+pinball:
+  meowth:
+    enabled: true
+    showInHome: true
+    time: 60
+    coinToPlay: 1
+  diglett:
+    enabled: true
+    showInHome: true
+    time: 120
+    coinToPlay: 1
+  seel:
+    enabled: true
+    showInHome: true
+    time: 90
+    coinToPlay: 1
+  gengar:
+    enabled: true
+    showInHome: true
+    time: 90
+    coinToPlay: 1
+snake:
+  enabled: true
+  showInHome: true
+  coinToPlay: 1
+  multiplier: 2.0
+dodrio:
+  enabled: true
+  showInHome: true
+  coinToPlay: 1
+  durationSeconds: 60
+  blueBerryCoins: 1
+  greenBerryCoins: 2
+  goldBerryCoins: 3
+flappybird:
+  enabled: true
+  showInHome: true
+  coinToPlay: 1
+  multiplier: 2.0
+  speedBase: 2.0
+  speedStep: 0.05
+  speedMax: 7.0
+slotmachine:
+  enabled: true
+  showInHome: true
+  coinToPlay: 1
+blockstacker:
+  enabled: true
+  showInHome: true
+  coinToPlay: 1
+  row6Prize: 50
+  row7Prize: 250
+  row8Prize: 1000
+  row6SpeedFrames: 4
+  row7SpeedFrames: 3
+  row8SpeedFrames: 2
+derby:
+  enabled: true
+  showInHome: true
+voltorbflip:
+  enabled: true
+  showInHome: true
+  coinToPlay: 10
+blackjack:
+  enabled: true
+  showInHome: true
+roulette:
+  enabled: true
+  showInHome: true
+  leftTableBet: 1
+  rightTableBet: 3
+  serviceDayBet: 6
+shop:
+  showInHome: false
+gacha:
+  basic:
+    enabled: false
+    usePokemonList: false
+    useItemList: false
+    minWager: 50
+    maxWager: 9999
+    shinyChancePercent: 0.01220703125
+    aspectChancePercent: 5.0
+    minLevel: 5
+    maxLevel: 15
+    perfectIvs: 0
+    pityPulls: 0
+    pityRarity: common
+    multiPullCount: 10
+    rarities:
+      common: 100.0
+  great:
+    enabled: false
+    usePokemonList: false
+    useItemList: false
+    minWager: 250
+    maxWager: 9999
+    shinyChancePercent: 0.01220703125
+    aspectChancePercent: 5.0
+    minLevel: 10
+    maxLevel: 25
+    perfectIvs: 1
+    pityPulls: 10
+    pityRarity: uncommon
+    multiPullCount: 10
+    rarities:
+      common: 70.0
+      uncommon: 30.0
+  ultra:
+    enabled: false
+    usePokemonList: false
+    useItemList: false
+    minWager: 1000
+    maxWager: 9999
+    shinyChancePercent: 0.01220703125
+    aspectChancePercent: 5.0
+    minLevel: 20
+    maxLevel: 35
+    perfectIvs: 2
+    pityPulls: 15
+    pityRarity: rare
+    multiPullCount: 10
+    rarities:
+      common: 45.0
+      uncommon: 35.0
+      rare: 20.0
+  master:
+    enabled: false
+    usePokemonList: false
+    useItemList: false
+    minWager: 4500
+    maxWager: 9999
+    shinyChancePercent: 0.01220703125
+    aspectChancePercent: 5.0
+    minLevel: 30
+    maxLevel: 50
+    perfectIvs: 3
+    pityPulls: 30
+    pityRarity: ultra-rare
+    multiPullCount: 10
+    rarities:
+      common: 35.0
+      uncommon: 30.0
+      rare: 25.0
+      ultra-rare: 10.0
+coinCase:
+  collectFromContainers: false
+commands:
+  playerScreens: [
+    ]
+recipes:
+  arcadeCoinCrafting: true
+  arcadeMachineCrafting: true
+  basicGachaMachineCrafting: false
+  greatGachaMachineCrafting: false
+  ultraGachaMachineCrafting: false
+  masterGachaMachineCrafting: false
+  snakeMachineCrafting: true
+  flappyBirdMachineCrafting: true
+  blockStackerMachineCrafting: true
+  blackjackMachineCrafting: true
+  derbyMachineCrafting: true
+  voltorbFlipMachineCrafting: true
+  slotMachineCrafting: true
+  rouletteMachineCrafting: true
+  dodrioMachineCrafting: true
+  shopMachineCrafting: false
+  meowthPinballMachineCrafting: true
+  diglettPinballMachineCrafting: true
+  seelPinballMachineCrafting: true
+  gengarPinballMachineCrafting: true
