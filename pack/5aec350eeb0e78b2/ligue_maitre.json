@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/maitre/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/maitre/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_maitre",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Cynthia, Maître de la Ligue"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "milotic level=67 moves=scald,icebeam,recover,toxic held_item=cobblemon:leftovers ability=marvelscale nature=bold min_perfect_ivs=6",
+      "arboliva level=67 moves=energyball,earthpower,hypervoice,leechseed held_item=cobblemon:sitrus_berry ability=harvest nature=modest min_perfect_ivs=6",
+      "aegislash level=68 moves=shadowclaw,ironhead,kingsshield,swordsdance held_item=cobblemon:weakness_policy ability=stancechange nature=adamant min_perfect_ivs=6",
+      "ceruledge level=68 moves=bitterblade,shadowsneak,closecombat,swordsdance held_item=cobblemon:focus_sash ability=weakarmor nature=adamant min_perfect_ivs=6",
+      "dragapult level=69 moves=dragondarts,phantomforce,terablast,dragondance held_item=cobblemon:lum_berry ability=clearbody nature=jolly tera_type=steel aspect=pokemmi_tera min_perfect_ivs=6",
+      "garchomp level=70 moves=dragonclaw,earthquake,stoneedge,swordsdance held_item=mega_showdown:garchompite ability=roughskin nature=jolly min_perfect_ivs=6"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "cynthia"
+    ]
+  }
+}

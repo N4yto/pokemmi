@@ -1,0 +1,169 @@
+{
+  "initializationAction": [
+    "q.dialogue.set_page(q.player.has_advancement('pokemmi:academie/diplome') ? 'retour' : 'diplome');",
+    "((q.npc.has_tag('pokemmi.gare.arene_1') && !q.player.has_advancement('pokemmi:gare/carte/arene_1')) || (q.npc.has_tag('pokemmi.gare.arene_2') && !q.player.has_advancement('pokemmi:gare/carte/arene_2')) || (q.npc.has_tag('pokemmi.gare.arene_3') && !q.player.has_advancement('pokemmi:gare/carte/arene_3')) || (q.npc.has_tag('pokemmi.gare.arene_4') && !q.player.has_advancement('pokemmi:gare/carte/arene_4')) || (q.npc.has_tag('pokemmi.gare.arene_5') && !q.player.has_advancement('pokemmi:gare/carte/arene_5')) || (q.npc.has_tag('pokemmi.gare.arene_6') && !q.player.has_advancement('pokemmi:gare/carte/arene_6')) || (q.npc.has_tag('pokemmi.gare.arene_7') && !q.player.has_advancement('pokemmi:gare/carte/arene_7')) || (q.npc.has_tag('pokemmi.gare.arene_8') && !q.player.has_advancement('pokemmi:gare/carte/arene_8')) || (q.npc.has_tag('pokemmi.gare.ligue') && !q.player.has_advancement('pokemmi:gare/carte/ligue'))) ? { q.dialogue.set_page('carte'); };"
+  ],
+  "pages": [
+    {
+      "id": "retour",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.player.in_battle ? { q.dialogue.set_page('combat'); };",
+              "!q.player.in_battle ? { q.dialogue.close(); q.run_command('execute as ' + q.player.uuid + ' run function pokemmi:gare/vers/spawn'); };"
+            ],
+            "text": "Retour au spawn",
+            "value": "spawn"
+          },
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Le train du retour est là. Tu montes ?"
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "diplome",
+      "input": {
+        "options": [
+          {
+            "action": "q.dialogue.set_page('rumeur_' + math.floor(math.random_integer(1, 7)));",
+            "text": "Quoi de neuf ?",
+            "value": "rumeur"
+          },
+          {
+            "action": "q.dialogue.close();",
+            "text": "Rester ici",
+            "value": "rester"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Pour prendre le train, il te faut le diplôme. Va voir la Direction, à l'Académie. Tu peux aller à la première arène à pied."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "combat",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Tu es en plein combat. Finis-le, le train attendra."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_1",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Une dame a suivi un parfum au sud-ouest de la ville. Elle a oublié son train, et tout le reste."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_2",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur furieux d'avoir perdu est parti au nord-est de la ville. On entend encore le tonnerre."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_3",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un collectionneur est parti au nord-est de la ville. Il voulait tout avoir, et il n'est pas revenu."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_4",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un dresseur jaloux de son rival est parti au nord de la ville. Il n'en est jamais sorti."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_5",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un voyageur est parti faire la sieste à l'est de la ville. On attend toujours son réveil."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_6",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "On parle d'un laboratoire abandonné au nord-ouest de la ville. Quelque chose y mange encore."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "rumeur_7",
+      "input": "q.dialogue.close();",
+      "lines": [
+        "Un champion est parti au nord-est de la ville prouver qu'il était le meilleur. On n'a retrouvé que sa statue."
+      ],
+      "speaker": "npc"
+    },
+    {
+      "id": "carte",
+      "input": {
+        "options": [
+          {
+            "action": [
+              "q.npc.has_tag('pokemmi.gare.arene_1') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_1'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_2') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_2'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_3') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_3'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_4') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_4'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_5') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_5'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_6') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_6'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_7') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_7'); };",
+              "q.npc.has_tag('pokemmi.gare.arene_8') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s arene_8'); };",
+              "q.npc.has_tag('pokemmi.gare.ligue') ? { q.run_command('execute as ' + q.player.uuid + ' run pokemmi-carte @s ligue'); };",
+              "q.dialogue.close();"
+            ],
+            "text": "Regarder ma carte",
+            "value": "carte"
+          },
+          {
+            "action": "q.dialogue.set_page(q.player.has_advancement('pokemmi:academie/diplome') ? 'retour' : 'diplome');",
+            "text": "Plus tard",
+            "value": "plus_tard"
+          }
+        ],
+        "type": "option",
+        "vertical": true
+      },
+      "lines": [
+        "Donne ta carte une seconde. Je connais le coin, je t'y dessine les environs."
+      ],
+      "speaker": "npc"
+    }
+  ],
+  "speakers": {
+    "npc": {
+      "face": "q.npc.face();",
+      "name": {
+        "expression": "q.npc.name",
+        "type": "expression"
+      }
+    }
+  }
+}

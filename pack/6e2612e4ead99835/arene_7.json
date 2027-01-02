@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/7/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/7/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_7",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Glace"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "cetitan level=45 moves=icespinner,bodyslam,iceshard,earthquake held_item=cobblemon:sitrus_berry",
+      "weavile level=46 moves=icepunch,slash,iceshard,swordsdance held_item=cobblemon:focus_sash",
+      "froslass level=47 moves=icebeam,shadowball,thunderwave,destinybond held_item=mega_showdown:froslassite",
+      "frosmoth level=47 moves=icebeam,bugbuzz,stunspore,gigadrain",
+      "glaceon level=48 moves=icebeam,shadowball,mirrorcoat,wish",
+      "glalie level=50 moves=freezedry,crunch,iceshard,protect held_item=cobblemon:leftovers tera_type=water aspect=pokemmi_tera"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_glace"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/6/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/6/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_6",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Acier"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "lairon level=39 moves=ironhead,rockslide,headbutt,metalsound held_item=cobblemon:eviolite",
+      "excadrill level=40 moves=earthquake,ironhead,rockslide,swordsdance",
+      "tinkaton level=41 moves=playrough,gigatonhammer,fakeout,thunderwave",
+      "lucario level=42 moves=aurasphere,flashcannon,darkpulse,calmmind",
+      "scizor level=42 moves=bulletpunch,xscissor,uturn,swordsdance held_item=mega_showdown:scizorite",
+      "corviknight level=44 moves=steelwing,drillpeck,roost,irondefense held_item=cobblemon:leftovers tera_type=dragon aspect=pokemmi_tera"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_acier"
+    ]
+  }
+}

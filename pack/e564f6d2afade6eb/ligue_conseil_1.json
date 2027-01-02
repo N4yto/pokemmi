@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_1/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_1/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_conseil_1",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Premier membre du Conseil"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "talonflame level=57 moves=bravebird,flareblitz,roost,willowisp held_item=cobblemon:heavy_duty_boots ability=galewings nature=jolly min_perfect_ivs=6",
+      "infernape level=58 moves=flareblitz,closecombat,thunderpunch,machpunch held_item=cobblemon:focus_sash ability=ironfist nature=jolly min_perfect_ivs=6",
+      "arcanine level=58 moves=flareblitz,extremespeed,closecombat,wildcharge held_item=cobblemon:assault_vest ability=intimidate nature=adamant min_perfect_ivs=6",
+      "chandelure level=58 moves=shadowball,flamethrower,energyball,calmmind held_item=mega_showdown:chandelurite ability=flashfire nature=timid min_perfect_ivs=6",
+      "armarouge level=59 moves=flamethrower,psyshock,aurasphere,calmmind held_item=cobblemon:life_orb ability=flashfire nature=modest min_perfect_ivs=6",
+      "volcarona level=61 moves=fierydance,bugbuzz,gigadrain,quiverdance held_item=cobblemon:leftovers ability=flamebody nature=timid tera_type=grass aspect=pokemmi_tera min_perfect_ivs=6"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "conseil_kabu"
+    ]
+  }
+}

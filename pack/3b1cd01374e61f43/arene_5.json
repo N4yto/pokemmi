@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/5/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:arene/5/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:arene_5",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Champion de l'arène Spectre"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "drifblim level=34 moves=shadowball,airslash,strengthsap,willowisp",
+      "trevenant level=35 moves=hornleech,shadowclaw,willowisp,leechseed held_item=cobblemon:sitrus_berry",
+      "froslass level=36 moves=icebeam,shadowball,confuseray,destinybond",
+      "mimikyu level=36 moves=playrough,shadowsneak,woodhammer,swordsdance",
+      "doublade level=37 moves=shadowsneak,ironhead,aerialace,swordsdance held_item=cobblemon:eviolite",
+      "gengar level=39 moves=shadowball,sludgebomb,hypnosis,dreameater held_item=mega_showdown:gengarite"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "champion_spectre"
+    ]
+  }
+}

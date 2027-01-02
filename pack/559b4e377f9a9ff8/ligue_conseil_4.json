@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_4/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_4/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_conseil_4",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Quatrième membre du Conseil"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "sceptile level=64 moves=energyball,dragonpulse,focusblast,gigadrain held_item=mega_showdown:sceptilite ability=overgrow nature=timid min_perfect_ivs=6",
+      "roserade level=64 moves=leafstorm,sludgebomb,shadowball,sleeppowder held_item=cobblemon:focus_sash ability=naturalcure nature=timid min_perfect_ivs=6",
+      "decidueye level=65 moves=leafblade,spiritshackle,suckerpunch,swordsdance held_item=cobblemon:expert_belt ability=overgrow nature=adamant min_perfect_ivs=6",
+      "meowscarada level=65 moves=flowertrick,knockoff,playrough,suckerpunch held_item=cobblemon:life_orb ability=protean nature=jolly min_perfect_ivs=6",
+      "trevenant level=65 moves=hornleech,shadowclaw,leechseed,willowisp held_item=cobblemon:sitrus_berry ability=harvest nature=impish min_perfect_ivs=6",
+      "torterra level=67 moves=woodhammer,earthquake,stoneedge,shellsmash held_item=cobblemon:leftovers ability=overgrow nature=adamant tera_type=water aspect=pokemmi_tera min_perfect_ivs=6"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "conseil_erika"
+    ]
+  }
+}

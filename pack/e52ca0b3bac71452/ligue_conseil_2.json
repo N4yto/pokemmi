@@ -1,0 +1,64 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_2/victoire",
+      "description": "",
+      "displayName": "victoire",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} run function pokemmi:ligue/conseil_2/defaite",
+      "description": "",
+      "displayName": "defaite",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:ligue_conseil_2",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Deuxième membre du Conseil"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "mimikyu level=60 moves=playrough,shadowclaw,shadowsneak,swordsdance held_item=cobblemon:life_orb ability=disguise nature=adamant min_perfect_ivs=6",
+      "gardevoir level=60 moves=hypervoice,psyshock,thunderbolt,calmmind held_item=mega_showdown:gardevoirite ability=trace nature=timid min_perfect_ivs=6",
+      "grimmsnarl level=60 moves=spiritbreak,darkestlariat,suckerpunch,thunderwave held_item=cobblemon:sitrus_berry ability=prankster nature=careful min_perfect_ivs=6",
+      "togekiss level=61 moves=airslash,dazzlinggleam,aurasphere,thunderwave held_item=cobblemon:lum_berry ability=serenegrace nature=modest min_perfect_ivs=6",
+      "tinkaton level=61 moves=playrough,gigatonhammer,knockoff,swordsdance held_item=cobblemon:weakness_policy ability=moldbreaker nature=jolly min_perfect_ivs=6",
+      "sylveon level=63 moves=hypervoice,psyshock,shadowball,calmmind held_item=cobblemon:leftovers ability=pixilate nature=modest tera_type=steel aspect=pokemmi_tera min_perfect_ivs=6"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "conseil_valeriane"
+    ]
+  }
+}

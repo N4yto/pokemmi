@@ -1,0 +1,61 @@
+{
+  "ai": [
+    {
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_at_players"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "allowProjectileHits": false,
+  "battleConfiguration": {
+    "canChallenge": false,
+    "healAfterwards": true,
+    "simultaneousBattles": true
+  },
+  "canDespawn": false,
+  "config": [
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/galere_6",
+      "description": "",
+      "displayName": "player_win_command",
+      "type": "TEXT",
+      "variableName": "player_win_command"
+    },
+    {
+      "defaultValue": "execute as {{player_id}} at @s run function pokemmi:histoire/etape/galere_6_perd",
+      "description": "",
+      "displayName": "player_lose_command",
+      "type": "TEXT",
+      "variableName": "player_lose_command"
+    }
+  ],
+  "hitbox": "player",
+  "interaction": {
+    "dialogue": "pokemmi:sbire_affame_6",
+    "type": "dialogue"
+  },
+  "isInvulnerable": true,
+  "isLeashable": false,
+  "isMovable": false,
+  "names": [
+    "Miette"
+  ],
+  "party": {
+    "isStatic": false,
+    "pokemon": [
+      "ursaring level=36",
+      "lairon level=36",
+      "oinkologne level=37 tera_type=ghost aspect=pokemmi_tera"
+    ],
+    "type": "simple"
+  },
+  "resourceIdentifier": "rad_gyms:trainer_leader",
+  "skill": 5,
+  "variations": {
+    "tenue": [
+      "vice_miette"
+    ]
+  }
+}

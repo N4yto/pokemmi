@@ -1,0 +1,232 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "pokemmi:coffres/utile_1",
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:overworld",
+                "position": {
+                  "x": {
+                    "min": -900,
+                    "max": 900
+                  },
+                  "z": {
+                    "min": -900,
+                    "max": 900
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pokemmi:coffres/utile_2",
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:overworld",
+                "position": {
+                  "x": {
+                    "min": -2000,
+                    "max": 2000
+                  },
+                  "z": {
+                    "min": -2000,
+                    "max": 2000
+                  }
+                }
+              }
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "dimension": "minecraft:overworld",
+                  "position": {
+                    "x": {
+                      "min": -900,
+                      "max": 900
+                    },
+                    "z": {
+                      "min": -900,
+                      "max": 900
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "pokemmi:coffres/utile_3",
+          "conditions": [
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "dimension": "minecraft:overworld",
+                  "position": {
+                    "x": {
+                      "min": -2000,
+                      "max": 2000
+                    },
+                    "z": {
+                      "min": -2000,
+                      "max": 2000
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:cobblemon/evostones",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:cobblemon/helditems",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:simpletms/tr_items",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:cobblemon/evoitems",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:cobblemon/vitamins",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:cobblemon/mints",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.01
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mega_showdown:mega_stone",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:simpletms/tm_items",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cobblemon:life_orb",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cobblemon:focus_sash",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cobblemon:pp_max",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.067
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "academy:academy/booster_pack",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.04
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:bear_trophy",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:fox_trophy",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:wolf_trophy",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:goat_trophy",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:salmon_trophy",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "handcrafted:phantom_trophy",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
